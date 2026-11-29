@@ -10,6 +10,7 @@ export interface ShowcaseProject {
   imagePath: string;
   waTopic: string;
   liveUrl?: string;
+  liveLinks?: Array<{ label: string; url: string }>;
 }
 
 export interface PortalSummary {
@@ -127,6 +128,10 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     stackTags: ['Animasi 3D', 'Iklan Produk', 'Video Vertikal'],
     imagePath: '/images/showcase-ecostudio.jpg',
     waTopic: 'Halo, saya tertarik bekerja sama membuat animasi atau iklan produk melalui EcoStudio.',
+    liveLinks: [
+      { label: 'YouTube @agrophysics', url: 'https://www.youtube.com/@agrophysics' },
+      { label: 'Instagram @agrofisika.id', url: 'https://www.instagram.com/agrofisika.id/' },
+    ],
   },
 ];
 

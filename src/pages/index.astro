@@ -183,6 +183,21 @@ import { SITE_CONFIG, buildWhatsAppUrl } from '../data/site.config';
                     <span>↗</span>
                   </a>
                 )}
+                {proj.liveLinks && proj.liveLinks.length > 0 && (
+                  <div class="flex flex-wrap gap-2">
+                    {proj.liveLinks.map((lnk) => (
+                      <a
+                        href={lnk.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex flex-1 items-center justify-between gap-1.5 rounded-full bg-white px-3.5 py-2 text-[11px] font-semibold text-obsidian transition-colors hover:bg-[#E6F1ED]"
+                      >
+                        <span>{lnk.label}</span>
+                        <span>↗</span>
+                      </a>
+                    ))}
+                  </div>
+                )}
                 <a
                   href={waLink}
                   target="_blank"
@@ -237,6 +252,22 @@ import { SITE_CONFIG, buildWhatsAppUrl } from '../data/site.config';
           >
             <span>Hubungi WhatsApp ({SITE_CONFIG.whatsappDisplay})</span>
             <span>↗</span>
+          </a>
+          <a
+            href="https://www.youtube.com/@agrophysics"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="editorial-btn border border-hairline bg-white px-4 py-3 text-xs text-ink hover:border-ink"
+          >
+            <span>YouTube @agrophysics ↗</span>
+          </a>
+          <a
+            href="https://www.instagram.com/agrofisika.id/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="editorial-btn border border-hairline bg-white px-4 py-3 text-xs text-ink hover:border-ink"
+          >
+            <span>Instagram @agrofisika.id ↗</span>
           </a>
         </div>
       </div>

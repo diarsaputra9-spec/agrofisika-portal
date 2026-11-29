@@ -52,6 +52,22 @@ const DESTINATIONS: QuickDestination[] = [
     icon: 'rd',
   },
   {
+    id: 'youtube-channel',
+    label: 'YouTube Agrophysics — youtube.com/@agrophysics',
+    sub: 'Tonton video edukasi sains 3D & karya EcoStudio di YouTube',
+    href: 'https://www.youtube.com/@agrophysics',
+    tag: 'YouTube ↗',
+    icon: 'rd',
+  },
+  {
+    id: 'instagram-profile',
+    label: 'Instagram Agrofisika — @agrofisika.id',
+    sub: 'Lihat reels & dokumentasi karya di Instagram',
+    href: 'https://www.instagram.com/agrofisika.id/',
+    tag: 'Instagram ↗',
+    icon: 'rd',
+  },
+  {
     id: 'karya',
     label: 'Etalase Karya — Jarvis, Ekofismartfarm & EcoStudio 3D',
     sub: 'Pratinjau proyek sistem otonom, smart farm & studio animasi',
