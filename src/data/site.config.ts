@@ -63,7 +63,7 @@ export const SITE_CONFIG = {
       id: 'facebook',
       name: 'Facebook',
       handle: 'Agrophysics',
-      url: '',
+      url: 'https://www.facebook.com/profile.php?id=61596696404988',
     },
   ] as SocialLink[],
   fallbackSocialFeed: [

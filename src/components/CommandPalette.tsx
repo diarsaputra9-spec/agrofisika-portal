@@ -68,6 +68,14 @@ const DESTINATIONS: QuickDestination[] = [
     icon: 'rd',
   },
   {
+    id: 'facebook-page',
+    label: 'Facebook Agrophysics — Halaman Resmi',
+    sub: 'Buka komunitas & unggahan Agrophysics di Facebook',
+    href: 'https://www.facebook.com/profile.php?id=61596696404988',
+    tag: 'Facebook ↗',
+    icon: 'rd',
+  },
+  {
     id: 'karya',
     label: 'Etalase Karya — Jarvis, Ekofismartfarm & EcoStudio 3D',
     sub: 'Pratinjau proyek sistem otonom, smart farm & studio animasi',

@@ -129,8 +129,9 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     imagePath: '/images/showcase-ecostudio.jpg',
     waTopic: 'Halo, saya tertarik bekerja sama membuat animasi atau iklan produk melalui EcoStudio.',
     liveLinks: [
-      { label: 'YouTube @agrophysics', url: 'https://www.youtube.com/@agrophysics' },
-      { label: 'Instagram @agrofisika.id', url: 'https://www.instagram.com/agrofisika.id/' },
+      { label: 'YouTube', url: 'https://www.youtube.com/@agrophysics' },
+      { label: 'Instagram', url: 'https://www.instagram.com/agrofisika.id/' },
+      { label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61596696404988' },
     ],
   },
 ];
