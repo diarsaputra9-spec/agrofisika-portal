@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "agrofisika-portal",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "pages_build_output_dir": "./dist",
+  "kv_namespaces": [
+    {
+      "binding": "AGROFISIKA_KV",
+      "id": "fdf048f6c4b54f4c9e2ef3f854eea57a"
+    }
+  ]
+}

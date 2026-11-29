@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #F7F5F0;
+  --color-paper-alt: #EFECE4;
+  --color-surface: #FFFFFF;
+  --color-ink: #141413;
+  --color-muted: #5C5952;
+  --color-hairline: #DFDAD0;
+  --color-obsidian: #111312;
+  --color-obsidian-card: #191D1B;
+  --color-obsidian-line: #282E2B;
+  --color-forest: #0F5C48;
+  --color-forest-soft: #E6F1ED;
+  --color-clay: #B45309;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #F7F5F0;
+    color: #141413;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0F5C48;
+    outline-offset: 3px;
+  }
+}
+
+/* ============================================================================
+   HALLMARK EDITORIAL ARCHITECTURAL SYSTEM (Furrow / Atelier Craft)
+   ============================================================================ */
+
+.hallmark-grid-bg {
+  background-color: #F7F5F0;
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+.hairline-card {
+  background: #FFFFFF;
+  border: 1px solid #DFDAD0;
+  border-radius: 1rem;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 220ms ease,
+              box-shadow 220ms ease;
+}
+
+.hairline-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: #B8B1A3;
+  box-shadow: 0 12px 28px -12px rgba(20, 20, 19, 0.12);
+}
+
+.editorial-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms ease,
+              border-color 180ms ease,
+              color 180ms ease;
+  cursor: pointer;
+}
+
+.editorial-btn:hover {
+  transform: translateY(-1px);
+}
+
+.editorial-btn:active {
+  transform: translateY(0);
+}
+
+.editorial-image-wrap {
+  overflow: hidden;
+  border-radius: 0.875rem;
+  border: 1px solid #DFDAD0;
+  background-color: #EFECE4;
+}
+
+.editorial-image-wrap img {
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-image-wrap:hover img {
+  transform: scale(1.025);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hairline-card,
+  .editorial-btn,
+  .editorial-image-wrap img {
+    transition: none;
+  }
+}

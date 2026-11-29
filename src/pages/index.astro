@@ -1,0 +1,260 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroPortalSwitcher from '../components/HeroPortalSwitcher';
+import { INTERACTIVE_PORTALS, SHOWCASE_PROJECTS } from '../data/projects';
+import { SITE_CONFIG, buildWhatsAppUrl } from '../data/site.config';
+---
+
+<BaseLayout activeNav="home">
+  <!-- ======================================================================
+       HERO — HALLMARK ARCHITECTURAL GRID PAPER + EDITORIAL SERIF
+       ====================================================================== -->
+  <section class="hallmark-grid-bg border-b border-hairline">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <p class="font-mono text-xs font-medium text-forest">
+            {SITE_CONFIG.location}
+          </p>
+
+          <h1 class="mt-4 font-editorial text-5xl leading-[1.03] text-ink sm:text-6xl">
+            Rekayasa lapangan, <span class="italic text-forest">riset data</span>, dan klinik perangkat.
+          </h1>
+
+          <p class="mt-5 max-w-lg text-base leading-relaxed text-muted">
+            {SITE_CONFIG.subTagline}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="/ecofreetask"
+              class="editorial-btn bg-ink px-6 py-3 text-sm text-paper hover:bg-forest"
+            >
+              <span>EcoFreeTask</span>
+              <span>↗</span>
+            </a>
+            <a
+              href="/ecofixit"
+              class="editorial-btn border border-ink/20 bg-white px-6 py-3 text-sm text-ink hover:border-ink"
+            >
+              <span>EcoFixit × Shopee</span>
+            </a>
+            <a
+              href="/#karya"
+              class="px-2 py-2 text-sm font-medium text-muted underline underline-offset-4 hover:text-ink"
+            >
+              Lihat Karya
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <HeroPortalSwitcher client:load />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       LAYANAN UTAMA — 3 PORTAL INTERAKTIF DENGAN ILUSTRASI NYATA
+       ====================================================================== -->
+  <section id="layanan" class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <div class="flex flex-col justify-between gap-4 border-b border-hairline pb-8 md:flex-row md:items-end">
+      <div>
+        <h2 class="font-editorial text-4xl text-ink sm:text-5xl">
+          Tiga portal layanan utama.
+        </h2>
+      </div>
+      <p class="max-w-md text-sm leading-relaxed text-muted">
+        Pilih ruang yang paling dekat dengan kebutuhan Anda — setiap halaman dilengkapi simulasi atau pencocokan harga sebelum berlanjut ke WhatsApp.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-3">
+      {INTERACTIVE_PORTALS.map((portal) => (
+        <article class="hairline-card hairline-card-hover flex flex-col justify-between overflow-hidden">
+          <div>
+            <a href={portal.href} class="block aspect-[16/10] w-full overflow-hidden border-b border-hairline bg-paper-alt">
+              <img
+                src={portal.imagePath}
+                alt={portal.title}
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+              />
+            </a>
+
+            <div class="p-6">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-medium text-forest">{portal.label}</span>
+                <span class="font-mono text-[11px] text-muted">/{portal.id}</span>
+              </div>
+
+              <h3 class="mt-2 font-editorial text-3xl text-ink">{portal.name}</h3>
+              <p class="mt-1 text-sm font-semibold text-ink/90">{portal.title}</p>
+              <p class="mt-2.5 text-sm leading-relaxed text-muted">{portal.description}</p>
+
+              <ul class="mt-5 space-y-2 border-t border-hairline pt-4 text-xs leading-relaxed text-muted">
+                {portal.bullets.map((b) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-0.5 text-forest">•</span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6">
+            <a
+              href={portal.href}
+              class="editorial-btn w-full border border-ink/15 bg-paper py-2.5 text-sm text-ink hover:border-ink hover:bg-ink hover:text-paper"
+            >
+              <span>{portal.ctaLabel}</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       HIGH-CONTRAST OBSIDIAN BAND — ETALASE KARYA & PROTOTIPE (HALLMARK CRAFT)
+       ====================================================================== -->
+  <section id="karya" class="border-y border-obsidian-line bg-obsidian py-20 text-[#F5F3EE] sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 border-b border-obsidian-line pb-8 md:flex-row md:items-end">
+        <div>
+          <p class="font-mono text-xs text-[#7CC4AE]">Pratinjau Karya &amp; Prototipe</p>
+          <h2 class="mt-2 font-editorial text-4xl text-white sm:text-5xl">
+            Proyek yang sedang dan telah dibangun.
+          </h2>
+        </div>
+        <p class="max-w-md text-sm leading-relaxed text-[#A3A098]">
+          Ditampilkan sebagai rekam jejak karya dan ruang diskusi terbuka. Untuk penawaran iklan produk atau diskusi teknis, silakan langsung terhubung lewat WhatsApp.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-8 lg:grid-cols-3">
+        {SHOWCASE_PROJECTS.map((proj) => {
+          const waLink = buildWhatsAppUrl(proj.waTopic);
+          return (
+            <article class="flex flex-col justify-between overflow-hidden rounded-2xl border border-obsidian-line bg-obsidian-card transition-colors hover:border-[#404944]">
+              <div>
+                <div class="aspect-[16/10] w-full overflow-hidden border-b border-obsidian-line bg-[#0B0D0C]">
+                  <img
+                    src={proj.imagePath}
+                    alt={proj.name}
+                    loading="lazy"
+                    class="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                  />
+                </div>
+
+                <div class="p-6">
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <span class="text-[#7CC4AE] font-medium">{proj.category}</span>
+                    <span class="rounded-full border border-obsidian-line px-2.5 py-0.5 text-[11px] text-[#C5C2B8]">
+                      {proj.status}
+                    </span>
+                  </div>
+
+                  <h3 class="mt-3 font-editorial text-3xl text-white">{proj.name}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-[#B8B5AC]">{proj.summary}</p>
+
+                  <div class="mt-4 flex flex-wrap gap-1.5">
+                    {proj.stackTags.map((tag) => (
+                      <span class="rounded-full bg-white/5 px-2.5 py-0.5 font-mono text-[11px] text-[#A3A098]">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-t border-obsidian-line px-6 py-4">
+                <a
+                  href={waLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-between text-xs font-semibold text-white transition-colors hover:text-[#7CC4AE]"
+                >
+                  <span>
+                    {proj.status === 'Menerima Kolaborasi'
+                      ? 'Diskusikan Kolaborasi atau Iklan'
+                      : 'Diskusi Terbuka via WhatsApp'}
+                  </span>
+                  <span>↗</span>
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       CREATOR & FIELD CULTURE — BAGIAN KHUSUS KREATIF & GALERI PENGALAMAN
+       ====================================================================== -->
+  <section id="kreator" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <!-- Left: Quiet Creator Story -->
+      <div class="lg:col-span-5">
+        <p class="font-mono text-xs text-forest">Profil &amp; Pengalaman</p>
+        <h2 class="mt-2 font-editorial text-4xl text-ink sm:text-5xl">
+          Di balik ekosistem Agrofisika.
+        </h2>
+        <p class="mt-2 text-sm font-semibold text-ink">
+          {SITE_CONFIG.creator.name} — <span class="font-normal text-muted">{SITE_CONFIG.creator.role}</span>
+        </p>
+
+        <p class="mt-5 text-sm leading-relaxed text-muted">
+          {SITE_CONFIG.creator.bio}
+        </p>
+
+        <div class="mt-6 rounded-xl border border-hairline bg-white p-5 text-xs leading-relaxed text-muted">
+          <strong class="block text-sm font-semibold text-ink">Batasan &amp; Keterbukaan Layanan</strong>
+          <p class="mt-1.5">{SITE_CONFIG.creator.availabilityNote}</p>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href={buildWhatsAppUrl('Halo Mandala Putra (Agrofisika), saya ingin berdiskusi langsung mengenai konsultasi atau kolaborasi.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="editorial-btn bg-ink px-6 py-3 text-sm text-paper hover:bg-forest"
+          >
+            <span>Hubungi WhatsApp ({SITE_CONFIG.whatsappDisplay})</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: 4-Photo Editorial Experience Gallery -->
+      <div class="lg:col-span-7">
+        <div class="grid gap-5 sm:grid-cols-2">
+          {SITE_CONFIG.cultureGallery.map((gal) => (
+            <article class="hairline-card overflow-hidden">
+              <div class="aspect-[16/10] w-full overflow-hidden border-b border-hairline bg-paper-alt">
+                <img
+                  src={gal.imagePath}
+                  alt={gal.title}
+                  loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                />
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-semibold text-forest">{gal.category}</span>
+                  <span class="font-mono text-muted">{gal.metric}</span>
+                </div>
+                <h3 class="mt-1.5 font-editorial text-2xl text-ink">{gal.title}</h3>
+                <p class="mt-1 text-xs leading-relaxed text-muted">{gal.caption}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
