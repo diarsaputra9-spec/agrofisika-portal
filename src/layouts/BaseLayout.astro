@@ -6,21 +6,12 @@ import CommandPalette from '../components/CommandPalette';
 interface Props {
   title?: string;
   description?: string;
-  activeNav?: 'home' | 'ecofreetask' | 'ecofixit' | 'ecoonfield';
 }
 
 const {
-  title = `${SITE_CONFIG.brandName} — Rekayasa Lapangan, Riset Data & Klinik Perangkat`,
+  title = `${SITE_CONFIG.brandName} — Rekayasa Lapangan, Analitik Data & Klinik Perangkat`,
   description = SITE_CONFIG.subTagline,
-  activeNav = 'home',
 } = Astro.props;
-
-const navLinks = [
-  { id: 'home', label: 'Beranda', href: '/' },
-  { id: 'ecofreetask', label: 'EcoFreeTask', href: '/ecofreetask' },
-  { id: 'ecofixit', label: 'EcoFixit', href: '/ecofixit' },
-  { id: 'ecoonfield', label: 'EcoOnField', href: '/ecoonfield' },
-] as const;
 
 const verifiedSocials = SITE_CONFIG.socials.filter((s) => Boolean(s.url));
 const quickWaUrl = buildWhatsAppUrl(
@@ -47,173 +38,94 @@ const quickWaUrl = buildWhatsAppUrl(
     />
   </head>
   <body class="selection:bg-[#0F5C48]/15 selection:text-ink">
-    <!-- Hallmark-style Restrained Single-Row Header -->
-    <header class="sticky top-0 z-40 border-b border-hairline bg-paper/90 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <a href="/" class="flex items-center gap-2.5 group" aria-label="Beranda AGROFISIKA">
-          <span class="flex h-7 w-7 items-center justify-center rounded-md bg-ink font-mono text-xs font-semibold text-paper transition-colors group-hover:bg-forest">
+    <!-- Crisp 56px Single-Row Header (Zero Second Mobile Row / Zero Scrollbar) -->
+    <header class="sticky top-0 z-40 h-14 border-b border-hairline bg-paper/90 backdrop-blur-md">
+      <div class="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <a href="/" class="flex items-center gap-2 group" aria-label="Beranda AGROFISIKA">
+          <span class="flex h-6 w-6 items-center justify-center rounded bg-ink font-mono text-[11px] font-semibold text-paper transition-colors group-hover:bg-forest">
             AF
           </span>
-          <span class="text-sm font-bold tracking-[0.12em] text-ink">
+          <span class="text-xs font-bold tracking-[0.14em] text-ink sm:text-sm">
             AGROFISIKA
           </span>
         </a>
 
-        <!-- Desktop Center Nav -->
-        <nav aria-label="Navigasi Utama" class="hidden items-center gap-1 md:flex">
-          {navLinks.map((item) => {
-            const isActive = activeNav === item.id;
-            return (
-              <a
-                href={item.href}
-                class:list={[
-                  'flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
-                  isActive
-                    ? 'bg-paper-alt text-ink font-semibold'
-                    : 'text-muted hover:text-ink',
-                ]}
-              >
-                {isActive && <span class="h-1.5 w-1.5 rounded-full bg-forest"></span>}
-                <span>{item.label}</span>
-              </a>
-            );
-          })}
-          <a
-            href="/#karya"
-            class="rounded-full px-3.5 py-1.5 text-sm font-medium text-muted transition-colors hover:text-ink"
-          >
-            Karya
-          </a>
-          <a
-            href="/#kreator"
-            class="rounded-full px-3.5 py-1.5 text-sm font-medium text-muted transition-colors hover:text-ink"
-          >
-            Kreator
-          </a>
+        <!-- Desktop Quiet Links -->
+        <nav aria-label="Navigasi Utama" class="hidden items-center gap-5 text-xs font-medium text-muted md:flex">
+          <a href="/#workbench" class="transition-colors hover:text-ink">Konsol Layanan</a>
+          <a href="/#karya" class="transition-colors hover:text-ink">Karya &amp; Studi</a>
+          <a href="/#tentang" class="transition-colors hover:text-ink">Tentang</a>
         </nav>
 
-        <!-- Right Utility Controls -->
+        <!-- Single Utility Cluster (Desktop & Mobile) -->
         <div class="flex items-center gap-2">
           <CommandPalette client:load />
           <a
             href={quickWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="editorial-btn bg-ink px-4 py-2 text-xs text-paper hover:bg-forest sm:text-sm"
+            class="editorial-btn bg-ink px-3.5 py-1.5 text-xs text-paper hover:bg-forest"
           >
             <span>WhatsApp</span>
           </a>
         </div>
       </div>
-
-      <!-- Mobile Horizontal Nav -->
-      <nav
-        aria-label="Navigasi Mobile"
-        class="flex items-center gap-1 overflow-x-auto border-t border-hairline/70 px-4 py-2 md:hidden"
-      >
-        {navLinks.map((item) => {
-          const isActive = activeNav === item.id;
-          return (
-            <a
-              href={item.href}
-              class:list={[
-                'shrink-0 rounded-full px-3 py-1 text-xs font-medium',
-                isActive ? 'bg-ink text-paper' : 'bg-white text-muted border border-hairline',
-              ]}
-            >
-              {item.label}
-            </a>
-          );
-        })}
-        <a href="/#karya" class="shrink-0 rounded-full border border-hairline bg-white px-3 py-1 text-xs font-medium text-muted">
-          Karya
-        </a>
-        <a href="/#kreator" class="shrink-0 rounded-full border border-hairline bg-white px-3 py-1 text-xs font-medium text-muted">
-          Kreator
-        </a>
-      </nav>
     </header>
 
     <main>
       <slot />
     </main>
 
-    <!-- Hallmark High-Contrast Obsidian Footer -->
-    <footer class="border-t border-obsidian-line bg-obsidian text-[#E8E5DE]">
-      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div class="grid gap-12 md:grid-cols-12">
-          <div class="md:col-span-5">
-            <div class="flex items-center gap-2.5">
-              <span class="flex h-7 w-7 items-center justify-center rounded-md bg-[#E8E5DE] font-mono text-xs font-semibold text-obsidian">
+    <!-- Band 3: Compact Studio Attribution & Single Canonical Channel Index -->
+    <footer id="tentang" class="border-t border-obsidian-line bg-obsidian text-[#E8E5DE]">
+      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div class="grid gap-8 md:grid-cols-12 md:items-end">
+          <div class="md:col-span-7">
+            <div class="flex items-center gap-2">
+              <span class="flex h-6 w-6 items-center justify-center rounded bg-[#E8E5DE] font-mono text-[11px] font-semibold text-obsidian">
                 AF
               </span>
-              <span class="text-sm font-bold tracking-[0.14em] text-white">AGROFISIKA</span>
+              <span class="text-xs font-bold tracking-[0.14em] text-white">AGROFISIKA</span>
+              <span class="font-mono text-[11px] text-[#8A877F]">· {SITE_CONFIG.location}</span>
             </div>
-            <p class="mt-4 max-w-sm text-sm leading-relaxed text-[#A3A098]">
-              Ekosistem karya dan layanan terapan yang menggabungkan pertanian presisi, pendampingan riset akademik, produksi visual 3D, serta perbaikan perangkat laptop dan ponsel.
+            <p class="mt-3 max-w-xl text-sm leading-relaxed text-[#B5B2A9]">
+              {SITE_CONFIG.creator.bio}
             </p>
-            <div class="mt-6 flex flex-wrap items-center gap-3">
+          </div>
+
+          <!-- Single Canonical Social & Contact Strip (No Duplication Anywhere Else) -->
+          <div class="flex flex-wrap items-center gap-2 md:col-span-5 md:justify-end">
+            {verifiedSocials.map((soc) => (
               <a
-                href={quickWaUrl}
+                href={soc.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="editorial-btn bg-white px-4 py-2 text-xs text-obsidian hover:bg-[#E6F1ED]"
+                class="rounded-full border border-obsidian-line bg-obsidian-card px-3.5 py-1.5 text-xs font-medium text-[#D6D3CB] transition-colors hover:border-[#7CC4AE] hover:text-white"
               >
-                <span>WhatsApp Business · {SITE_CONFIG.whatsappDisplay}</span>
+                {soc.name} ↗
               </a>
-            </div>
-          </div>
-
-          <div class="md:col-span-3">
-            <h3 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#8A877F]">
-              Layanan
-            </h3>
-            <ul class="mt-4 space-y-2.5 text-sm text-[#D6D3CB]">
-              <li><a href="/ecofreetask" class="hover:text-white transition-colors">EcoFreeTask (Skripsi &amp; Data)</a></li>
-              <li><a href="/ecofixit" class="hover:text-white transition-colors">EcoFixit (Laptop, HP &amp; Shopee)</a></li>
-              <li><a href="/ecoonfield" class="hover:text-white transition-colors">EcoOnField (Irigasi Tetes)</a></li>
-              <li><a href="/blueprint-bhuana-giri" class="hover:text-white transition-colors">Simulasi Bhuana Giri</a></li>
-            </ul>
-          </div>
-
-          <div class="md:col-span-4">
-            <h3 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#8A877F]">
-              Karya &amp; Saluran
-            </h3>
-            <ul class="mt-4 space-y-2.5 text-sm text-[#D6D3CB]">
-              <li><a href="/#karya" class="hover:text-white transition-colors">Jarvis Autonomous</a></li>
-              <li>
-                <a
-                  href="https://ekofismartfarm.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="hover:text-white transition-colors"
-                >
-                  Ekofismartfarm ↗
-                </a>
-              </li>
-              <li><a href="/#karya" class="hover:text-white transition-colors">EcoStudio (Animasi 3D &amp; Iklan)</a></li>
-              {verifiedSocials.length > 0 && (
-                <li class="pt-2 flex flex-wrap gap-3">
-                  {verifiedSocials.map((soc) => (
-                    <a
-                      href={soc.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-xs font-medium text-[#A3A098] underline underline-offset-4 hover:text-white"
-                    >
-                      {soc.name}
-                    </a>
-                  ))}
-                </li>
-              )}
-            </ul>
+            ))}
+            <a
+              href={quickWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-obsidian transition-colors hover:bg-[#E6F1ED]"
+            >
+              WA {SITE_CONFIG.whatsappDisplay} ↗
+            </a>
           </div>
         </div>
 
-        <div class="mt-14 flex flex-col items-start justify-between gap-3 border-t border-obsidian-line pt-6 text-xs text-[#8A877F] sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} AGROFISIKA · {SITE_CONFIG.location}</p>
-          <p>Dirancang &amp; dikelola oleh <span class="text-[#E8E5DE]">{SITE_CONFIG.creator.name}</span></p>
+        <div class="mt-8 flex flex-col items-start justify-between gap-2 border-t border-obsidian-line pt-5 text-[11px] text-[#8A877F] sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} AGROFISIKA · {SITE_CONFIG.creator.role}</p>
+          <div class="flex flex-wrap gap-4">
+            <a href="/ecofreetask" class="hover:text-white">EcoFreeTask</a>
+            <a href="/ecofixit" class="hover:text-white">EcoFixit</a>
+            <a href="/ecoonfield" class="hover:text-white">EcoOnField</a>
+            <a href="https://ekofismartfarm.vercel.app" target="_blank" rel="noopener noreferrer" class="hover:text-white">
+              Ekofismartfarm ↗
+            </a>
+          </div>
         </div>
       </div>
     </footer>
