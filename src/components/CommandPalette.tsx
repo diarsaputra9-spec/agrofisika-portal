@@ -44,8 +44,16 @@ const DESTINATIONS: QuickDestination[] = [
     icon: 'field',
   },
   {
+    id: 'ekofismartfarm',
+    label: 'Ekofismartfarm — ekofismartfarm.vercel.app',
+    sub: 'Buka langsung website proyek Ekofismartfarm & Smart Farm',
+    href: 'https://ekofismartfarm.vercel.app',
+    tag: 'Website ↗',
+    icon: 'rd',
+  },
+  {
     id: 'karya',
-    label: 'Etalase Karya — Jarvis, EcoFish & EcoStudio 3D',
+    label: 'Etalase Karya — Jarvis, Ekofismartfarm & EcoStudio 3D',
     sub: 'Pratinjau proyek sistem otonom, smart farm & studio animasi',
     href: '/#karya',
     tag: 'Karya',
@@ -154,10 +162,14 @@ export default function CommandPalette() {
                 </a>
               )}
 
-              {filtered.map((item) => (
+              {filtered.map((item) => {
+                const isExternal = item.href.startsWith('http');
+                return (
                 <a
                   key={item.id}
                   href={item.href}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
                   onClick={() => setOpen(false)}
                   className="flex items-center justify-between gap-3 rounded-xl p-2.5 transition-colors hover:bg-paper"
                 >
@@ -174,7 +186,8 @@ export default function CommandPalette() {
                     {item.tag}
                   </span>
                 </a>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

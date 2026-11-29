@@ -9,6 +9,7 @@ export interface ShowcaseProject {
   stackTags: string[];
   imagePath: string;
   waTopic: string;
+  liveUrl?: string;
 }
 
 export interface PortalSummary {
@@ -93,21 +94,22 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     waTopic: 'Halo, saya tertarik berdiskusi mengenai proyek Jarvis Autonomous di Agrofisika.',
   },
   {
-    id: 'ecofish-ecoplant',
-    name: 'EcoFish Smart Farm & EcoPlant Factory',
+    id: 'ekofismartfarm',
+    name: 'Ekofismartfarm',
     status: 'Terbuka untuk Diskusi',
-    category: 'Smart Farm & Plant Factory',
+    category: 'Smart Farm & EcoPlant Factory',
     tagline: 'Prototipe budidaya terkendali, pemantauan kualitas air, dan ruang tumbuh otomatis.',
     summary:
-      'Rancangan sistem budidaya cerdas berbasis sensor mikroklimat dan kendali aliran. Masih pada tahap prototipe riset, namun sangat terbuka untuk diskusi terbuka dan tukar pengalaman teknis.',
+      'Rancangan sistem budidaya cerdas dan EcoPlant Factory berbasis sensor mikroklimat serta kendali aliran. Dapat dilihat langsung pratinjau webnya dan sangat terbuka untuk diskusi teknis.',
     highlights: [
       'Pemantauan suhu, kelembaban, nutrisi, dan kondisi air terpadu',
       'Konsep ruang tanam tertutup hemat energi pada EcoPlant Factory',
       'Terbuka untuk diskusi pemilihan sensor dan rangkaian komponen',
     ],
-    stackTags: ['Smart Farm', 'Plant Factory', 'IoT'],
+    stackTags: ['Ekofismartfarm', 'Plant Factory', 'IoT'],
     imagePath: '/images/hero-drip-irrigation.jpg',
-    waTopic: 'Halo, saya ingin berdiskusi mengenai prototipe EcoFish Smart Farm & EcoPlant Factory.',
+    waTopic: 'Halo, saya ingin berdiskusi mengenai proyek Ekofismartfarm & EcoPlant Factory.',
+    liveUrl: 'https://ekofismartfarm.vercel.app',
   },
   {
     id: 'ecostudio-video',

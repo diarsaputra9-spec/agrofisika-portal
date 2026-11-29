@@ -171,12 +171,23 @@ import { SITE_CONFIG, buildWhatsAppUrl } from '../data/site.config';
                 </div>
               </div>
 
-              <div class="border-t border-obsidian-line px-6 py-4">
+              <div class="border-t border-obsidian-line px-6 py-4 space-y-2.5">
+                {proj.liveUrl && (
+                  <a
+                    href={proj.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center justify-between rounded-full bg-white px-4 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-[#E6F1ED]"
+                  >
+                    <span>Kunjungi {proj.liveUrl.replace(/^https?:\/\//, '')}</span>
+                    <span>↗</span>
+                  </a>
+                )}
                 <a
                   href={waLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex items-center justify-between text-xs font-semibold text-white transition-colors hover:text-[#7CC4AE]"
+                  class="flex items-center justify-between px-1 text-xs font-semibold text-[#D6D3CB] transition-colors hover:text-[#7CC4AE]"
                 >
                   <span>
                     {proj.status === 'Menerima Kolaborasi'
