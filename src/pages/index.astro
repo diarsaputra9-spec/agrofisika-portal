@@ -11,6 +11,9 @@ const SELECTED_WORKS = [
     summary:
       'Prototipe budidaya cerdas dan pengaturan aliran nutrisi berbasis pemantauan mikroklimat.',
     image: '/images/studio-2tandon.jpg',
+    focal: 'object-[center_70%]',
+    tint: 'group-hover:border-[#6DB89E]/55',
+    badgeClass: 'bg-[#203830] text-[#9BE0C8]',
     actionLabel: 'ekofismartfarm.vercel.app',
     href: 'https://ekofismartfarm.vercel.app',
     external: true,
@@ -22,6 +25,9 @@ const SELECTED_WORKS = [
     summary:
       'Visualisasi edukasi bergaya miniatur 3D serta produksi desain dan video promosi produk.',
     image: '/images/showcase-ecostudio.jpg',
+    focal: 'object-[center_58%]',
+    tint: 'group-hover:border-[#D6AE7B]/55',
+    badgeClass: 'bg-[#382E22] text-[#EAC89B]',
     actionLabel: 'Tonton di YouTube',
     href: 'https://www.youtube.com/@agrophysics',
     external: true,
@@ -33,6 +39,9 @@ const SELECTED_WORKS = [
     summary:
       'Pengembangan sistem otomasi kerja untuk perutean perintah lintas alat dan pengelolaan dokumen.',
     image: '/images/showcase-jarvis.jpg',
+    focal: 'object-center',
+    tint: 'group-hover:border-[#78A9CC]/55',
+    badgeClass: 'bg-[#202F3B] text-[#9CC7E6]',
     actionLabel: 'Diskusi Sistem',
     href: buildWhatsAppUrl('Halo Agrofisika, saya tertarik berdiskusi mengenai sistem otomasi Jarvis Autonomous.'),
     external: true,
@@ -42,8 +51,11 @@ const SELECTED_WORKS = [
     title: 'Instalasi Sistem Bhuana Giri',
     meta: 'Bali · 864 Titik Output',
     summary:
-      'Implementasi instalasi jaringan distribusi dua tandon dan kalibrasi tekanan lapangan.',
+      'Implementasi instalasi jaringan distribusi dua tandon, filtrasi presisi, dan kalibrasi tekanan.',
     image: '/images/hero-drip-irrigation.jpg',
+    focal: 'object-center',
+    tint: 'group-hover:border-[#CE9278]/55',
+    badgeClass: 'bg-[#382822] text-[#E8B6A0]',
     actionLabel: 'Lihat Panduan Instalasi',
     href: '/blueprint-bhuana-giri',
     external: false,
@@ -53,16 +65,40 @@ const SELECTED_WORKS = [
 
 <BaseLayout>
   <!-- ======================================================================
-       BAND 1 — VISITOR-CLEAR HERO + 3-TAB LIVE SERVICE WORKBENCH
+       BAND 1 — SOFT ATMOSPHERIC HERO + 3-TAB LIVE WORKBENCH
        ====================================================================== -->
-  <section id="workbench" class="hallmark-grid-bg border-b border-hairline">
-    <div class="mx-auto max-w-5xl px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14">
+  <section id="workbench" class="hallmark-grid-bg relative overflow-hidden border-b border-hairline">
+    <!-- Subtle Soft Organic Horizon Curves (Echoing Agrophysics Studio Art) -->
+    <svg
+      viewBox="0 0 1440 220"
+      fill="none"
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 top-0 h-48 w-full opacity-50"
+      preserveAspectRatio="none"
+    >
+      <path
+        d="M-60 150 C 310 55, 680 195, 1080 95 C 1260 50, 1380 85, 1500 70"
+        stroke="#8EC9B4"
+        stroke-width="1.25"
+        stroke-dasharray="5 5"
+      />
+      <path
+        d="M-40 185 C 360 110, 760 210, 1160 120 C 1310 86, 1410 105, 1500 95"
+        stroke="#DFC08E"
+        stroke-width="1.25"
+        opacity="0.7"
+      />
+    </svg>
+
+    <div class="relative mx-auto max-w-5xl px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14">
       <div class="mx-auto max-w-2xl text-center">
-        <p class="font-mono text-xs font-medium text-forest">
-          Denpasar, Bali · Layanan Lokal &amp; Online
-        </p>
-        <h1 class="mt-2 font-editorial text-4xl leading-[1.06] text-ink sm:text-6xl">
-          Bantuan tugas &amp; <span class="italic text-forest">analisis data</span>, servis perangkat, dan instalasi sistem.
+        <span class="inline-flex items-center gap-2 rounded-full border border-[#CBE0D6] bg-white/80 px-3.5 py-1 font-mono text-[11px] font-medium text-[#16634D] shadow-2xs backdrop-blur-xs">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#16634D]"></span>
+          <span>Denpasar, Bali · Layanan Lokal &amp; Online</span>
+        </span>
+
+        <h1 class="mt-3.5 font-editorial text-4xl leading-[1.06] text-ink sm:text-6xl">
+          Bantuan tugas &amp; <span class="italic brand-gradient-text">analisis data</span>, servis perangkat, dan instalasi sistem.
         </h1>
         <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
           Konsultasi penyelesaian tugas, olah data SPSS &amp; Excel, pembuatan desain/animasi, cek harga part Shopee untuk servis laptop/HP, hingga instalasi sistem dan otomasi.
@@ -76,43 +112,51 @@ const SELECTED_WORKS = [
   </section>
 
   <!-- ======================================================================
-       BAND 2 — DENSE STUDIO CRAFT BENTO (4 UNIQUE VISUALS, ZERO DUPLICATES)
+       BAND 2 — SOFT VOLCANIC-SLATE BENTO (4 KEYFRAME-GROUNDED UNIQUE CARDS)
        ====================================================================== -->
-  <section id="karya" class="bg-obsidian py-16 text-[#F5F3EE] sm:py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+  <section
+    id="karya"
+    class="relative overflow-hidden bg-obsidian py-16 text-[#F2F4F2] sm:py-20"
+    style="background-image: radial-gradient(ellipse 50% 40% at 15% 15%, rgba(46, 98, 80, 0.22), transparent 70%), radial-gradient(ellipse 45% 40% at 85% 80%, rgba(140, 86, 42, 0.16), transparent 70%);"
+  >
+    <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
       <div class="flex flex-col justify-between gap-2 border-b border-obsidian-line pb-6 sm:flex-row sm:items-end">
         <h2 class="font-editorial text-3xl text-white sm:text-4xl">
           Rekam jejak proyek &amp; instalasi.
         </h2>
-        <p class="font-mono text-xs text-[#8A877F]">
+        <p class="font-mono text-xs text-[#8E9B95]">
           4 proyek terpilah · Pratinjau karya &amp; implementasi
         </p>
       </div>
 
       <div class="mt-8 grid gap-5 sm:grid-cols-2">
         {SELECTED_WORKS.map((work) => (
-          <article class="group flex flex-col justify-between overflow-hidden rounded-2xl border border-obsidian-line bg-obsidian-card transition-colors hover:border-[#434D48]">
+          <article
+            class={`group flex flex-col justify-between overflow-hidden rounded-2xl border border-obsidian-line bg-obsidian-card/90 transition-all duration-300 ${work.tint}`}
+          >
             <a
               href={work.href}
               target={work.external ? '_blank' : undefined}
               rel={work.external ? 'noopener noreferrer' : undefined}
-              class="block aspect-[16/9] w-full overflow-hidden border-b border-obsidian-line bg-[#0B0D0C]"
+              class="block aspect-[16/9] w-full overflow-hidden border-b border-obsidian-line bg-[#0E1211]"
             >
               <img
                 src={work.image}
                 alt={work.title}
                 loading="lazy"
-                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                class={`h-full w-full object-cover ${work.focal} transition-transform duration-500 group-hover:scale-[1.03]`}
               />
             </a>
 
             <div class="flex flex-1 flex-col justify-between p-5">
               <div>
-                <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                   <h3 class="font-editorial text-2xl text-white">{work.title}</h3>
-                  <span class="font-mono text-[11px] text-[#7CC4AE]">{work.meta}</span>
+                  <span class={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium ${work.badgeClass}`}>
+                    {work.meta}
+                  </span>
                 </div>
-                <p class="mt-1.5 text-xs leading-relaxed text-[#B5B2A9] sm:text-sm">
+                <p class="mt-2 text-xs leading-relaxed text-[#B2BDB8] sm:text-sm">
                   {work.summary}
                 </p>
               </div>
@@ -122,7 +166,7 @@ const SELECTED_WORKS = [
                   href={work.href}
                   target={work.external ? '_blank' : undefined}
                   rel={work.external ? 'noopener noreferrer' : undefined}
-                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-white transition-colors hover:text-[#7CC4AE]"
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E8F0ED] transition-colors hover:text-[#9BE0C8]"
                 >
                   <span>{work.actionLabel}</span>
                   <span>↗</span>

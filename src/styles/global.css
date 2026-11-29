@@ -5,18 +5,21 @@
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-paper: #F7F5F0;
-  --color-paper-alt: #EFECE4;
+  --color-paper: #F6F7F4;
+  --color-paper-alt: #ECEEE9;
   --color-surface: #FFFFFF;
-  --color-ink: #141413;
-  --color-muted: #5C5952;
-  --color-hairline: #DFDAD0;
-  --color-obsidian: #111312;
-  --color-obsidian-card: #191D1B;
-  --color-obsidian-line: #282E2B;
-  --color-forest: #0F5C48;
-  --color-forest-soft: #E6F1ED;
-  --color-clay: #B45309;
+  --color-ink: #17211E;
+  --color-muted: #56635E;
+  --color-hairline: #DCE2DD;
+  --color-obsidian: #151918;
+  --color-obsidian-card: #1C2220;
+  --color-obsidian-line: #2A3330;
+  --color-forest: #16634D;
+  --color-forest-soft: #E8F3EE;
+  --color-ocean: #1D5B84;
+  --color-ocean-soft: #EAF2F8;
+  --color-amber-soft: #F9F1E4;
+  --color-clay: #8A5620;
 }
 
 @layer base {
@@ -31,26 +34,33 @@
 
   body {
     min-height: 100vh;
-    background-color: #F7F5F0;
-    color: #141413;
+    background-color: #F6F7F4;
+    background-image:
+      radial-gradient(ellipse 55% 45% at 8% 12%, rgba(164, 222, 202, 0.28), transparent 70%),
+      radial-gradient(ellipse 52% 45% at 92% 16%, rgba(243, 213, 165, 0.30), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 50% 48%, rgba(186, 216, 236, 0.16), transparent 75%);
+    background-attachment: fixed;
+    color: #17211E;
   }
 
   :focus-visible {
-    outline: 2px solid #0F5C48;
+    outline: 2px solid #16634D;
     outline-offset: 3px;
   }
 }
 
 /* ============================================================================
-   HALLMARK EDITORIAL ARCHITECTURAL SYSTEM (Furrow / Atelier Craft)
+   AGROPHYSICS SOFT ATMOSPHERIC HALLMARK SYSTEM (Inspired by Banner & Keyframes)
    ============================================================================ */
 
 .hallmark-grid-bg {
-  background-color: #F7F5F0;
+  position: relative;
   background-image:
-    linear-gradient(to right, rgba(20, 20, 19, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 20, 19, 0.045) 1px, transparent 1px);
-  background-size: 36px 36px;
+    radial-gradient(ellipse 60% 55% at 6% 18%, rgba(164, 222, 202, 0.30), transparent 68%),
+    radial-gradient(ellipse 58% 52% at 94% 22%, rgba(245, 214, 165, 0.34), transparent 68%),
+    linear-gradient(to right, rgba(23, 33, 30, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 33, 30, 0.032) 1px, transparent 1px);
+  background-size: auto, auto, 38px 38px, 38px 38px;
 }
 
 .font-editorial {
@@ -58,19 +68,27 @@
   letter-spacing: -0.015em;
 }
 
+.brand-gradient-text {
+  background: linear-gradient(115deg, #16634D 0%, #17667E 55%, #1D5B84 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 .hairline-card {
-  background: #FFFFFF;
-  border: 1px solid #DFDAD0;
-  border-radius: 1rem;
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 220ms ease,
-              box-shadow 220ms ease;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #DCE2DD;
+  border-radius: 1.125rem;
+  backdrop-filter: blur(8px);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 240ms ease,
+              box-shadow 240ms ease;
 }
 
 .hairline-card-hover:hover {
   transform: translateY(-2px);
-  border-color: #B8B1A3;
-  box-shadow: 0 12px 28px -12px rgba(20, 20, 19, 0.12);
+  border-color: #B6C5BC;
+  box-shadow: 0 14px 32px -14px rgba(22, 55, 44, 0.12);
 }
 
 .editorial-btn {
@@ -83,7 +101,8 @@
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
               background-color 180ms ease,
               border-color 180ms ease,
-              color 180ms ease;
+              color 180ms ease,
+              box-shadow 180ms ease;
   cursor: pointer;
 }
 
@@ -98,8 +117,8 @@
 .editorial-image-wrap {
   overflow: hidden;
   border-radius: 0.875rem;
-  border: 1px solid #DFDAD0;
-  background-color: #EFECE4;
+  border: 1px solid #DCE2DD;
+  background-color: #ECEEE9;
 }
 
 .editorial-image-wrap img {

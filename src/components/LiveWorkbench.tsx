@@ -41,7 +41,7 @@ const INSTALL_MODES = [
 export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: WorkbenchTab }) {
   const [tab, setTab] = useState<WorkbenchTab>(initialTab);
 
-  // --- TAB 1: TUGAS, ANALISIS DATA & KREATIF (MAIN SERVICE) ---
+  // --- TAB 1: TUGAS, ANALISIS DATA & KREATIF ---
   const [scope, setScope] = useState<string>(DATA_SCOPES[0]);
   const [topic, setTopic] = useState('');
   const [deadline, setDeadline] = useState('');
@@ -93,6 +93,15 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
       setQuery(qParam);
       runFixitSearch(qParam, 'laptop');
     }
+
+    const onSwitchTab = (e: Event) => {
+      const detail = (e as CustomEvent<WorkbenchTab>).detail;
+      if (detail === 'data' || detail === 'fixit' || detail === 'field') {
+        setTab(detail);
+      }
+    };
+    window.addEventListener('agrofisika:switch-tab', onSwitchTab);
+    return () => window.removeEventListener('agrofisika:switch-tab', onSwitchTab);
   }, []);
 
   const dataWaUrl = buildWhatsAppUrl(
@@ -121,21 +130,39 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
     `Halo EcoOnField (Agrofisika), saya ingin konsultasi instalasi sistem:\n• Area Instalasi: ${luasAre} Are (~${installCalc.points} titik distribusi)\n• Mode Kebutuhan: ${installCalc.modeLabel} · Output ${emiterType.toUpperCase()} ${emiterRate} L/j\n• Estimasi Kapasitas Harian: ${installCalc.liters} L (~${installCalc.mins} mnt)\nMohon informasi konsultasi instalasi / mist-flow / otomasi.`
   );
 
+  const tabConfigs = [
+    {
+      id: 'data' as const,
+      label: 'Tugas & Data',
+      icon: BarChart3,
+      activeClass: 'border-[#B9D9CA] bg-[#EBF5F0] text-[#145541]',
+      iconActive: 'text-[#16634D]',
+    },
+    {
+      id: 'fixit' as const,
+      label: 'Servis & Shopee',
+      icon: Wrench,
+      activeClass: 'border-[#BDD3E4] bg-[#ECF3F9] text-[#1A4E73]',
+      iconActive: 'text-[#1D5B84]',
+    },
+    {
+      id: 'field' as const,
+      label: 'Instalasi Sistem',
+      icon: Settings2,
+      activeClass: 'border-[#E2CCA9] bg-[#FAF2E5] text-[#784818]',
+      iconActive: 'text-[#8A5620]',
+    },
+  ];
+
   return (
-    <div className="hairline-card overflow-hidden bg-white shadow-[0_20px_50px_-24px_rgba(20,20,19,0.16)]">
-      {/* Visitor-Centric 3-Tab Switcher (Clear Everyday Labels, Single-Line on Mobile) */}
+    <div className="hairline-card overflow-hidden bg-white/95 shadow-[0_22px_54px_-24px_rgba(20,42,35,0.16)]">
+      {/* Soft Pastel Tab Switcher (Inspired by Agrophysics Banner Pills) */}
       <div
         role="tablist"
         aria-label="Pilih Layanan Agrofisika"
-        className="grid grid-cols-3 gap-1 border-b border-hairline bg-paper p-1.5"
+        className="grid grid-cols-3 gap-1.5 border-b border-hairline bg-[#F3F5F2]/90 p-1.5"
       >
-        {(
-          [
-            { id: 'data', label: 'Tugas & Data', icon: BarChart3 },
-            { id: 'fixit', label: 'Servis & Shopee', icon: Wrench },
-            { id: 'field', label: 'Instalasi Sistem', icon: Settings2 },
-          ] as const
-        ).map((item) => {
+        {tabConfigs.map((item) => {
           const Icon = item.icon;
           const active = tab === item.id;
           return (
@@ -145,13 +172,13 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
               aria-selected={active}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`flex items-center justify-center gap-1.5 rounded-lg border px-1.5 py-2.5 text-[11px] font-semibold whitespace-nowrap transition-all cursor-pointer sm:px-3 sm:text-sm ${
+              className={`flex items-center justify-center gap-1.5 rounded-xl border px-1.5 py-2.5 text-[11px] font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer sm:px-3 sm:text-sm ${
                 active
-                  ? 'border-hairline bg-white text-ink shadow-xs'
-                  : 'border-transparent text-muted hover:bg-paper-alt/60 hover:text-ink'
+                  ? `${item.activeClass} shadow-[0_2px_10px_-4px_rgba(20,40,32,0.12)]`
+                  : 'border-transparent text-muted hover:bg-white/70 hover:text-ink'
               }`}
             >
-              <Icon className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-forest' : 'text-muted'}`} />
+              <Icon className={`h-3.5 w-3.5 shrink-0 ${active ? item.iconActive : 'text-muted'}`} />
               <span>{item.label}</span>
             </button>
           );
@@ -159,11 +186,37 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
       </div>
 
       {/* ====================================================================
-          PANEL 1: BANTUAN TUGAS, ANALISIS DATA (SPSS/EXCEL) & ANIMASI
+          PANEL 1: TUGAS, ANALISIS DATA & ANIMASI (SOFT MINT-SAGE ATMOSPHERE)
           ==================================================================== */}
       {tab === 'data' && (
-        <div role="tabpanel" className="p-4 sm:p-6">
-          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <div
+          role="tabpanel"
+          className="relative overflow-hidden bg-gradient-to-br from-[#F4FAF7]/90 via-white to-[#F9FBF9] p-4 sm:p-6"
+        >
+          {/* Soft Aesthetic Sine/Distribution Illustration Watermark */}
+          <svg
+            viewBox="0 0 360 120"
+            fill="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-6 -top-4 h-36 w-80 opacity-45"
+          >
+            <path
+              d="M0 95 C 70 95, 95 22, 165 22 C 235 22, 260 95, 360 95"
+              stroke="#86C5AE"
+              strokeWidth="1.5"
+              strokeDasharray="4 4"
+            />
+            <path
+              d="M20 102 C 95 102, 125 38, 185 38 C 245 38, 275 102, 355 102"
+              stroke="#5BA88D"
+              strokeWidth="1.75"
+              opacity="0.65"
+            />
+            <circle cx="165" cy="22" r="4" fill="#16634D" opacity="0.4" />
+            <circle cx="185" cy="38" r="3.5" fill="#1D5B84" opacity="0.35" />
+          </svg>
+
+          <div className="relative mb-4 flex flex-wrap items-baseline justify-between gap-2">
             <div>
               <h2 className="text-sm font-bold text-ink sm:text-base">
                 Penyelesaian Tugas, Konsultasi Analisis Data (SPSS/Excel) &amp; Desain/Animasi
@@ -174,7 +227,7 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
             </div>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-12">
+          <div className="relative grid gap-6 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-7">
               <div className="grid gap-2 sm:grid-cols-2">
                 {DATA_SCOPES.map((s) => {
@@ -184,14 +237,14 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
                       key={s}
                       type="button"
                       onClick={() => setScope(s)}
-                      className={`flex items-start gap-2 rounded-xl border p-3 text-left text-xs transition-colors cursor-pointer ${
+                      className={`flex items-start gap-2 rounded-xl border p-3 text-left text-xs transition-all cursor-pointer ${
                         active
-                          ? 'border-forest bg-forest-soft font-semibold text-ink'
-                          : 'border-hairline bg-paper text-muted hover:text-ink'
+                          ? 'border-[#8FC4B0] bg-[#E8F4EE] font-semibold text-[#134636] shadow-2xs'
+                          : 'border-hairline bg-white/85 text-muted hover:border-[#B6CEC3] hover:text-ink'
                       }`}
                     >
                       <CheckCircle2
-                        className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${active ? 'text-forest' : 'text-hairline'}`}
+                        className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${active ? 'text-[#16634D]' : 'text-hairline'}`}
                       />
                       <span>{s}</span>
                     </button>
@@ -206,7 +259,7 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
                   onChange={(e) => setTopic(e.target.value)}
                   aria-label="Detail tugas, olah data, atau desain"
                   placeholder="Jelaskan singkat tugas / data / produk Anda..."
-                  className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-hairline bg-white/90 px-3.5 py-2.5 text-sm text-ink focus:border-[#16634D] focus:bg-white focus:outline-none"
                 />
                 <input
                   type="text"
@@ -214,7 +267,7 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
                   onChange={(e) => setDeadline(e.target.value)}
                   aria-label="Target selesai"
                   placeholder="Target selesai (mis. 3 hari / minggu ini)"
-                  className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-hairline bg-white/90 px-3.5 py-2.5 text-sm text-ink focus:border-[#16634D] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -222,34 +275,33 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
                 href={dataWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-btn w-full bg-ink py-3 text-xs text-paper hover:bg-forest sm:text-sm"
+                className="editorial-btn w-full bg-[#16634D] py-3 text-xs text-white hover:bg-[#114D3B] sm:text-sm"
               >
                 <Send className="h-4 w-4" />
                 <span>Konsultasi Tugas / Olah Data via WhatsApp</span>
               </a>
             </div>
 
-            {/* Right: Concrete Deliverable Preview */}
-            <div className="flex flex-col justify-between rounded-xl border border-hairline bg-paper p-4 lg:col-span-5">
+            <div className="flex flex-col justify-between rounded-xl border border-[#D4E5DC] bg-[#F2F8F5]/85 p-4 lg:col-span-5">
               <div>
                 <div className="flex items-center justify-between font-mono text-[11px] text-muted">
                   <span>CONTOH HASIL OLAH DATA</span>
-                  <span className="font-semibold text-forest">SPSS &amp; Excel</span>
+                  <span className="font-semibold text-[#16634D]">SPSS &amp; Excel</span>
                 </div>
-                <div className="mt-2.5 overflow-hidden rounded-lg border border-hairline bg-white">
+                <div className="mt-2.5 overflow-hidden rounded-lg border border-[#D4E5DC] bg-white">
                   <table className="w-full text-left font-mono text-[11px]">
-                    <thead className="border-b border-hairline bg-paper-alt/60 text-muted">
+                    <thead className="border-b border-[#E3EEE8] bg-[#F5FAF7] text-muted">
                       <tr>
                         <th className="px-3 py-1.5 font-medium">Perlakuan</th>
                         <th className="px-3 py-1.5 text-right font-medium">Rataan</th>
                         <th className="px-3 py-1.5 text-right font-medium">Notasi 5%</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-hairline/70 text-ink">
+                    <tbody className="divide-y divide-[#EBF3EE] text-ink">
                       <tr>
                         <td className="px-3 py-1.5">Perlakuan Optimal</td>
                         <td className="px-3 py-1.5 text-right font-semibold">842,6</td>
-                        <td className="px-3 py-1.5 text-right font-semibold text-forest">a</td>
+                        <td className="px-3 py-1.5 text-right font-semibold text-[#16634D]">a</td>
                       </tr>
                       <tr>
                         <td className="px-3 py-1.5">Perlakuan Menengah</td>
@@ -270,7 +322,7 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
                 {['ANOVA / Uji Lanjut', 'Regresi & Korelasi', 'Excel Ber-rumus', 'Desain & Iklan 3D'].map((chip) => (
                   <span
                     key={chip}
-                    className="rounded-full border border-hairline bg-white px-2.5 py-0.5 text-[11px] font-medium text-muted"
+                    className="rounded-full border border-[#D4E5DC] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#3E594E]"
                   >
                     {chip}
                   </span>
@@ -282,11 +334,27 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
       )}
 
       {/* ====================================================================
-          PANEL 2: SERVIS LAPTOP/HP & CEK HARGA KOMPONEN SHOPEE
+          PANEL 2: SERVIS & SHOPEE (SOFT ICE-SLATE ATMOSPHERE)
           ==================================================================== */}
       {tab === 'fixit' && (
-        <div role="tabpanel" className="p-4 sm:p-6">
-          <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+        <div
+          role="tabpanel"
+          className="relative overflow-hidden bg-gradient-to-br from-[#F3F8FC]/95 via-white to-[#F9FBFC] p-4 sm:p-6"
+        >
+          {/* Soft Precision Circuit Contour Illustration Watermark */}
+          <svg
+            viewBox="0 0 320 120"
+            fill="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-4 -top-2 h-32 w-72 opacity-40"
+          >
+            <path d="M40 20 H150 L175 45 H290" stroke="#8CB4D2" strokeWidth="1.5" />
+            <path d="M90 10 H185 L215 40 H310" stroke="#A6C6DF" strokeWidth="1.25" strokeDasharray="3 3" />
+            <rect x="142" y="37" width="16" height="16" rx="4" stroke="#5A8EB6" strokeWidth="1.5" />
+            <circle cx="40" cy="20" r="3" fill="#1D5B84" opacity="0.4" />
+          </svg>
+
+          <div className="relative mb-3 flex flex-wrap items-start justify-between gap-2">
             <div>
               <h2 className="text-sm font-bold text-ink sm:text-base">
                 Servis Laptop &amp; HP, Instalasi Software, serta Cek Harga Komponen Shopee
@@ -295,12 +363,12 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
                 Ketik seri perangkat Anda untuk melihat komponen yang cocok beserta perbandingan harga toko resmi di Shopee.
               </p>
             </div>
-            <span className="rounded-full border border-hairline bg-paper px-3 py-1 font-mono text-[11px] font-medium text-forest">
+            <span className="rounded-full border border-[#C9DBE9] bg-[#EDF4FA] px-3 py-1 font-mono text-[11px] font-medium text-[#1D5B84]">
               Lokasi Servis: Denpasar, Bali
             </span>
           </div>
 
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap gap-1.5">
               {(
                 [
@@ -315,8 +383,8 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
                   onClick={() => setCategory(c.id)}
                   className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
                     category === c.id
-                      ? 'bg-ink text-paper'
-                      : 'border border-hairline bg-paper text-muted hover:text-ink'
+                      ? 'bg-[#1D5B84] text-white'
+                      : 'border border-hairline bg-white text-muted hover:text-ink'
                   }`}
                 >
                   {c.label}
@@ -333,7 +401,7 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
                     setQuery(preset.query);
                     runFixitSearch(preset.query, preset.category);
                   }}
-                  className="rounded-full border border-hairline bg-paper px-2.5 py-0.5 text-[11px] text-muted hover:border-ink hover:text-ink cursor-pointer"
+                  className="rounded-full border border-[#D3E1EC] bg-[#F4F8FB] px-2.5 py-0.5 text-[11px] text-[#3E5E75] hover:border-[#1D5B84] hover:text-[#1D5B84] cursor-pointer"
                 >
                   {preset.label.replace('HP EliteBook 845 G8 — ', '845 G8 ')}
                 </button>
@@ -346,7 +414,7 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
               e.preventDefault();
               runFixitSearch(query, category);
             }}
-            className="mt-3 flex flex-col gap-2 sm:flex-row"
+            className="relative mt-3 flex flex-col gap-2 sm:flex-row"
           >
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
@@ -357,13 +425,13 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
                 maxLength={200}
                 aria-label="Ketik model laptop, ponsel, atau komponen"
                 placeholder="Contoh: HP EliteBook 845 G8 upgrade SSD 1TB"
-                className="w-full rounded-xl border border-hairline bg-paper py-2.5 pl-10 pr-3 text-sm font-medium text-ink focus:border-ink focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-hairline bg-white py-2.5 pl-10 pr-3 text-sm font-medium text-ink focus:border-[#1D5B84] focus:outline-none"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="editorial-btn shrink-0 bg-forest px-5 py-2.5 text-xs text-white hover:bg-ink disabled:opacity-60 sm:text-sm"
+              className="editorial-btn shrink-0 bg-[#1D5B84] px-5 py-2.5 text-xs text-white hover:bg-[#154565] disabled:opacity-60 sm:text-sm"
             >
               {loading ? (
                 <>
@@ -376,29 +444,29 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
             </button>
           </form>
 
-          <div className="mt-5 grid gap-5 lg:grid-cols-12">
-            <div className="flex flex-col justify-between rounded-xl border border-hairline bg-paper p-4 lg:col-span-5">
+          <div className="relative mt-5 grid gap-5 lg:grid-cols-12">
+            <div className="flex flex-col justify-between rounded-xl border border-[#D4E2EE] bg-[#F2F7FB]/90 p-4 lg:col-span-5">
               <div>
-                <div className="font-mono text-[11px] text-forest">SPESIFIKASI COCOK</div>
+                <div className="font-mono text-[11px] text-[#1D5B84]">SPESIFIKASI COCOK</div>
                 <h3 className="mt-1 font-editorial text-2xl leading-snug text-ink">
                   {fixitResult.deviceSummary}
                 </h3>
                 <ul className="mt-3 space-y-2 text-xs leading-relaxed text-ink/85">
                   {fixitResult.compatibleSpecs.slice(0, 3).map((s, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-forest" />
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1D5B84]" />
                       <span>{s}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-4 border-t border-hairline pt-3">
+              <div className="mt-4 border-t border-[#DCE7F0] pt-3">
                 <a
                   href={fixitWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-btn w-full bg-ink py-2.5 text-xs text-paper hover:bg-forest"
+                  className="editorial-btn w-full bg-ink py-2.5 text-xs text-paper hover:bg-[#1D5B84]"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   <span>Nego Jasa Servis / Pasang via WA</span>
@@ -416,21 +484,21 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
                     onClick={() => setSelectedPart(item)}
                     className={`rounded-xl border p-3.5 transition-colors cursor-pointer ${
                       isSelected
-                        ? 'border-forest bg-forest-soft/35'
-                        : 'border-hairline bg-white hover:border-ink/30'
+                        ? 'border-[#84AFCF] bg-[#EEF5FA]'
+                        : 'border-hairline bg-white hover:border-[#B5CDDF]'
                     }`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2 text-[11px]">
-                          <span className="rounded-full bg-[#FFF1E6] px-2 py-0.5 font-medium text-[#C2410C]">
+                          <span className="rounded-full bg-[#F7ECE6] px-2 py-0.5 font-medium text-[#9E4B31]">
                             {item.storeType}
                           </span>
                           <span className="truncate font-mono text-muted">{item.brand}</span>
                         </div>
                         <div className="mt-1 text-sm font-bold text-ink">{item.name}</div>
                       </div>
-                      <div className="shrink-0 font-mono text-xs font-semibold text-forest">
+                      <div className="shrink-0 font-mono text-xs font-semibold text-[#16634D]">
                         {item.estimatedPrice}
                       </div>
                     </div>
@@ -441,7 +509,7 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 rounded-full bg-[#EA580C] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#C2410C]"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#AD5438] px-3 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-[#8E432B]"
                       >
                         <ExternalLink className="h-3 w-3" />
                         <span>Cek Shopee (Tanpa Login)</span>
@@ -466,11 +534,35 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
       )}
 
       {/* ====================================================================
-          PANEL 3: KONSULTASI INSTALASI SISTEM, MIST/FLOW & OTOMASI
+          PANEL 3: INSTALASI SISTEM & OTOMASI (SOFT WARM SAND-APRICOT ATMOSPHERE)
           ==================================================================== */}
       {tab === 'field' && (
-        <div role="tabpanel" className="p-4 sm:p-6">
-          <div className="mb-4">
+        <div
+          role="tabpanel"
+          className="relative overflow-hidden bg-gradient-to-br from-[#FBF6EC]/95 via-white to-[#FCFBF8] p-4 sm:p-6"
+        >
+          {/* Soft Hydraulic Wave & Dual-Tank Contour Watermark */}
+          <svg
+            viewBox="0 0 340 120"
+            fill="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-4 -top-2 h-32 w-72 opacity-45"
+          >
+            <path
+              d="M10 45 Q 85 15, 160 45 T 310 45"
+              stroke="#D8B37C"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M10 68 Q 85 38, 160 68 T 310 68"
+              stroke="#C99B63"
+              strokeWidth="1.25"
+              strokeDasharray="4 4"
+            />
+            <circle cx="160" cy="45" r="3.5" fill="#8A5620" opacity="0.35" />
+          </svg>
+
+          <div className="relative mb-4">
             <h2 className="text-sm font-bold text-ink sm:text-base">
               Konsultasi Instalasi Sistem Distribusi Air, Mist/Flow &amp; Perangkat Otomasi
             </h2>
@@ -479,15 +571,15 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
             </p>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-12">
+          <div className="relative grid gap-6 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
-              <div className="rounded-xl border border-hairline bg-paper p-3.5">
+              <div className="rounded-xl border border-[#E6D6BE] bg-[#FAF4E8]/90 p-3.5">
                 <div className="flex items-center justify-between text-xs font-semibold text-ink">
                   <label htmlFor="wb-luas" className="flex items-center gap-1.5">
-                    <Sliders className="h-3.5 w-3.5 text-forest" />
+                    <Sliders className="h-3.5 w-3.5 text-[#8A5620]" />
                     <span>Luas Area Instalasi</span>
                   </label>
-                  <span className="font-mono text-forest">
+                  <span className="font-mono text-[#8A5620]">
                     {luasAre} Are ({luasAre * 100} m²)
                   </span>
                 </div>
@@ -498,7 +590,7 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
                   max={20}
                   value={luasAre}
                   onChange={(e) => setLuasAre(Number(e.target.value))}
-                  className="mt-2.5 w-full accent-[#0F5C48] cursor-pointer"
+                  className="mt-2.5 w-full accent-[#8A5620] cursor-pointer"
                 />
               </div>
 
@@ -510,8 +602,8 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
                     onClick={() => setModeIdx(idx)}
                     className={`rounded-lg border px-1.5 py-2 text-[11px] font-medium cursor-pointer sm:text-xs ${
                       modeIdx === idx
-                        ? 'border-forest bg-forest-soft font-semibold text-ink'
-                        : 'border-hairline bg-paper text-muted hover:text-ink'
+                        ? 'border-[#C99B63] bg-[#F7EBD9] font-semibold text-[#693F14]'
+                        : 'border-hairline bg-white text-muted hover:text-ink'
                     }`}
                   >
                     {m.label}
@@ -528,8 +620,8 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
                       onClick={() => setEmiterType(t)}
                       className={`flex-1 rounded-lg border py-2 font-mono text-xs font-semibold uppercase cursor-pointer ${
                         emiterType === t
-                          ? 'border-ink bg-ink text-paper'
-                          : 'border-hairline bg-paper text-muted'
+                          ? 'border-[#784818] bg-[#784818] text-white'
+                          : 'border-hairline bg-white text-muted'
                       }`}
                     >
                       {t}
@@ -544,8 +636,8 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
                       onClick={() => setEmiterRate(r)}
                       className={`flex-1 rounded-lg border py-2 font-mono text-xs font-semibold cursor-pointer ${
                         emiterRate === r
-                          ? 'border-forest bg-forest text-white'
-                          : 'border-hairline bg-paper text-muted'
+                          ? 'border-[#16634D] bg-[#16634D] text-white'
+                          : 'border-hairline bg-white text-muted'
                       }`}
                     >
                       {r} L/j
@@ -557,36 +649,36 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
 
             <div className="flex flex-col justify-between space-y-4 lg:col-span-7">
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                <div className="rounded-xl border border-hairline bg-paper p-3">
+                <div className="rounded-xl border border-[#E6D6BE] bg-[#FAF4E8]/75 p-3">
                   <div className="font-mono text-[10px] text-muted">TITIK OUTPUT</div>
                   <div className="mt-0.5 font-editorial text-2xl text-ink">{installCalc.points}</div>
                   <div className="text-[11px] text-muted">Titik instalasi</div>
                 </div>
-                <div className="rounded-xl border border-hairline bg-paper p-3">
+                <div className="rounded-xl border border-[#E6D6BE] bg-[#FAF4E8]/75 p-3">
                   <div className="font-mono text-[10px] text-muted">DEBIT HARIAN</div>
-                  <div className="mt-0.5 font-editorial text-2xl text-forest">{installCalc.liters} L</div>
+                  <div className="mt-0.5 font-editorial text-2xl text-[#16634D]">{installCalc.liters} L</div>
                   <div className="text-[11px] text-muted">~{installCalc.mins} mnt aktif</div>
                 </div>
-                <div className="rounded-xl border border-hairline bg-paper p-3">
+                <div className="rounded-xl border border-[#E6D6BE] bg-[#FAF4E8]/75 p-3">
                   <div className="font-mono text-[10px] text-muted">TANDON A / B</div>
                   <div className="mt-0.5 font-editorial text-2xl text-ink">
                     {installCalc.tankA}/{installCalc.tankB}L
                   </div>
                   <div className="text-[11px] text-muted">Utama / Campur</div>
                 </div>
-                <div className="rounded-xl border border-hairline bg-paper p-3">
+                <div className="rounded-xl border border-[#E6D6BE] bg-[#FAF4E8]/75 p-3">
                   <div className="font-mono text-[10px] text-muted">KESERAGAMAN</div>
-                  <div className="mt-0.5 font-editorial text-2xl text-ink">{installCalc.eu}%</div>
+                  <div className="mt-0.5 font-editorial text-2xl text-[#784818]">{installCalc.eu}%</div>
                   <div className="text-[11px] text-muted">
                     {emiterType === 'pc' ? 'Tekanan rata' : 'Bervariasi'}
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-hairline bg-paper px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E6D6BE] bg-[#FAF4E8]/85 px-4 py-3">
                 <a
                   href="/blueprint-bhuana-giri"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-forest underline underline-offset-4 hover:text-ink"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#784818] underline underline-offset-4 hover:text-ink"
                 >
                   <span>Panduan Teknis &amp; Kalibrasi Instalasi</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -595,7 +687,7 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
                   href={installWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-btn bg-ink px-4 py-2 text-xs text-paper hover:bg-forest"
+                  className="editorial-btn bg-[#784818] px-4 py-2 text-xs text-white hover:bg-[#5D3711]"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   <span>Konsultasi Instalasi via WA</span>
