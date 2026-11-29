@@ -29,7 +29,7 @@ export interface CultureGalleryItem {
 
 export const SITE_CONFIG = {
   brandName: 'AGROFISIKA',
-  domain: 'agrofisika-portal.pages.dev',
+  domain: 'agrofisika.pages.dev',
   tagline: 'Rekayasa Lapangan, Riset Data, dan Klinik Perangkat.',
   subTagline:
     'Portal karya dan layanan terapan — mulai dari pendampingan analisis skripsi, perbaikan serta upgrade perangkat laptop dan ponsel, hingga perancangan irigasi tetes presisi.',

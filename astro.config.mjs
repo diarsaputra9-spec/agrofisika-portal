@@ -4,7 +4,7 @@ import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://agrofisika-portal.pages.dev',
+  site: 'https://agrofisika.pages.dev',
   output: 'static',
   adapter: cloudflare({
     platformProxy: {
