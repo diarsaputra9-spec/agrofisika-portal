@@ -9,7 +9,7 @@ const SELECTED_WORKS = [
     title: 'Ekofismartfarm',
     meta: 'Smart Farm · Plant Factory',
     summary:
-      'Prototipe budidaya cerdas dan pengaturan aliran hara dua tandon berbasis pemantauan mikroklimat.',
+      'Prototipe budidaya cerdas dan pengaturan aliran nutrisi berbasis pemantauan mikroklimat.',
     image: '/images/studio-2tandon.jpg',
     actionLabel: 'ekofismartfarm.vercel.app',
     href: 'https://ekofismartfarm.vercel.app',
@@ -20,7 +20,7 @@ const SELECTED_WORKS = [
     title: 'EcoStudio 3D',
     meta: 'Animasi 3D · Iklan Produk',
     summary:
-      'Visualisasi edukasi sains bergaya miniatur 3D dan produksi video promosi vertikal siap tayang.',
+      'Visualisasi edukasi bergaya miniatur 3D serta produksi desain dan video promosi produk.',
     image: '/images/showcase-ecostudio.jpg',
     actionLabel: 'Tonton di YouTube',
     href: 'https://www.youtube.com/@agrophysics',
@@ -31,20 +31,20 @@ const SELECTED_WORKS = [
     title: 'Jarvis Autonomous',
     meta: 'Sistem Otomasi · Python',
     summary:
-      'Eksperimen otomasi kerja untuk perutean perintah lintas alat, pengolahan dokumen, dan riset.',
+      'Pengembangan sistem otomasi kerja untuk perutean perintah lintas alat dan pengelolaan dokumen.',
     image: '/images/showcase-jarvis.jpg',
-    actionLabel: 'Diskusi Teknis',
+    actionLabel: 'Diskusi Sistem',
     href: buildWhatsAppUrl('Halo Agrofisika, saya tertarik berdiskusi mengenai sistem otomasi Jarvis Autonomous.'),
     external: true,
   },
   {
     id: 'bhuana-giri',
-    title: 'Studi Irigasi Bhuana Giri',
-    meta: '851 mdpl · 864 Tanaman',
+    title: 'Instalasi Sistem Bhuana Giri',
+    meta: '851 mdpl · 864 Titik Output',
     summary:
-      'Pengujian lapangan keseragaman debit emiter dan protokol kalibrasi enam langkah di lereng Gunung Agung.',
+      'Implementasi instalasi jaringan distribusi dua tandon dan kalibrasi tekanan lapangan.',
     image: '/images/hero-drip-irrigation.jpg',
-    actionLabel: 'Buka Checklist Lapangan',
+    actionLabel: 'Lihat Panduan Instalasi',
     href: '/blueprint-bhuana-giri',
     external: false,
   },
@@ -53,21 +53,21 @@ const SELECTED_WORKS = [
 
 <BaseLayout>
   <!-- ======================================================================
-       BAND 1 — PRODUCT-LED HERO + FULL LIVE WORKBENCH ABOVE THE FOLD
+       BAND 1 — VISITOR-CLEAR HERO + 3-TAB LIVE SERVICE WORKBENCH
        ====================================================================== -->
   <section id="workbench" class="hallmark-grid-bg border-b border-hairline">
     <div class="mx-auto max-w-5xl px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14">
       <div class="mx-auto max-w-2xl text-center">
-        <h1 class="font-editorial text-4xl leading-[1.05] text-ink sm:text-6xl">
-          Rekayasa lapangan, <span class="italic text-forest">analitik data</span>, dan klinik perangkat.
+        <h1 class="font-editorial text-4xl leading-[1.06] text-ink sm:text-6xl">
+          Bantuan tugas &amp; <span class="italic text-forest">analisis data</span>, servis perangkat, dan instalasi sistem.
         </h1>
         <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-          Cek harga komponen resmi Shopee, susun konsultasi olah data &amp; kreatif, atau hitung kebutuhan irigasi lahan langsung di bawah ini.
+          Konsultasi penyelesaian tugas, olah data SPSS &amp; Excel, pembuatan desain/animasi, cek harga part Shopee untuk servis laptop/HP, hingga instalasi sistem dan otomasi.
         </p>
       </div>
 
       <div class="mt-7 sm:mt-9">
-        <LiveWorkbench client:load />
+        <LiveWorkbench client:load initialTab="data" />
       </div>
     </div>
   </section>
@@ -79,10 +79,10 @@ const SELECTED_WORKS = [
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="flex flex-col justify-between gap-2 border-b border-obsidian-line pb-6 sm:flex-row sm:items-end">
         <h2 class="font-editorial text-3xl text-white sm:text-4xl">
-          Karya &amp; studi terapan.
+          Rekam jejak proyek &amp; instalasi.
         </h2>
         <p class="font-mono text-xs text-[#8A877F]">
-          4 proyek aktif · Pratinjau &amp; ruang kolaborasi
+          4 proyek terpilah · Pratinjau karya &amp; implementasi
         </p>
       </div>
 

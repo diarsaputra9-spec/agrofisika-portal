@@ -30,9 +30,9 @@ export interface CultureGalleryItem {
 export const SITE_CONFIG = {
   brandName: 'AGROFISIKA',
   domain: 'agrofisika.pages.dev',
-  tagline: 'Rekayasa Lapangan, Riset Data, dan Klinik Perangkat.',
+  tagline: 'Bantuan Tugas & Analisis Data, Servis Perangkat, dan Instalasi Sistem.',
   subTagline:
-    'Portal karya dan layanan terapan — mulai dari pendampingan analisis skripsi, perbaikan serta upgrade perangkat laptop dan ponsel, hingga perancangan irigasi tetes presisi.',
+    'Konsultasi penyelesaian tugas, olah data SPSS & Excel, desain/animasi promosi, cek harga komponen resmi Shopee untuk servis laptop/HP, hingga instalasi sistem dan otomasi.',
   location: 'Bali, Indonesia · 851 mdpl',
   creator: {
     name: 'Mandala Putra',

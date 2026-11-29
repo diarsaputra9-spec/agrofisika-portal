@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   Wrench,
   BarChart3,
-  Droplets,
+  Settings2,
   Search,
   ExternalLink,
   ShoppingBag,
@@ -23,25 +23,30 @@ import {
 } from '../data/ecofixit-catalog';
 import { buildWhatsAppUrl } from '../data/site.config';
 
-type WorkbenchTab = 'fixit' | 'data' | 'field';
+type WorkbenchTab = 'data' | 'fixit' | 'field';
 
 const DATA_SCOPES = [
-  'Olah Data SPSS / Excel (ANOVA, BNT, DMRT, Regresi)',
-  'Pendampingan & Konsultasi Karya Ilmiah',
-  'Desain Visual / Video Animasi Iklan Produk',
-  'Kebutuhan Khusus (Diskusi Ruang Lingkup)',
+  'Bantuan Tugas & Konsultasi Karya Ilmiah',
+  'Analisis Data SPSS & Microsoft Excel',
+  'Desain Visual & Animasi Promosi Produk',
+  'Konsultasi Kebutuhan Lainnya (Fleksibel)',
 ] as const;
 
-const FIELD_PHASES = [
-  { id: 'veg', label: 'Vegetatif', kc: 0.65, ml: 350 },
-  { id: 'gen', label: 'Generatif', kc: 0.95, ml: 550 },
-  { id: 'panen', label: 'Puncak Panen', kc: 1.05, ml: 650 },
+const INSTALL_MODES = [
+  { id: 'ringan', label: 'Skala Kecil / Kebun', ml: 350 },
+  { id: 'standar', label: 'Intensif / Produksi', ml: 550 },
+  { id: 'maksimal', label: 'Kebutuhan Puncak', ml: 650 },
 ] as const;
 
-export default function LiveWorkbench({ initialTab = 'fixit' }: { initialTab?: WorkbenchTab }) {
+export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: WorkbenchTab }) {
   const [tab, setTab] = useState<WorkbenchTab>(initialTab);
 
-  // --- TAB 1: ECOFIXIT STATE ---
+  // --- TAB 1: TUGAS, ANALISIS DATA & KREATIF (MAIN SERVICE) ---
+  const [scope, setScope] = useState<string>(DATA_SCOPES[0]);
+  const [topic, setTopic] = useState('');
+  const [deadline, setDeadline] = useState('');
+
+  // --- TAB 2: SERVIS PERANGKAT & CEK HARGA SHOPEE ---
   const [category, setCategory] = useState<FixitCategory>('laptop');
   const [query, setQuery] = useState('HP EliteBook 845 G8 upgrade SSD 1TB');
   const [loading, setLoading] = useState(false);
@@ -50,14 +55,9 @@ export default function LiveWorkbench({ initialTab = 'fixit' }: { initialTab?: W
   );
   const [selectedPart, setSelectedPart] = useState<ShopeeRecommendation | null>(null);
 
-  // --- TAB 2: ECOFREETASK STATE ---
-  const [scope, setScope] = useState<string>(DATA_SCOPES[0]);
-  const [topic, setTopic] = useState('');
-  const [deadline, setDeadline] = useState('');
-
-  // --- TAB 3: ECOONFIELD STATE ---
+  // --- TAB 3: INSTALASI SISTEM & OTOMASI ---
   const [luasAre, setLuasAre] = useState(4);
-  const [phaseIdx, setPhaseIdx] = useState(1);
+  const [modeIdx, setModeIdx] = useState(1);
   const [emiterType, setEmiterType] = useState<'pc' | 'non-pc'>('pc');
   const [emiterRate, setEmiterRate] = useState<2 | 4>(2);
 
@@ -95,46 +95,45 @@ export default function LiveWorkbench({ initialTab = 'fixit' }: { initialTab?: W
     }
   }, []);
 
-  // --- COMPUTED OUTPUTS ---
+  const dataWaUrl = buildWhatsAppUrl(
+    `Halo Agrofisika, saya ingin konsultasi bantuan:\n• Kebutuhan: ${scope}\n• Detail Tugas / Data / Produk: ${topic.trim() || '(dijelaskan di chat)'}\n• Target Waktu: ${deadline.trim() || 'Fleksibel'}`
+  );
+
   const activePart = selectedPart || fixitResult.recommendations[0];
   const fixitWaUrl = buildWhatsAppUrl(
     activePart
-      ? `Halo EcoFixit (Agrofisika), saya ingin konsultasi & nego perbaikan/upgrade:\n• Perangkat: ${fixitResult.query}\n• Part Pilihan: ${activePart.name} (${activePart.estimatedPrice})\nMohon info jadwal & estimasi jasanya.`
+      ? `Halo EcoFixit (Agrofisika), saya ingin konsultasi servis/upgrade:\n• Perangkat: ${fixitResult.query}\n• Referensi Komponen Shopee: ${activePart.name} (${activePart.estimatedPrice})\nMohon info jadwal & estimasi jasanya.`
       : fixitResult.whatsappDraftMessage
   );
 
-  const dataWaUrl = buildWhatsAppUrl(
-    `Halo EcoFreeTask (Agrofisika), saya ingin berkonsultasi:\n• Layanan: ${scope}\n• Topik / Produk: ${topic.trim() || '(dijelaskan di chat)'}\n• Perkiraan Tenggat: ${deadline.trim() || 'Fleksibel'}`
-  );
-
-  const fieldCalc = useMemo(() => {
-    const p = FIELD_PHASES[phaseIdx];
-    const plants = Math.round(luasAre * 216);
-    const liters = Math.round((plants * p.ml) / 1000);
-    const mins = Math.max(5, Math.round((liters / (plants * emiterRate)) * 60));
+  const installCalc = useMemo(() => {
+    const m = INSTALL_MODES[modeIdx];
+    const points = Math.round(luasAre * 216);
+    const liters = Math.round((points * m.ml) / 1000);
+    const mins = Math.max(5, Math.round((liters / (points * emiterRate)) * 60));
     const tankA = Math.max(500, Math.ceil((liters * 1.2) / 250) * 250);
     const tankB = Math.max(250, Math.ceil((liters * 0.35) / 100) * 100);
     const eu = emiterType === 'pc' ? 93.4 : 74.8;
-    return { plants, liters, mins, tankA, tankB, eu, phaseLabel: p.label };
-  }, [luasAre, phaseIdx, emiterType, emiterRate]);
+    return { points, liters, mins, tankA, tankB, eu, modeLabel: m.label };
+  }, [luasAre, modeIdx, emiterType, emiterRate]);
 
-  const fieldWaUrl = buildWhatsAppUrl(
-    `Halo EcoOnField (Agrofisika), saya ingin konsultasi irigasi lahan:\n• Luas: ${luasAre} Are (${fieldCalc.plants} tanaman)\n• Fase: ${fieldCalc.phaseLabel} · Emiter ${emiterType.toUpperCase()} ${emiterRate} L/j\n• Estimasi Air: ${fieldCalc.liters} L/hari (~${fieldCalc.mins} mnt)`
+  const installWaUrl = buildWhatsAppUrl(
+    `Halo EcoOnField (Agrofisika), saya ingin konsultasi instalasi sistem:\n• Area Instalasi: ${luasAre} Are (~${installCalc.points} titik distribusi)\n• Mode Kebutuhan: ${installCalc.modeLabel} · Output ${emiterType.toUpperCase()} ${emiterRate} L/j\n• Estimasi Kapasitas Harian: ${installCalc.liters} L (~${installCalc.mins} mnt)\nMohon informasi konsultasi instalasi / mist-flow / otomasi.`
   );
 
   return (
     <div className="hairline-card overflow-hidden bg-white shadow-[0_20px_50px_-24px_rgba(20,20,19,0.16)]">
-      {/* Dub / Linear Notched 3-Tab Switcher (Single-Line Safe on 390px Mobile) */}
+      {/* Visitor-Centric 3-Tab Switcher (Clear Everyday Labels, Single-Line on Mobile) */}
       <div
         role="tablist"
-        aria-label="Pilih Layanan Interaktif"
-        className="grid grid-cols-3 border-b border-hairline bg-paper p-1.5 gap-1"
+        aria-label="Pilih Layanan Agrofisika"
+        className="grid grid-cols-3 gap-1 border-b border-hairline bg-paper p-1.5"
       >
         {(
           [
-            { id: 'fixit', label: 'Fixit × Shopee', icon: Wrench },
-            { id: 'data', label: 'Data & Kreatif', icon: BarChart3 },
-            { id: 'field', label: 'Irigasi Lahan', icon: Droplets },
+            { id: 'data', label: 'Tugas & Data', icon: BarChart3 },
+            { id: 'fixit', label: 'Servis & Shopee', icon: Wrench },
+            { id: 'field', label: 'Instalasi Sistem', icon: Settings2 },
           ] as const
         ).map((item) => {
           const Icon = item.icon;
@@ -146,10 +145,10 @@ export default function LiveWorkbench({ initialTab = 'fixit' }: { initialTab?: W
               aria-selected={active}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`flex items-center justify-center gap-1.5 rounded-lg px-2 py-2.5 text-xs font-semibold whitespace-nowrap transition-all cursor-pointer sm:text-sm ${
+              className={`flex items-center justify-center gap-1.5 rounded-lg border px-1.5 py-2.5 text-[11px] font-semibold whitespace-nowrap transition-all cursor-pointer sm:px-3 sm:text-sm ${
                 active
-                  ? 'bg-white text-ink shadow-xs border border-hairline'
-                  : 'text-muted hover:text-ink hover:bg-paper-alt/60 border border-transparent'
+                  ? 'border-hairline bg-white text-ink shadow-xs'
+                  : 'border-transparent text-muted hover:bg-paper-alt/60 hover:text-ink'
               }`}
             >
               <Icon className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-forest' : 'text-muted'}`} />
@@ -160,17 +159,149 @@ export default function LiveWorkbench({ initialTab = 'fixit' }: { initialTab?: W
       </div>
 
       {/* ====================================================================
-          PANEL 1: ECOFIXIT × SHOPEE LIVE RADAR
+          PANEL 1: BANTUAN TUGAS, ANALISIS DATA (SPSS/EXCEL) & ANIMASI
+          ==================================================================== */}
+      {tab === 'data' && (
+        <div role="tabpanel" className="p-4 sm:p-6">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-bold text-ink sm:text-base">
+                Penyelesaian Tugas, Konsultasi Analisis Data (SPSS/Excel) &amp; Desain/Animasi
+              </h2>
+              <p className="text-xs text-muted">
+                Pilih jenis bantuan yang Anda perlukan, tulis gambaran singkatnya, lalu diskusikan langsung via WhatsApp.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-7">
+              <div className="grid gap-2 sm:grid-cols-2">
+                {DATA_SCOPES.map((s) => {
+                  const active = scope === s;
+                  return (
+                    <button
+                      key={s}
+                      type="button"
+                      onClick={() => setScope(s)}
+                      className={`flex items-start gap-2 rounded-xl border p-3 text-left text-xs transition-colors cursor-pointer ${
+                        active
+                          ? 'border-forest bg-forest-soft font-semibold text-ink'
+                          : 'border-hairline bg-paper text-muted hover:text-ink'
+                      }`}
+                    >
+                      <CheckCircle2
+                        className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${active ? 'text-forest' : 'text-hairline'}`}
+                      />
+                      <span>{s}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <input
+                  type="text"
+                  value={topic}
+                  onChange={(e) => setTopic(e.target.value)}
+                  aria-label="Detail tugas, olah data, atau desain"
+                  placeholder="Jelaskan singkat tugas / data / produk Anda..."
+                  className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:bg-white focus:outline-none"
+                />
+                <input
+                  type="text"
+                  value={deadline}
+                  onChange={(e) => setDeadline(e.target.value)}
+                  aria-label="Target selesai"
+                  placeholder="Target selesai (mis. 3 hari / minggu ini)"
+                  className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:bg-white focus:outline-none"
+                />
+              </div>
+
+              <a
+                href={dataWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="editorial-btn w-full bg-ink py-3 text-xs text-paper hover:bg-forest sm:text-sm"
+              >
+                <Send className="h-4 w-4" />
+                <span>Konsultasi Tugas / Olah Data via WhatsApp</span>
+              </a>
+            </div>
+
+            {/* Right: Concrete Deliverable Preview */}
+            <div className="flex flex-col justify-between rounded-xl border border-hairline bg-paper p-4 lg:col-span-5">
+              <div>
+                <div className="flex items-center justify-between font-mono text-[11px] text-muted">
+                  <span>CONTOH HASIL OLAH DATA</span>
+                  <span className="font-semibold text-forest">SPSS &amp; Excel</span>
+                </div>
+                <div className="mt-2.5 overflow-hidden rounded-lg border border-hairline bg-white">
+                  <table className="w-full text-left font-mono text-[11px]">
+                    <thead className="border-b border-hairline bg-paper-alt/60 text-muted">
+                      <tr>
+                        <th className="px-3 py-1.5 font-medium">Perlakuan</th>
+                        <th className="px-3 py-1.5 text-right font-medium">Rataan</th>
+                        <th className="px-3 py-1.5 text-right font-medium">Notasi 5%</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-hairline/70 text-ink">
+                      <tr>
+                        <td className="px-3 py-1.5">Perlakuan Optimal</td>
+                        <td className="px-3 py-1.5 text-right font-semibold">842,6</td>
+                        <td className="px-3 py-1.5 text-right font-semibold text-forest">a</td>
+                      </tr>
+                      <tr>
+                        <td className="px-3 py-1.5">Perlakuan Menengah</td>
+                        <td className="px-3 py-1.5 text-right">791,4</td>
+                        <td className="px-3 py-1.5 text-right">ab</td>
+                      </tr>
+                      <tr>
+                        <td className="px-3 py-1.5">Kontrol</td>
+                        <td className="px-3 py-1.5 text-right">648,2</td>
+                        <td className="px-3 py-1.5 text-right text-muted">c</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="mt-3 flex flex-wrap gap-1.5 pt-2">
+                {['ANOVA / Uji Lanjut', 'Regresi & Korelasi', 'Excel Ber-rumus', 'Desain & Iklan 3D'].map((chip) => (
+                  <span
+                    key={chip}
+                    className="rounded-full border border-hairline bg-white px-2.5 py-0.5 text-[11px] font-medium text-muted"
+                  >
+                    {chip}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ====================================================================
+          PANEL 2: SERVIS LAPTOP/HP & CEK HARGA KOMPONEN SHOPEE
           ==================================================================== */}
       {tab === 'fixit' && (
         <div role="tabpanel" className="p-4 sm:p-6">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mb-3">
+            <h2 className="text-sm font-bold text-ink sm:text-base">
+              Servis Laptop &amp; HP, Instalasi Software, serta Cek Harga Komponen Shopee
+            </h2>
+            <p className="text-xs text-muted">
+              Ketik seri perangkat Anda untuk melihat komponen yang cocok beserta perbandingan harga toko resmi di Shopee.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap gap-1.5">
               {(
                 [
-                  { id: 'laptop', label: 'Laptop' },
-                  { id: 'smartphone', label: 'Smartphone' },
-                  { id: 'iot', label: 'Komponen IoT' },
+                  { id: 'laptop', label: 'Laptop (SSD/RAM/Windows)' },
+                  { id: 'smartphone', label: 'HP (Layar/Baterai)' },
+                  { id: 'iot', label: 'Komponen Otomasi' },
                 ] as const
               ).map((c) => (
                 <button
@@ -180,7 +311,7 @@ export default function LiveWorkbench({ initialTab = 'fixit' }: { initialTab?: W
                   className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
                     category === c.id
                       ? 'bg-ink text-paper'
-                      : 'bg-paper text-muted border border-hairline hover:text-ink'
+                      : 'border border-hairline bg-paper text-muted hover:text-ink'
                   }`}
                 >
                   {c.label}
@@ -220,14 +351,14 @@ export default function LiveWorkbench({ initialTab = 'fixit' }: { initialTab?: W
                 onChange={(e) => setQuery(e.target.value)}
                 maxLength={200}
                 aria-label="Ketik model laptop, ponsel, atau komponen"
-                placeholder="Ketik tipe laptop/HP & kebutuhan (mis. HP EliteBook 845 G8 upgrade SSD 1TB)"
+                placeholder="Contoh: HP EliteBook 845 G8 upgrade SSD 1TB"
                 className="w-full rounded-xl border border-hairline bg-paper py-2.5 pl-10 pr-3 text-sm font-medium text-ink focus:border-ink focus:bg-white focus:outline-none"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="editorial-btn bg-forest px-5 py-2.5 text-xs text-white hover:bg-ink sm:text-sm shrink-0 disabled:opacity-60"
+              className="editorial-btn shrink-0 bg-forest px-5 py-2.5 text-xs text-white hover:bg-ink disabled:opacity-60 sm:text-sm"
             >
               {loading ? (
                 <>
@@ -241,11 +372,10 @@ export default function LiveWorkbench({ initialTab = 'fixit' }: { initialTab?: W
           </form>
 
           <div className="mt-5 grid gap-5 lg:grid-cols-12">
-            {/* Specs Summary */}
-            <div className="rounded-xl border border-hairline bg-paper p-4 lg:col-span-5 flex flex-col justify-between">
+            <div className="flex flex-col justify-between rounded-xl border border-hairline bg-paper p-4 lg:col-span-5">
               <div>
-                <div className="font-mono text-[11px] text-forest">SPESIFIKASI KOMPATIBEL</div>
-                <h3 className="mt-1 font-editorial text-2xl text-ink leading-snug">
+                <div className="font-mono text-[11px] text-forest">SPESIFIKASI COCOK</div>
+                <h3 className="mt-1 font-editorial text-2xl leading-snug text-ink">
                   {fixitResult.deviceSummary}
                 </h3>
                 <ul className="mt-3 space-y-2 text-xs leading-relaxed text-ink/85">
@@ -266,12 +396,11 @@ export default function LiveWorkbench({ initialTab = 'fixit' }: { initialTab?: W
                   className="editorial-btn w-full bg-ink py-2.5 text-xs text-paper hover:bg-forest"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
-                  <span>Nego Jasa &amp; Konsultasi WA</span>
+                  <span>Nego Jasa Servis / Pasang via WA</span>
                 </a>
               </div>
             </div>
 
-            {/* Shopee Reference List */}
             <div className="space-y-2.5 lg:col-span-7">
               {fixitResult.recommendations.slice(0, 3).map((item, idx) => {
                 const isSelected = activePart?.name === item.name;
@@ -292,11 +421,11 @@ export default function LiveWorkbench({ initialTab = 'fixit' }: { initialTab?: W
                           <span className="rounded-full bg-[#FFF1E6] px-2 py-0.5 font-medium text-[#C2410C]">
                             {item.storeType}
                           </span>
-                          <span className="font-mono text-muted truncate">{item.brand}</span>
+                          <span className="truncate font-mono text-muted">{item.brand}</span>
                         </div>
                         <div className="mt-1 text-sm font-bold text-ink">{item.name}</div>
                       </div>
-                      <div className="font-mono text-xs font-semibold text-forest shrink-0">
+                      <div className="shrink-0 font-mono text-xs font-semibold text-forest">
                         {item.estimatedPrice}
                       </div>
                     </div>
@@ -332,240 +461,141 @@ export default function LiveWorkbench({ initialTab = 'fixit' }: { initialTab?: W
       )}
 
       {/* ====================================================================
-          PANEL 2: ECOFREETASK — ANALITIK DATA, RISET & ANIMASI PRODUK
+          PANEL 3: KONSULTASI INSTALASI SISTEM, MIST/FLOW & OTOMASI
           ==================================================================== */}
-      {tab === 'data' && (
-        <div role="tabpanel" className="grid gap-6 p-4 sm:p-6 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-7">
-            <div className="grid gap-1.5 sm:grid-cols-2">
-              {DATA_SCOPES.map((s) => {
-                const active = scope === s;
-                return (
+      {tab === 'field' && (
+        <div role="tabpanel" className="p-4 sm:p-6">
+          <div className="mb-4">
+            <h2 className="text-sm font-bold text-ink sm:text-base">
+              Konsultasi Instalasi Sistem Distribusi Air, Mist/Flow &amp; Perangkat Otomasi
+            </h2>
+            <p className="text-xs text-muted">
+              Hitung cepat estimasi titik distribusi, kapasitas tandon, dan kebutuhan aliran untuk rencana instalasi Anda.
+            </p>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-5">
+              <div className="rounded-xl border border-hairline bg-paper p-3.5">
+                <div className="flex items-center justify-between text-xs font-semibold text-ink">
+                  <label htmlFor="wb-luas" className="flex items-center gap-1.5">
+                    <Sliders className="h-3.5 w-3.5 text-forest" />
+                    <span>Luas Area Instalasi</span>
+                  </label>
+                  <span className="font-mono text-forest">
+                    {luasAre} Are ({luasAre * 100} m²)
+                  </span>
+                </div>
+                <input
+                  id="wb-luas"
+                  type="range"
+                  min={1}
+                  max={20}
+                  value={luasAre}
+                  onChange={(e) => setLuasAre(Number(e.target.value))}
+                  className="mt-2.5 w-full accent-[#0F5C48] cursor-pointer"
+                />
+              </div>
+
+              <div className="grid grid-cols-3 gap-1.5">
+                {INSTALL_MODES.map((m, idx) => (
                   <button
-                    key={s}
+                    key={m.id}
                     type="button"
-                    onClick={() => setScope(s)}
-                    className={`flex items-start gap-2 rounded-xl border p-2.5 text-left text-xs transition-colors cursor-pointer ${
-                      active
+                    onClick={() => setModeIdx(idx)}
+                    className={`rounded-lg border px-1.5 py-2 text-[11px] font-medium cursor-pointer sm:text-xs ${
+                      modeIdx === idx
                         ? 'border-forest bg-forest-soft font-semibold text-ink'
                         : 'border-hairline bg-paper text-muted hover:text-ink'
                     }`}
                   >
-                    <CheckCircle2
-                      className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${active ? 'text-forest' : 'text-hairline'}`}
-                    />
-                    <span>{s}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              <input
-                type="text"
-                value={topic}
-                onChange={(e) => setTopic(e.target.value)}
-                aria-label="Topik riset atau nama produk"
-                placeholder="Topik riset / metode / nama produk..."
-                className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:bg-white focus:outline-none"
-              />
-              <input
-                type="text"
-                value={deadline}
-                onChange={(e) => setDeadline(e.target.value)}
-                aria-label="Perkiraan tenggat waktu"
-                placeholder="Perkiraan tenggat (mis. 5 hari / pekan depan)"
-                className="w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:bg-white focus:outline-none"
-              />
-            </div>
-
-            <a
-              href={dataWaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="editorial-btn w-full bg-ink py-3 text-xs text-paper hover:bg-forest sm:text-sm"
-            >
-              <Send className="h-4 w-4" />
-              <span>Kirim Ringkasan Konsultasi ke WhatsApp</span>
-            </a>
-          </div>
-
-          {/* Right: Live Output Standard Preview */}
-          <div className="rounded-xl border border-hairline bg-paper p-4 lg:col-span-5 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between font-mono text-[11px] text-muted">
-                <span>STANDAR KELUARAN ANALITIK</span>
-                <span className="text-forest font-semibold">KK = 6,42%</span>
-              </div>
-              <div className="mt-2.5 overflow-hidden rounded-lg border border-hairline bg-white">
-                <table className="w-full text-left font-mono text-[11px]">
-                  <thead className="border-b border-hairline bg-paper-alt/60 text-muted">
-                    <tr>
-                      <th className="px-3 py-1.5 font-medium">Perlakuan</th>
-                      <th className="px-3 py-1.5 font-medium text-right">Rataan</th>
-                      <th className="px-3 py-1.5 font-medium text-right">Uji 5%</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-hairline/70 text-ink">
-                    <tr>
-                      <td className="px-3 py-1.5">T2 × P3 (Optimal)</td>
-                      <td className="px-3 py-1.5 text-right font-semibold">842,6</td>
-                      <td className="px-3 py-1.5 text-right text-forest font-semibold">a</td>
-                    </tr>
-                    <tr>
-                      <td className="px-3 py-1.5">T2 × P2</td>
-                      <td className="px-3 py-1.5 text-right">791,4</td>
-                      <td className="px-3 py-1.5 text-right">ab</td>
-                    </tr>
-                    <tr>
-                      <td className="px-3 py-1.5">T1 × P1 (Kontrol)</td>
-                      <td className="px-3 py-1.5 text-right">648,2</td>
-                      <td className="px-3 py-1.5 text-right text-muted">c</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div className="mt-3 flex flex-wrap gap-1.5 pt-2">
-              {['Excel Ber-rumus', 'Output SPSS', 'Tabel Siap Saji', 'Animasi 3D Produk'].map((chip) => (
-                <span
-                  key={chip}
-                  className="rounded-full border border-hairline bg-white px-2.5 py-0.5 text-[11px] font-medium text-muted"
-                >
-                  {chip}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ====================================================================
-          PANEL 3: ECOONFIELD — SIMULATOR IRIGASI TETES LANGSUNG
-          ==================================================================== */}
-      {tab === 'field' && (
-        <div role="tabpanel" className="grid gap-6 p-4 sm:p-6 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-5">
-            <div className="rounded-xl border border-hairline bg-paper p-3.5">
-              <div className="flex items-center justify-between text-xs font-semibold text-ink">
-                <label htmlFor="wb-luas" className="flex items-center gap-1.5">
-                  <Sliders className="h-3.5 w-3.5 text-forest" />
-                  <span>Luas Lahan</span>
-                </label>
-                <span className="font-mono text-forest">
-                  {luasAre} Are ({luasAre * 100} m²)
-                </span>
-              </div>
-              <input
-                id="wb-luas"
-                type="range"
-                min={1}
-                max={20}
-                value={luasAre}
-                onChange={(e) => setLuasAre(Number(e.target.value))}
-                className="mt-2.5 w-full accent-[#0F5C48] cursor-pointer"
-              />
-            </div>
-
-            <div className="grid grid-cols-3 gap-1.5">
-              {FIELD_PHASES.map((p, idx) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => setPhaseIdx(idx)}
-                  className={`rounded-lg border py-2 text-xs font-medium cursor-pointer ${
-                    phaseIdx === idx
-                      ? 'border-forest bg-forest-soft font-semibold text-ink'
-                      : 'border-hairline bg-paper text-muted hover:text-ink'
-                  }`}
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              <div className="flex gap-1">
-                {(['pc', 'non-pc'] as const).map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => setEmiterType(t)}
-                    className={`flex-1 rounded-lg border py-2 font-mono text-xs font-semibold uppercase cursor-pointer ${
-                      emiterType === t
-                        ? 'border-ink bg-ink text-paper'
-                        : 'border-hairline bg-paper text-muted'
-                    }`}
-                  >
-                    {t}
+                    {m.label}
                   </button>
                 ))}
               </div>
-              <div className="flex gap-1">
-                {([2, 4] as const).map((r) => (
-                  <button
-                    key={r}
-                    type="button"
-                    onClick={() => setEmiterRate(r)}
-                    className={`flex-1 rounded-lg border py-2 font-mono text-xs font-semibold cursor-pointer ${
-                      emiterRate === r
-                        ? 'border-forest bg-forest text-white'
-                        : 'border-hairline bg-paper text-muted'
-                    }`}
-                  >
-                    {r} L/j
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
 
-          <div className="flex flex-col justify-between space-y-4 lg:col-span-7">
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-              <div className="rounded-xl border border-hairline bg-paper p-3">
-                <div className="font-mono text-[10px] text-muted">POPULASI</div>
-                <div className="mt-0.5 font-editorial text-2xl text-ink">{fieldCalc.plants}</div>
-                <div className="text-[11px] text-muted">Tanaman</div>
-              </div>
-              <div className="rounded-xl border border-hairline bg-paper p-3">
-                <div className="font-mono text-[10px] text-muted">AIR / HARI</div>
-                <div className="mt-0.5 font-editorial text-2xl text-forest">{fieldCalc.liters} L</div>
-                <div className="text-[11px] text-muted">~{fieldCalc.mins} mnt</div>
-              </div>
-              <div className="rounded-xl border border-hairline bg-paper p-3">
-                <div className="font-mono text-[10px] text-muted">TANDON A / B</div>
-                <div className="mt-0.5 font-editorial text-2xl text-ink">
-                  {fieldCalc.tankA}/{fieldCalc.tankB}L
+              <div className="grid grid-cols-2 gap-2">
+                <div className="flex gap-1">
+                  {(['pc', 'non-pc'] as const).map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => setEmiterType(t)}
+                      className={`flex-1 rounded-lg border py-2 font-mono text-xs font-semibold uppercase cursor-pointer ${
+                        emiterType === t
+                          ? 'border-ink bg-ink text-paper'
+                          : 'border-hairline bg-paper text-muted'
+                      }`}
+                    >
+                      {t}
+                    </button>
+                  ))}
                 </div>
-                <div className="text-[11px] text-muted">Bilas / Hara</div>
-              </div>
-              <div className="rounded-xl border border-hairline bg-paper p-3">
-                <div className="font-mono text-[10px] text-muted">UNIFORMITY</div>
-                <div className="mt-0.5 font-editorial text-2xl text-ink">{fieldCalc.eu}%</div>
-                <div className="text-[11px] text-muted">
-                  {emiterType === 'pc' ? 'Stabil lereng' : 'Timpang'}
+                <div className="flex gap-1">
+                  {([2, 4] as const).map((r) => (
+                    <button
+                      key={r}
+                      type="button"
+                      onClick={() => setEmiterRate(r)}
+                      className={`flex-1 rounded-lg border py-2 font-mono text-xs font-semibold cursor-pointer ${
+                        emiterRate === r
+                          ? 'border-forest bg-forest text-white'
+                          : 'border-hairline bg-paper text-muted'
+                      }`}
+                    >
+                      {r} L/j
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-hairline bg-paper px-4 py-3">
-              <a
-                href="/blueprint-bhuana-giri"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-forest underline underline-offset-4 hover:text-ink"
-              >
-                <span>Checklist Kalibrasi 6 Langkah</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href={fieldWaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="editorial-btn bg-ink px-4 py-2 text-xs text-paper hover:bg-forest"
-              >
-                <MessageCircle className="h-3.5 w-3.5" />
-                <span>Konsultasi Lahan via WA</span>
-              </a>
+            <div className="flex flex-col justify-between space-y-4 lg:col-span-7">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                <div className="rounded-xl border border-hairline bg-paper p-3">
+                  <div className="font-mono text-[10px] text-muted">TITIK OUTPUT</div>
+                  <div className="mt-0.5 font-editorial text-2xl text-ink">{installCalc.points}</div>
+                  <div className="text-[11px] text-muted">Titik instalasi</div>
+                </div>
+                <div className="rounded-xl border border-hairline bg-paper p-3">
+                  <div className="font-mono text-[10px] text-muted">DEBIT HARIAN</div>
+                  <div className="mt-0.5 font-editorial text-2xl text-forest">{installCalc.liters} L</div>
+                  <div className="text-[11px] text-muted">~{installCalc.mins} mnt aktif</div>
+                </div>
+                <div className="rounded-xl border border-hairline bg-paper p-3">
+                  <div className="font-mono text-[10px] text-muted">TANDON A / B</div>
+                  <div className="mt-0.5 font-editorial text-2xl text-ink">
+                    {installCalc.tankA}/{installCalc.tankB}L
+                  </div>
+                  <div className="text-[11px] text-muted">Utama / Campur</div>
+                </div>
+                <div className="rounded-xl border border-hairline bg-paper p-3">
+                  <div className="font-mono text-[10px] text-muted">KESERAGAMAN</div>
+                  <div className="mt-0.5 font-editorial text-2xl text-ink">{installCalc.eu}%</div>
+                  <div className="text-[11px] text-muted">
+                    {emiterType === 'pc' ? 'Tekanan rata' : 'Bervariasi'}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-hairline bg-paper px-4 py-3">
+                <a
+                  href="/blueprint-bhuana-giri"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-forest underline underline-offset-4 hover:text-ink"
+                >
+                  <span>Panduan Teknis &amp; Kalibrasi Instalasi</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={installWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="editorial-btn bg-ink px-4 py-2 text-xs text-paper hover:bg-forest"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  <span>Konsultasi Instalasi via WA</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>

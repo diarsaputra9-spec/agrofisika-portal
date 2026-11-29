@@ -12,27 +12,27 @@ interface QuickDestination {
 
 const DESTINATIONS: QuickDestination[] = [
   {
-    id: 'ecofixit',
-    label: 'EcoFixit × Shopee — Upgrade Laptop, Ponsel & IoT',
-    sub: 'Cek kecocokan spesifikasi & perbandingan harga resmi Shopee',
-    href: '/?tab=fixit#workbench',
-    tag: 'Konsol',
-    icon: 'fixit',
-  },
-  {
     id: 'ecofreetask',
-    label: 'EcoFreeTask — Analisis SPSS/Excel, Riset & Animasi',
-    sub: 'Olah data penelitian terstruktur & produksi visual promosi',
+    label: 'Tugas & Data — Konsultasi Tugas, SPSS/Excel & Animasi',
+    sub: 'Penyelesaian tugas, olah data penelitian & pembuatan desain/animasi',
     href: '/?tab=data#workbench',
-    tag: 'Konsol',
+    tag: 'Layanan',
     icon: 'task',
   },
   {
+    id: 'ecofixit',
+    label: 'Servis & Shopee — Upgrade Laptop, Ponsel & Cek Harga Part',
+    sub: 'Servis software/hardware & perbandingan harga toko resmi Shopee',
+    href: '/?tab=fixit#workbench',
+    tag: 'Layanan',
+    icon: 'fixit',
+  },
+  {
     id: 'ecoonfield',
-    label: 'EcoOnField — Simulator Irigasi Tetes 2 Tandon',
-    sub: 'Hitung kuota air harian, ukuran tandon & keseragaman lereng',
+    label: 'Instalasi Sistem — Distribusi Air, Mist/Flow & Otomasi',
+    sub: 'Konsultasi instalasi jaringan lapangan & estimasi kapasitas tandon',
     href: '/?tab=field#workbench',
-    tag: 'Konsol',
+    tag: 'Instalasi',
     icon: 'field',
   },
   {
