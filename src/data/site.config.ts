@@ -36,10 +36,10 @@ export const SITE_CONFIG = {
   location: 'Bali, Indonesia · 851 mdpl',
   creator: {
     name: 'Mandala Putra',
-    role: 'Asisten Dosen · Rekayasa Agrofisika · Kreator Independen',
-    bio: 'Bekerja di pertemuan antara fisika pertanian lapangan, analisis data penelitian, visualisasi 3D, dan rekayasa perangkat keras. Portal ini dirancang sebagai ruang pamer karya sekaligus jembatan konsultasi terbuka bagi mahasiswa, rekan media sosial, dan praktisi lapangan.',
+    role: 'Praktisi Riset, Rekayasa Terapan & Kreator Digital',
+    bio: 'Berfokus pada pengembangan solusi praktis di bidang pertanian presisi, pengolahan data penelitian, visualisasi 3D, serta rekayasa perangkat keras. Portal ini hadir sebagai ruang dokumentasi karya sekaligus jembatan konsultasi terbuka bagi rekan kolaborasi, praktisi lapangan, maupun pelaku usaha.',
     availabilityNote:
-      'Setiap layanan dikerjakan sesuai kapasitas dan bidang keahlian personal. Kebutuhan khusus di luar daftar tetap terbuka untuk didiskusikan terlebih dahulu lewat WhatsApp.',
+      'Setiap proyek dan konsultasi dijalankan secara terstruktur, transparan, dan berorientasi pada hasil yang dapat diverifikasi. Kebutuhan khusus di luar daftar layanan tetap terbuka untuk didiskusikan terlebih dahulu lewat WhatsApp.',
   },
   whatsappNumber:
     (typeof import.meta !== 'undefined' && import.meta.env?.PUBLIC_WA_NUMBER) ||

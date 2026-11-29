@@ -30,13 +30,13 @@ export const INTERACTIVE_PORTALS: PortalSummary[] = [
     id: 'ecofreetask',
     name: 'EcoFreeTask',
     href: '/ecofreetask',
-    label: 'Asisten Dosen & Kreatif',
-    title: 'Pendampingan Skripsi, Analisis SPSS/Excel & Animasi Produk',
+    label: 'Analitik Data & Studio Kreatif',
+    title: 'Analisis Data SPSS/Excel, Pendampingan Riset & Animasi Produk',
     description:
-      'Layanan utama pendampingan riset mahasiswa, pengolahan data statistik terstruktur, serta pembuatan desain dan video animasi untuk promosi produk.',
+      'Layanan pengolahan data statistik terstruktur, pendampingan penyusunan karya ilmiah, serta pembuatan desain dan video animasi untuk promosi produk.',
     bullets: [
       'Olah data SPSS & Excel ber-rumus (RAK/RAL, ANOVA, BNT/DMRT, Regresi)',
-      'Konsultasi metode & penyusunan tabel pembahasan Bab IV',
+      'Konsultasi metode & penyusunan tabel pembahasan hasil secara rapi',
       'Desain visual & video animasi promosi bagi pelaku usaha maupun kreator',
     ],
     imagePath: '/images/studio-2tandon.jpg',
@@ -147,11 +147,11 @@ export const ECOFREETASK_SERVICES = [
   },
   {
     id: 'pendampingan-skripsi',
-    badge: 'Asisten Dosen',
-    title: 'Konsultasi & Pendampingan Skripsi',
+    badge: 'Pendampingan Riset',
+    title: 'Konsultasi & Pendampingan Karya Ilmiah',
     description:
       'Pendampingan bertahap mulai dari pemetaan metode penelitian, tabulasi data pengamatan, struktur pembahasan hasil, hingga perapian tata letak naskah ilmiah.',
-    deliverables: ['Bedah rancangan & alur Bab III–IV', 'Peninjauan tabel, grafik & kesimpulan', 'Diskusi konsep agar siap saat sidang'],
+    deliverables: ['Bedah rancangan & alur metode hingga hasil', 'Peninjauan tabel, grafik & kesimpulan', 'Diskusi konsep agar siap saat presentasi'],
   },
   {
     id: 'desain-animasi',
