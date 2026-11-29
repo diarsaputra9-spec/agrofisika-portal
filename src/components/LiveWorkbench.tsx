@@ -286,13 +286,18 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
           ==================================================================== */}
       {tab === 'fixit' && (
         <div role="tabpanel" className="p-4 sm:p-6">
-          <div className="mb-3">
-            <h2 className="text-sm font-bold text-ink sm:text-base">
-              Servis Laptop &amp; HP, Instalasi Software, serta Cek Harga Komponen Shopee
-            </h2>
-            <p className="text-xs text-muted">
-              Ketik seri perangkat Anda untuk melihat komponen yang cocok beserta perbandingan harga toko resmi di Shopee.
-            </p>
+          <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-bold text-ink sm:text-base">
+                Servis Laptop &amp; HP, Instalasi Software, serta Cek Harga Komponen Shopee
+              </h2>
+              <p className="text-xs text-muted">
+                Ketik seri perangkat Anda untuk melihat komponen yang cocok beserta perbandingan harga toko resmi di Shopee.
+              </p>
+            </div>
+            <span className="rounded-full border border-hairline bg-paper px-3 py-1 font-mono text-[11px] font-medium text-forest">
+              Lokasi Servis: Denpasar, Bali
+            </span>
           </div>
 
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">

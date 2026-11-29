@@ -69,7 +69,7 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
       <div className="border-b border-hairline bg-paper p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="font-mono text-forest">
-            Studi Lapangan · Desa Bhuana Giri (851–900 mdpl)
+            Studi Instalasi · Desa Bhuana Giri, Bali
           </span>
           <span className="font-mono text-muted">Regosol Kelabu · Bebandem, Karangasem</span>
         </div>

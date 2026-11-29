@@ -33,7 +33,7 @@ export const SITE_CONFIG = {
   tagline: 'Bantuan Tugas & Analisis Data, Servis Perangkat, dan Instalasi Sistem.',
   subTagline:
     'Konsultasi penyelesaian tugas, olah data SPSS & Excel, desain/animasi promosi, cek harga komponen resmi Shopee untuk servis laptop/HP, hingga instalasi sistem dan otomasi.',
-  location: 'Bali, Indonesia · 851 mdpl',
+  location: 'Denpasar, Bali',
   creator: {
     name: 'Mandala Putra',
     role: 'Praktisi Riset, Rekayasa Terapan & Kreator Digital',
@@ -72,7 +72,7 @@ export const SITE_CONFIG = {
       platform: 'youtube',
       title: 'Irigasi Tetes 2 Tandon di Lereng Gunung Agung',
       excerpt:
-        'Membedah keseragaman debit emiter dan efisiensi air untuk 864 tanaman cabai di ketinggian 851 mdpl.',
+        'Membedah keseragaman debit emiter dan efisiensi air untuk 864 titik distribusi tanaman.',
       url: '/blueprint-bhuana-giri',
       publishedAt: 'November 2026',
       thumbnail: '/images/hero-drip-irrigation.jpg',

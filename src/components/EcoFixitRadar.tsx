@@ -93,7 +93,7 @@ export default function EcoFixitRadar() {
       <div className="hairline-card bg-white p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="font-mono text-xs text-forest">Pencarian Kompatibilitas &amp; Harga Shopee</p>
-          <span className="text-xs text-muted">Transparan sebelum negosiasi jasa</span>
+          <span className="font-mono text-xs font-medium text-ink">Lokasi Servis: Denpasar, Bali</span>
         </div>
 
         {/* Category Pills */}
