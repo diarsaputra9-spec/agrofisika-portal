@@ -1,72 +1,75 @@
-# Panduan Deploy Cloudflare Pages, Domain Kustom & Sinkronisasi Zapier — AGROFISIKA
+# Panduan Operasional AGROFISIKA (Cloudflare Pages + GitHub)
 
-## 1. Personalisasi Cepat (2 Menit)
-Sebelum *deploy*, ubah data personal Anda di satu tempat:
-- Buka `src/data/site.config.ts`:
-  - Ganti `whatsappNumber` (atau set `PUBLIC_WA_NUMBER` di Cloudflare Dashboard) ke nomor **WhatsApp Business** Anda (`628xxxxxxxxxx`).
-  - Pastikan link `YouTube`, `Instagram`, dan `Facebook` Agrofisik sudah sesuai URL persis akun Anda.
-- Letakkan foto pengalaman asli Anda (format `.webp` atau `.jpg` terkompresi < 300 KB) di `public/images/gallery/` lalu isi `imagePath` di `src/data/site.config.ts`.
-- *(Opsional)* Jika ingin menautkan file HTML 95 KB mentah dari Google Sites *Agrofisika Presisi Bhuana Giri*, simpan sebagai `public/blueprint-bhuana-giri-full.html`.
+**Website live:** https://agrofisika.pages.dev/
+**Repository:** https://github.com/diarsaputra9-spec/agrofisika-portal (branch `main`)
+**Proyek Cloudflare Pages:** `agrofisika` (terhubung ke GitHub → setiap `git push` otomatis deploy ±30 detik)
 
 ---
 
-## 2. Deploy ke Cloudflare Pages (Rp0/bulan + SSL & WAF Otomatis)
-
-### Opsi A — Otomatis via GitHub (Direkomendasikan)
-1. Push folder `agrofisika-web/` ke repository GitHub Anda.
-2. Masuk ke **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
-3. Pilih repository, lalu atur:
-   - **Framework preset:** `Astro`
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-4. Klik **Save and Deploy** → website langsung *live* di `https://agrofisika-portal.pages.dev`.
-
-### Opsi B — Langsung dari Terminal
+## 1. Alur Kerja Harian
 ```powershell
 cd agrofisika-web
-npm.cmd run build
-npx.cmd wrangler pages deploy dist --project-name=agrofisika-portal
+npm.cmd run dev        # pratinjau lokal di http://127.0.0.1:4321
+npm.cmd run test       # 8 tes unit
+npm.cmd run build      # build produksi ke dist/
+git add -A
+git commit -m "pesan perubahan"
+git push origin main   # → Cloudflare otomatis deploy
 ```
+Tidak perlu lagi mengunggah ZIP secara manual.
 
----
+## 2. Tempat Mengubah Konten (semua di `src/data/`)
+| Kebutuhan | File |
+| :--- | :--- |
+| Nomor WhatsApp, lokasi, profil, tautan YouTube/IG/Facebook | `site.config.ts` |
+| Kartu karya & teks layanan EcoFreeTask | `projects.ts` |
+| Katalog komponen & harga referensi EcoFixit | `ecofixit-catalog.ts` |
+| Gambar | `public/images/` (kompres < 400 KB, format `.jpg`/`.webp`) |
 
-## 3. Pasang Domain Kustom (`agrofisika.id` atau `agrofisika.com`)
-- **Jika membeli `agrofisika.com` (~$10–$12/tahun):** Beli langsung di **Cloudflare Dashboard → Domain Registration → Register Domains** (harga modal tanpa markup).
-- **Jika membeli `agrofisika.id` (~Rp220rb–Rp250rb/tahun):** Beli di registrar Indonesia terakreditasi PANDI, lalu tambahkan domain ke Cloudflare (Free Plan) dan arahkan *Nameserver* registrar ke Cloudflare.
-- Hubungkan ke Pages: **Pages Project → Custom domains → Set up a custom domain** → ketik `agrofisika.id` → SSL/HTTPS otomatis aktif dalam hitungan menit!
+Kartu "Rekam jejak proyek" di beranda ada di `src/pages/index.astro` (konstanta `SELECTED_WORKS`).
 
----
+## 3. Variabel Lingkungan (Cloudflare → Pages → agrofisika → Settings → Variables and Secrets)
+| Nama | Jenis | Fungsi | Status |
+| :--- | :--- | :--- | :--- |
+| `PUBLIC_WA_NUMBER` | Plain text | Nomor WhatsApp `6285168956056` | Sudah terpasang |
+| `AGROFISIKA_KV` | KV binding | Penyimpanan feed Zapier | Sudah terikat |
+| `ZAPIER_WEBHOOK_SECRET` | **Secret** | Token otorisasi webhook Zapier (≥ 32 karakter acak) | **Belum diisi** |
+| `GEMINI_API_KEY` | **Secret** | Pencocokan spesifikasi AI di EcoFixit | Opsional |
+| `SERPER_API_KEY` | **Secret** | Indeks harga Shopee live | Opsional |
+| `TURNSTILE_SECRET_KEY` | **Secret** | Anti-bot untuk `/api/ecofixit-search` | Opsional |
 
-## 4. Aktifkan Secrets & Cloudflare KV (Keamanan Server-Side)
-Di **Cloudflare Dashboard → Pages Project → Settings**:
-1. **Environment Variables (Encrypt sebagai Secret):**
-   - `PUBLIC_WA_NUMBER` = `628xxxxxxxxxx`
-   - `GEMINI_API_KEY` = *(API Key Gemini Anda — opsional; tanpa ini EcoFixit otomatis memakai Katalog Kurasi Cerdas)*
-   - `SERPER_API_KEY` = *(API Key Serper.dev 2.500 gratis — opsional untuk indeks harga live Shopee)*
-   - `ZAPIER_WEBHOOK_SECRET` = *(buat string acak panjang ≥ 32 karakter)*
-2. **KV Namespace Binding (untuk Zapier Auto-Sync):**
-   - Buat namespace baru di **Workers & Pages → KV** bernama `AGROFISIKA_KV`.
-   - Di **Pages Project → Settings → Functions → KV namespace bindings**, tambahkan Variable Name: `AGROFISIKA_KV` → pilih namespace tersebut.
+Tanpa kunci opsional, EcoFixit tetap berfungsi penuh memakai katalog kurasi + tautan Shopee.
+Setelah menambah/mengubah variabel, lakukan *Retry deployment* agar terbaca.
 
----
+## 4. Sinkronisasi Zapier (opsional)
+Endpoint penerima feed sudah aktif: `POST https://agrofisika.pages.dev/api/zapier-feed`
+(`GET /api/social-feed` membacanya). Saat ini beranda **tidak menampilkan** strip feed agar halaman tetap ringkas; data tetap tersimpan dan siap dipakai bila nanti ingin ditampilkan lagi.
 
-## 5. Hubungkan Zapier (YouTube, Instagram, Facebook → Website)
-Di **Zapier**, buat 3 Zap sederhana (*Trigger:* New Video in YouTube Channel / New Media in Instagram / New Page Post in Facebook) → *Action:* **Webhooks by Zapier (POST)**:
-- **URL:** `https://agrofisika.id/api/zapier-feed`
-- **Payload Type:** `json`
-- **Headers:**
-  - `Authorization`: `Bearer <isi ZAPIER_WEBHOOK_SECRET Anda>`
-  - `Content-Type`: `application/json`
-- **Data JSON:**
+Pengaturan di Zapier (Webhooks by Zapier → POST):
+- URL: `https://agrofisika.pages.dev/api/zapier-feed`
+- Payload type: `json`
+- Header: `Authorization: Bearer <ZAPIER_WEBHOOK_SECRET>`
+- Data:
 ```json
 {
   "id": "{{id_post}}",
   "platform": "youtube",
-  "title": "{{judul_video_atau_caption}}",
-  "excerpt": "{{deskripsi_singkat}}",
-  "url": "{{link_post}}",
-  "publishedAt": "{{tanggal_publish}}",
+  "title": "{{judul}}",
+  "excerpt": "{{deskripsi}}",
+  "url": "{{link}}",
+  "publishedAt": "{{tanggal}}",
   "tag": "Agrofisik"
 }
 ```
-Setiap kali Anda mengunggah konten baru, bagian **"Update Terbaru dari Kanal Agrofisik"** di halaman depan website akan terbarui otomatis!
+`platform` bernilai `youtube`, `instagram`, atau `facebook`. Maksimal 12 item terbaru disimpan.
+
+## 5. Tautan Resmi Terpasang
+- YouTube: https://www.youtube.com/@agrophysics
+- Instagram: https://www.instagram.com/agrofisika.id/
+- Facebook: https://www.facebook.com/profile.php?id=61596696404988
+- Ekofismartfarm: https://ekofismartfarm.vercel.app
+
+**Catatan Instagram:** Instagram Web mengunci kolom *Links*. Tautan portal hanya tertulis di teks bio. Agar menjadi tautan biru yang bisa diklik: aplikasi Instagram → Edit profil → Tautan → Tambahkan tautan eksternal → `https://agrofisika.pages.dev`.
+
+## 6. Domain Kustom (opsional, berbayar)
+Saat ini memakai domain gratis `agrofisika.pages.dev`. Jika kelak membeli domain: tambahkan di Pages → Custom domains, lalu perbarui `site` di `astro.config.mjs` dan `domain` di `site.config.ts`.
