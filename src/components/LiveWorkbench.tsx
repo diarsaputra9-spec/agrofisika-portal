@@ -160,7 +160,7 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
       <div
         role="tablist"
         aria-label="Pilih Layanan Agrofisika"
-        className="grid grid-cols-3 gap-1 border-b border-hairline bg-[#F3F5F2]/90 p-1 sm:gap-1.5 sm:p-1.5"
+        className="grid grid-cols-[0.88fr_1.06fr_1.06fr] gap-1 border-b border-hairline bg-[#F3F5F2]/90 p-1 sm:grid-cols-3 sm:gap-1.5 sm:p-1.5"
       >
         {tabConfigs.map((item) => {
           const Icon = item.icon;
@@ -258,7 +258,7 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                   aria-label="Detail tugas, olah data, atau desain"
-                  placeholder="Jelaskan singkat tugas / data / produk Anda..."
+                  placeholder="Topik tugas, olah data, atau produk..."
                   className="w-full rounded-xl border border-hairline bg-white/90 px-3.5 py-2.5 text-sm text-ink focus:border-[#16634D] focus:bg-white focus:outline-none"
                 />
                 <input
@@ -266,7 +266,7 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
                   value={deadline}
                   onChange={(e) => setDeadline(e.target.value)}
                   aria-label="Target selesai"
-                  placeholder="Target selesai (mis. 3 hari / minggu ini)"
+                  placeholder="Target selesai (mis. 3 hari lagi)"
                   className="w-full rounded-xl border border-hairline bg-white/90 px-3.5 py-2.5 text-sm text-ink focus:border-[#16634D] focus:bg-white focus:outline-none"
                 />
               </div>
