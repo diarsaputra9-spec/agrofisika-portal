@@ -160,7 +160,7 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
       <div
         role="tablist"
         aria-label="Pilih Layanan Agrofisika"
-        className="grid grid-cols-3 gap-1.5 border-b border-hairline bg-[#F3F5F2]/90 p-1.5"
+        className="grid grid-cols-3 gap-1 border-b border-hairline bg-[#F3F5F2]/90 p-1 sm:gap-1.5 sm:p-1.5"
       >
         {tabConfigs.map((item) => {
           const Icon = item.icon;
@@ -172,14 +172,14 @@ export default function LiveWorkbench({ initialTab = 'data' }: { initialTab?: Wo
               aria-selected={active}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`flex items-center justify-center gap-1.5 rounded-xl border px-1.5 py-2.5 text-[11px] font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer sm:px-3 sm:text-sm ${
+              className={`flex min-w-0 items-center justify-center gap-1 rounded-xl border px-1.5 py-2 text-[10.5px] font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer sm:gap-1.5 sm:px-3 sm:py-2.5 sm:text-sm ${
                 active
                   ? `${item.activeClass} shadow-[0_2px_10px_-4px_rgba(20,40,32,0.12)]`
                   : 'border-transparent text-muted hover:bg-white/70 hover:text-ink'
               }`}
             >
-              <Icon className={`h-3.5 w-3.5 shrink-0 ${active ? item.iconActive : 'text-muted'}`} />
-              <span>{item.label}</span>
+              <Icon className={`h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5 ${active ? item.iconActive : 'text-muted'}`} />
+              <span className="truncate">{item.label}</span>
             </button>
           );
         })}

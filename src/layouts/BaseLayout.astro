@@ -41,14 +41,14 @@ const quickWaUrl = buildWhatsAppUrl(
   <body class="selection:bg-[#16634D]/15 selection:text-ink">
     <!-- Crisp 56px Single-Row Header + Sidebar Trigger -->
     <header class="sticky top-0 z-40 h-14 border-b border-hairline/90 bg-[#F6F7F4]/85 backdrop-blur-md">
-      <div class="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-        <div class="flex items-center gap-2.5">
+      <div class="mx-auto flex h-full max-w-6xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
+        <div class="flex min-w-0 items-center gap-2 sm:gap-2.5">
           <QuickSidebar client:load />
-          <a href="/" class="flex items-center gap-2 group" aria-label="Beranda AGROFISIKA">
-            <span class="flex h-6 w-6 items-center justify-center rounded-md bg-[#16634D] font-mono text-[11px] font-semibold text-white transition-colors group-hover:bg-ink">
+          <a href="/" class="flex items-center gap-1.5 group sm:gap-2" aria-label="Beranda AGROFISIKA">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#16634D] font-mono text-[11px] font-semibold text-white transition-colors group-hover:bg-ink">
               AF
             </span>
-            <span class="text-xs font-bold tracking-[0.14em] text-ink sm:text-sm">
+            <span class="text-xs font-bold tracking-[0.08em] text-ink sm:text-sm sm:tracking-[0.14em]">
               AGROFISIKA
             </span>
           </a>
@@ -62,16 +62,18 @@ const quickWaUrl = buildWhatsAppUrl(
         </nav>
 
         <!-- Single Utility Cluster -->
-        <div class="flex items-center gap-2">
+        <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <CommandPalette client:load />
           <a
             href={quickWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="editorial-btn bg-ink px-3.5 py-1.5 text-xs text-paper hover:bg-[#16634D]"
+            aria-label="WhatsApp Agrofisika"
+            class="editorial-btn bg-ink px-2.5 py-1.5 text-xs text-paper hover:bg-[#16634D] sm:px-3.5"
           >
             <WhatsAppLogo className="h-3.5 w-3.5" />
-            <span>WhatsApp</span>
+            <span class="hidden sm:inline">WhatsApp</span>
+            <span class="sm:hidden">WA</span>
           </a>
         </div>
       </div>
