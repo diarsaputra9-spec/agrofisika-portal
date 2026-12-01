@@ -32,10 +32,10 @@ export const SITE_CONFIG = {
   domain: 'agrofisika.pages.dev',
   tagline: 'Rekayasa terapan, olah data riset, dan servis perangkat di Denpasar, Bali.',
   subTagline:
-    'Portal pribadi Mandala Putra (Agrofisika) untuk konsultasi pengolahan data SPSS/Excel, servis serta upgrade laptop/ponsel, dan perancangan sistem distribusi maupun animasi produk.',
+    'Portal pribadi Yuda Prawira (Agrofisika) untuk konsultasi pengolahan data SPSS/Excel, servis serta upgrade laptop/ponsel, dan perancangan sistem distribusi maupun animasi produk.',
   location: 'Denpasar, Bali',
   creator: {
-    name: 'Mandala Putra',
+    name: 'Yuda Prawira',
     role: 'Praktisi Rekayasa Terapan & Olah Data',
     bio: 'Menangani pengolahan data penelitian (SPSS & Excel), perancangan sistem irigasi dan otomasi skala lapangan, pembuatan visual edukasi 3D, serta perbaikan perangkat keras di Denpasar, Bali.',
     availabilityNote:

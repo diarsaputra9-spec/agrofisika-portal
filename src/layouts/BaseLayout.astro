@@ -14,7 +14,7 @@ const {
 } = Astro.props;
 
 const quickWaUrl = buildWhatsAppUrl(
-  'Halo Mandala, saya mengunjungi agrofisika.pages.dev dan ingin berkonsultasi.'
+  'Halo Yuda, saya mengunjungi agrofisika.pages.dev dan ingin berkonsultasi.'
 );
 ---
 
@@ -32,27 +32,29 @@ const quickWaUrl = buildWhatsAppUrl(
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="selection:bg-[#165B46]/15 selection:text-ink">
-    <!-- Minimal Single-Row Navigation (Brian Lovin / Emil Kowalski style) -->
-    <header class="border-b border-hairline bg-paper">
-      <div class="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-4 sm:px-6">
-        <a href="/" class="flex items-center gap-2 text-sm font-semibold tracking-tight text-ink hover:text-forest transition-colors">
-          <span>Mandala Putra</span>
+  <body class="selection:bg-[#146349]/15 selection:text-ink">
+    <header class="sticky top-0 z-30 border-b border-hairline bg-paper/95 backdrop-blur-sm">
+      <div class="mx-auto flex h-15 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
+        <a href="/" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-ink hover:text-forest transition-colors">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-forest text-[11px] font-bold tracking-tight text-white">
+            YP
+          </span>
+          <span class="font-display text-[15px] font-bold">Yuda Prawira</span>
           <span class="hidden text-xs font-normal text-muted sm:inline">· Agrofisika</span>
         </a>
 
-        <nav aria-label="Navigasi Utama" class="flex items-center gap-4 text-xs font-medium text-muted sm:gap-5 sm:text-sm">
-          <a href="/#layanan" class="hover:text-ink transition-colors">Layanan</a>
-          <a href="/#karya" class="hover:text-ink transition-colors">Karya</a>
+        <nav aria-label="Navigasi Utama" class="flex items-center gap-4 text-xs font-medium text-muted sm:gap-6 sm:text-sm">
+          <a href="/#layanan" class="hover:text-forest transition-colors">Layanan</a>
+          <a href="/#karya" class="hover:text-forest transition-colors">Karya</a>
           <a
             href={quickWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-md bg-ink px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-forest transition-colors"
+            class="inline-flex items-center gap-1.5 rounded-lg bg-forest px-3 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0F4D39] transition-colors"
           >
             <WhatsAppLogo className="h-3.5 w-3.5" />
             <span>WhatsApp</span>
@@ -65,47 +67,46 @@ const quickWaUrl = buildWhatsAppUrl(
       <slot />
     </main>
 
-    <!-- Grounded Single-Canvas Footer -->
-    <footer class="border-t border-hairline bg-paper">
-      <div class="mx-auto flex max-w-3xl flex-col justify-between gap-5 px-4 py-10 text-xs text-muted sm:flex-row sm:items-center sm:px-6">
+    <footer class="border-t border-hairline bg-paper-alt/65">
+      <div class="mx-auto flex max-w-5xl flex-col justify-between gap-5 px-4 py-10 text-xs text-muted sm:flex-row sm:items-center sm:px-6">
         <div class="space-y-1">
-          <p class="font-medium text-ink">{SITE_CONFIG.creator.name} · {SITE_CONFIG.brandName}</p>
+          <p class="font-display text-sm font-semibold text-ink">{SITE_CONFIG.creator.name} · {SITE_CONFIG.brandName}</p>
           <p>{SITE_CONFIG.location} · {SITE_CONFIG.whatsappDisplay}</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-4">
+        <div class="flex flex-wrap items-center gap-3">
           <a
             href="https://www.youtube.com/@agrophysics"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
+            class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white px-3 py-1.5 text-ink hover:border-[#FF0000]/40 hover:text-[#DC2626] transition-colors"
           >
-            <YouTubeLogo className="h-3.5 w-3.5" />
+            <YouTubeLogo className="h-3.5 w-3.5 text-[#DC2626]" />
             <span>YouTube</span>
           </a>
           <a
             href="https://www.instagram.com/agrofisika.id/"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
+            class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white px-3 py-1.5 text-ink hover:border-[#E1306C]/40 hover:text-[#C13584] transition-colors"
           >
-            <InstagramLogo className="h-3.5 w-3.5" />
+            <InstagramLogo className="h-3.5 w-3.5 text-[#C13584]" />
             <span>Instagram</span>
           </a>
           <a
             href="https://www.facebook.com/profile.php?id=61596696404988"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
+            class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white px-3 py-1.5 text-ink hover:border-[#1877F2]/40 hover:text-[#1877F2] transition-colors"
           >
-            <FacebookLogo className="h-3.5 w-3.5" />
+            <FacebookLogo className="h-3.5 w-3.5 text-[#1877F2]" />
             <span>Facebook</span>
           </a>
           <a
             href="https://github.com/diarsaputra9-spec"
             target="_blank"
             rel="noopener noreferrer"
-            class="hover:text-ink transition-colors"
+            class="inline-flex items-center rounded-full border border-hairline bg-white px-3 py-1.5 text-ink hover:border-ink transition-colors"
           >
             GitHub
           </a>
