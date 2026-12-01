@@ -28,18 +28,18 @@ export interface CultureGalleryItem {
 }
 
 export const SITE_CONFIG = {
-  brandName: 'AGROFISIKA',
+  brandName: 'Agrofisika',
   domain: 'agrofisika.pages.dev',
-  tagline: 'Bantuan Tugas & Analisis Data, Servis Perangkat, dan Instalasi Sistem.',
+  tagline: 'Rekayasa terapan, olah data riset, dan servis perangkat di Denpasar, Bali.',
   subTagline:
-    'Konsultasi penyelesaian tugas, olah data SPSS & Excel, desain/animasi promosi, cek harga komponen resmi Shopee untuk servis laptop/HP, hingga instalasi sistem dan otomasi.',
+    'Portal pribadi Mandala Putra (Agrofisika) untuk konsultasi pengolahan data SPSS/Excel, servis serta upgrade laptop/ponsel, dan perancangan sistem distribusi maupun animasi produk.',
   location: 'Denpasar, Bali',
   creator: {
     name: 'Mandala Putra',
-    role: 'Praktisi Riset, Rekayasa Terapan & Kreator Digital',
-    bio: 'Berfokus pada pengembangan solusi praktis di bidang pertanian presisi, pengolahan data penelitian, visualisasi 3D, serta rekayasa perangkat keras. Portal ini hadir sebagai ruang dokumentasi karya sekaligus jembatan konsultasi terbuka bagi rekan kolaborasi, praktisi lapangan, maupun pelaku usaha.',
+    role: 'Praktisi Rekayasa Terapan & Olah Data',
+    bio: 'Menangani pengolahan data penelitian (SPSS & Excel), perancangan sistem irigasi dan otomasi skala lapangan, pembuatan visual edukasi 3D, serta perbaikan perangkat keras di Denpasar, Bali.',
     availabilityNote:
-      'Setiap proyek dan konsultasi dijalankan secara terstruktur, transparan, dan berorientasi pada hasil yang dapat diverifikasi. Kebutuhan khusus di luar daftar layanan tetap terbuka untuk didiskusikan terlebih dahulu lewat WhatsApp.',
+      'Setiap pekerjaan disepakati ruang lingkup, estimasi waktu, dan biayanya di awal sebelum dikerjakan.',
   },
   whatsappNumber:
     (typeof import.meta !== 'undefined' && import.meta.env?.PUBLIC_WA_NUMBER) ||
@@ -97,7 +97,6 @@ export const SITE_CONFIG = {
         'Cara membaca soket M.2 2280 serta membandingkan harga toko resmi Shopee sebelum melakukan upgrade.',
       url: '/ecofixit',
       publishedAt: 'November 2026',
-      thumbnail: '/images/portal-ecofixit.jpg',
       tag: 'EcoFixit',
     },
   ] as SocialFeedItem[],
@@ -119,24 +118,6 @@ export const SITE_CONFIG = {
       caption: 'Cuplikan asli produksi animasi vertikal 3D untuk edukasi hidrolika dan promosi produk.',
       imagePath: '/images/studio-2tandon.jpg',
       metric: '3D · 9:16 Reels',
-    },
-    {
-      id: 'gal-3',
-      title: 'Klinik Upgrade & Servis Perangkat',
-      category: 'EcoFixit',
-      location: 'Meja Kerja Hardware',
-      caption: 'Instalasi sistem bersih, upgrade SSD NVMe & RAM laptop bisnis, hingga penggantian layar dan baterai ponsel.',
-      imagePath: '/images/portal-ecofixit.jpg',
-      metric: 'Laptop · Smartphone',
-    },
-    {
-      id: 'gal-4',
-      title: 'Otomasi Riset & Sistem Cerdas',
-      category: 'Jarvis & Smart Farm',
-      location: 'Laboratorium Riset',
-      caption: 'Eksperimen sistem otomasi kerja, sensor lingkungan budidaya, dan pemantauan data presisi.',
-      imagePath: '/images/showcase-jarvis.jpg',
-      metric: 'IoT · Otomasi',
     },
   ] as CultureGalleryItem[],
 };

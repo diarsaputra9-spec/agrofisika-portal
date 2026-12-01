@@ -27,9 +27,9 @@ export default function EcoFreeTaskBuilder() {
   const waUrl = buildWhatsAppUrl(draftMessage);
 
   return (
-    <div className="hairline-card bg-white p-6 sm:p-8">
+    <div className="clean-card bg-white p-6 sm:p-8">
       <p className="font-mono text-xs text-forest">Formulir Ringkas · WhatsApp Business</p>
-      <h3 className="mt-1.5 font-editorial text-3xl text-ink">
+      <h3 className="mt-1.5 text-xl font-semibold tracking-tight sm:text-2xl text-ink">
         Susun ringkasan kebutuhan Anda
       </h3>
       <p className="mt-1 text-xs leading-relaxed text-muted">
@@ -119,7 +119,7 @@ export default function EcoFreeTaskBuilder() {
           href={waUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="editorial-btn w-full bg-ink py-3 text-sm text-paper hover:bg-forest"
+          className="clean-btn w-full bg-ink py-3 text-sm text-white hover:bg-forest"
         >
           <Send className="h-4 w-4" />
           <span>Kirim Ringkasan ke WhatsApp</span>

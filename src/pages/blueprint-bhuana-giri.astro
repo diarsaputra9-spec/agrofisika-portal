@@ -4,22 +4,19 @@ import BhuanaGiriBlueprint from '../components/BhuanaGiriBlueprint';
 ---
 
 <BaseLayout
-  title="Panduan Teknis & Kalibrasi Instalasi — Bhuana Giri | AGROFISIKA"
+  title="Panduan Teknis & Kalibrasi Instalasi — Bhuana Giri | Agrofisika"
   description="Kalkulator kapasitas sistem distribusi dua tandon dan daftar periksa kalibrasi lapangan Desa Bhuana Giri, Bali."
 >
-  <section class="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6">
-    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <a
-        href="/ecoonfield"
-        class="editorial-btn border border-hairline bg-white px-4 py-1.5 text-xs text-ink hover:border-ink"
-      >
-        ← Kembali ke EcoOnField
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a href="/#karya" class="text-xs font-medium text-muted hover:text-ink transition-colors">
+        ← Kembali ke Karya
       </a>
       <span class="font-mono text-xs text-muted">
-        Agrofisika · Studi Instalasi Bhuana Giri, Bali
+        Studi Instalasi · Bhuana Giri, Bali
       </span>
     </div>
 
     <BhuanaGiriBlueprint client:load compact={false} />
-  </section>
+  </div>
 </BaseLayout>

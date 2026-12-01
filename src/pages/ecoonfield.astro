@@ -4,19 +4,23 @@ import BhuanaGiriBlueprint from '../components/BhuanaGiriBlueprint';
 ---
 
 <BaseLayout
-  title="EcoOnField — Konsultasi Instalasi Sistem, Mist/Flow & Otomasi | AGROFISIKA"
-  description="Konsultasi instalasi sistem distribusi air presisi, mist/flow, tandon terukur, dan perangkat otomasi lapangan."
+  title="EcoOnField — Konsultasi Instalasi Sistem & Otomasi | Agrofisika"
+  description="Perencanaan jaringan distribusi air dua tandon, sistem mist/flow, dan kalkulator kapasitas lapangan."
 >
-  <section class="hallmark-grid-bg border-b border-hairline">
-    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-      <p class="font-mono text-xs text-forest">EcoOnField · Konsultasi Instalasi &amp; Otomasi</p>
-      <h1 class="mt-1.5 font-editorial text-3xl text-ink sm:text-5xl">
-        Instalasi <span class="italic text-forest">sistem distribusi, mist/flow</span>, dan otomasi.
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 space-y-8">
+    <div>
+      <a href="/" class="text-xs font-medium text-muted hover:text-ink transition-colors">
+        ← Kembali ke Beranda
+      </a>
+      <p class="mt-4 font-mono text-xs text-forest">EcoOnField · Instalasi &amp; Otomasi</p>
+      <h1 class="mt-1.5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+        Kalkulator kapasitas sistem distribusi &amp; konsultasi instalasi
       </h1>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+        Gunakan simulator berikut untuk menghitung perkiraan kebutuhan air harian, ukuran dua tandon, dan keseragaman aliran sebelum berdiskusi teknis.
+      </p>
     </div>
-  </section>
 
-  <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
     <BhuanaGiriBlueprint client:load compact={false} />
-  </section>
+  </div>
 </BaseLayout>

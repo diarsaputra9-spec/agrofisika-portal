@@ -55,7 +55,7 @@ export const INTERACTIVE_PORTALS: PortalSummary[] = [
       'Tautan langsung perbandingan harga resmi di Shopee tanpa salah spesifikasi',
       'Pemasangan layar/baterai smartphone & pencarian komponen IoT',
     ],
-    imagePath: '/images/portal-ecofixit.jpg',
+    imagePath: '/images/hero-drip-irrigation.jpg',
     ctaLabel: 'Buka EcoFixit',
   },
   {
@@ -91,7 +91,7 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
       'Arsitektur modular yang terus dikembangkan untuk riset internal',
     ],
     stackTags: ['Otomasi', 'Python', 'Sistem Cerdas'],
-    imagePath: '/images/showcase-jarvis.jpg',
+    imagePath: '/images/studio-2tandon.jpg',
     waTopic: 'Halo, saya tertarik berdiskusi mengenai proyek Jarvis Autonomous di Agrofisika.',
   },
   {

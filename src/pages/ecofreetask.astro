@@ -5,29 +5,33 @@ import { ECOFREETASK_SERVICES } from '../data/projects';
 ---
 
 <BaseLayout
-  title="EcoFreeTask — Analitik Data SPSS/Excel, Riset & Animasi | AGROFISIKA"
-  description="Layanan analisis data SPSS & Excel ber-rumus, pendampingan karya ilmiah, serta desain dan animasi iklan produk."
+  title="EcoFreeTask — Olah Data SPSS/Excel, Tugas & Visual | Agrofisika"
+  description="Konsultasi pengolahan data SPSS & Excel, pendampingan karya ilmiah, serta desain dan animasi promosi produk."
 >
-  <section class="hallmark-grid-bg border-b border-hairline">
-    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-      <p class="font-mono text-xs text-forest">EcoFreeTask · Analitik Data, Riset &amp; Kreatif</p>
-      <h1 class="mt-1.5 font-editorial text-3xl text-ink sm:text-5xl">
-        Analisis <span class="italic text-forest">SPSS &amp; Excel</span>, pendampingan riset, dan animasi produk.
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 space-y-10">
+    <div>
+      <a href="/" class="text-xs font-medium text-muted hover:text-ink transition-colors">
+        ← Kembali ke Beranda
+      </a>
+      <p class="mt-4 font-mono text-xs text-forest">EcoFreeTask · Online &amp; Terarah</p>
+      <h1 class="mt-1.5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+        Olah data SPSS &amp; Excel, pendampingan tugas, dan visual promosi
       </h1>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+        Isi ringkasan singkat kebutuhan Anda di bawah ini agar diskusi di WhatsApp langsung fokus ke data, metode, atau materi yang ingin dikerjakan.
+      </p>
     </div>
-  </section>
 
-  <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 space-y-10">
     <EcoFreeTaskBuilder client:load />
 
-    <div class="grid gap-5 md:grid-cols-2">
+    <div class="grid gap-4 sm:grid-cols-2">
       {ECOFREETASK_SERVICES.map((srv) => (
-        <article class="hairline-card p-5 sm:p-6">
+        <article class="clean-card p-5">
           <span class="font-mono text-[11px] font-medium text-forest">{srv.badge}</span>
-          <h2 class="mt-1.5 font-editorial text-2xl text-ink">{srv.title}</h2>
+          <h2 class="mt-1.5 text-base font-semibold text-ink">{srv.title}</h2>
           <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">{srv.description}</p>
         </article>
       ))}
     </div>
-  </section>
+  </div>
 </BaseLayout>

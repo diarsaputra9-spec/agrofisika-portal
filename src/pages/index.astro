@@ -1,181 +1,287 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import LiveWorkbench from '../components/LiveWorkbench';
-import { buildWhatsAppUrl } from '../data/site.config';
+import { SITE_CONFIG, buildWhatsAppUrl } from '../data/site.config';
+import { YouTubeLogo, InstagramLogo, FacebookLogo, WhatsAppLogo } from '../components/SocialIcons';
 
-const SELECTED_WORKS = [
+const SERVICES = [
   {
-    id: 'ekofismartfarm',
+    name: 'Olah Data Riset, Tugas & Visual Promosi',
+    code: 'EcoFreeTask',
+    scope: 'Online · Seluruh Indonesia',
+    description:
+      'Membantu tabulasi data dan uji statistik di SPSS maupun Excel (RAK/RAL, ANOVA, BNT/DMRT, regresi), diskusi metode penelitian, serta pembuatan desain atau animasi singkat untuk promosi produk.',
+    primaryLabel: 'Susun Kebutuhan & Konsultasi',
+    primaryHref: '/ecofreetask',
+    waMessage: 'Halo Mandala, saya ingin berkonsultasi mengenai olah data / pendampingan tugas / visual promosi.',
+  },
+  {
+    name: 'Servis Laptop, Ponsel & Cek Komponen Shopee',
+    code: 'EcoFixit',
+    scope: 'Tatap muka Denpasar, Bali · Cek part online',
+    description:
+      'Instalasi ulang Windows dan software kerja, diagnosa kendala laptop, upgrade SSD NVMe, RAM, dan keyboard, penggantian layar serta baterai ponsel, hingga pencarian komponen IoT dengan referensi harga toko resmi Shopee.',
+    primaryLabel: 'Cek Spesifikasi & Harga Shopee',
+    primaryHref: '/ecofixit',
+    waMessage: 'Halo Mandala, saya ingin konsultasi servis / upgrade perangkat di Denpasar.',
+  },
+  {
+    name: 'Konsultasi Instalasi Sistem & Otomasi',
+    code: 'EcoOnField',
+    scope: 'Bali & Diskusi Teknis Online',
+    description:
+      'Perancangan jaringan distribusi air dua tandon, sistem pengkabutan (mist/flow), filtrasi pipa, dan diskusi prototipe otomasi kebun maupun perangkat lapangan.',
+    primaryLabel: 'Kalkulator Kapasitas & Panduan',
+    primaryHref: '/ecoonfield',
+    waMessage: 'Halo Mandala, saya ingin berdiskusi mengenai instalasi sistem / otomasi.',
+  },
+];
+
+const WORKS = [
+  {
     title: 'Ekofismartfarm',
-    meta: 'Smart Farm · Plant Factory',
+    meta: 'Smart Farm & Plant Factory · Web App',
     summary:
-      'Prototipe budidaya cerdas dan pengaturan aliran nutrisi berbasis pemantauan mikroklimat.',
+      'Prototipe sistem budidaya terkendali dengan pemantauan suhu, kelembaban, dan aliran larutan hara terpadu.',
     image: '/images/studio-2tandon.jpg',
-    focal: 'object-[center_70%]',
-    tint: 'group-hover:border-[#6DB89E]/55',
-    badgeClass: 'bg-[#203830] text-[#9BE0C8]',
-    actionLabel: 'ekofismartfarm.vercel.app',
+    focal: 'object-[center_68%]',
+    actionLabel: 'ekofismartfarm.vercel.app ↗',
     href: 'https://ekofismartfarm.vercel.app',
     external: true,
   },
   {
-    id: 'ecostudio',
-    title: 'EcoStudio 3D',
-    meta: 'Animasi 3D · Iklan Produk',
+    title: 'Instalasi Sistem Dua Tandon — Bhuana Giri',
+    meta: '864 titik · Karangasem, Bali',
     summary:
-      'Visualisasi edukasi bergaya miniatur 3D serta produksi desain dan video promosi produk.',
-    image: '/images/showcase-ecostudio.jpg',
-    focal: 'object-[center_58%]',
-    tint: 'group-hover:border-[#D6AE7B]/55',
-    badgeClass: 'bg-[#382E22] text-[#EAC89B]',
-    actionLabel: 'Tonton di YouTube',
-    href: 'https://www.youtube.com/@agrophysics',
-    external: true,
-  },
-  {
-    id: 'jarvis',
-    title: 'Jarvis Autonomous',
-    meta: 'Sistem Otomasi · Python',
-    summary:
-      'Pengembangan sistem otomasi kerja untuk perutean perintah lintas alat dan pengelolaan dokumen.',
-    image: '/images/showcase-jarvis.jpg',
-    focal: 'object-center',
-    tint: 'group-hover:border-[#78A9CC]/55',
-    badgeClass: 'bg-[#202F3B] text-[#9CC7E6]',
-    actionLabel: 'Diskusi Sistem',
-    href: buildWhatsAppUrl('Halo Agrofisika, saya tertarik berdiskusi mengenai sistem otomasi Jarvis Autonomous.'),
-    external: true,
-  },
-  {
-    id: 'bhuana-giri',
-    title: 'Instalasi Sistem Bhuana Giri',
-    meta: 'Bali · 864 Titik Output',
-    summary:
-      'Implementasi instalasi jaringan distribusi dua tandon, filtrasi presisi, dan kalibrasi tekanan.',
+      'Perancangan jaringan pipa lereng, filtrasi 120 mesh, serta penyusunan daftar periksa kalibrasi lapangan.',
     image: '/images/hero-drip-irrigation.jpg',
     focal: 'object-center',
-    tint: 'group-hover:border-[#CE9278]/55',
-    badgeClass: 'bg-[#382822] text-[#E8B6A0]',
-    actionLabel: 'Lihat Panduan Instalasi',
+    actionLabel: 'Buka kalkulator & panduan →',
     href: '/blueprint-bhuana-giri',
     external: false,
   },
+  {
+    title: 'Video Edukasi Sains 3D (EcoStudio)',
+    meta: 'YouTube @agrophysics',
+    summary:
+      'Produksi video vertikal bervisualisasi diorama 3D untuk menjelaskan cara kerja alat, fisika tanah, dan promosi produk.',
+    image: '/images/showcase-ecostudio.jpg',
+    focal: 'object-[center_56%]',
+    actionLabel: 'Tonton di YouTube ↗',
+    href: 'https://www.youtube.com/@agrophysics',
+    external: true,
+  },
 ];
+
+const directWa = buildWhatsAppUrl(
+  'Halo Mandala, saya melihat portofolio Agrofisika dan ingin berdiskusi.'
+);
 ---
 
 <BaseLayout>
-  <!-- ======================================================================
-       BAND 1 — SOFT ATMOSPHERIC HERO + 3-TAB LIVE WORKBENCH
-       ====================================================================== -->
-  <section id="workbench" class="hallmark-grid-bg relative overflow-hidden border-b border-hairline">
-    <!-- Subtle Soft Organic Horizon Curves (Echoing Agrophysics Studio Art) -->
-    <svg
-      viewBox="0 0 1440 220"
-      fill="none"
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-x-0 top-0 h-48 w-full opacity-50"
-      preserveAspectRatio="none"
-    >
-      <path
-        d="M-60 150 C 310 55, 680 195, 1080 95 C 1260 50, 1380 85, 1500 70"
-        stroke="#8EC9B4"
-        stroke-width="1.25"
-        stroke-dasharray="5 5"
-      />
-      <path
-        d="M-40 185 C 360 110, 760 210, 1160 120 C 1310 86, 1410 105, 1500 95"
-        stroke="#DFC08E"
-        stroke-width="1.25"
-        opacity="0.7"
-      />
-    </svg>
+  <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16 space-y-16">
+    <!-- ==================================================================
+         1. INTRO — PERSONALITY + DIRECT BUSINESS BRIDGE
+         ================================================================== -->
+    <section>
+      <p class="font-mono text-xs text-muted">Denpasar, Bali · Agrofisika</p>
 
-    <div class="relative mx-auto max-w-5xl px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14">
-      <div class="mx-auto max-w-2xl text-center">
-        <span class="inline-flex items-center gap-2 rounded-full border border-[#CBE0D6] bg-white/80 px-3.5 py-1 font-mono text-[11px] font-medium text-[#16634D] shadow-2xs backdrop-blur-xs">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#16634D]"></span>
-          <span>Denpasar, Bali · Layanan Lokal &amp; Online</span>
-        </span>
+      <h1 class="mt-3 text-2xl font-semibold leading-snug tracking-tight text-ink sm:text-[2rem]">
+        Praktisi rekayasa terapan, analisis data penelitian, dan dukungan teknis perangkat.
+      </h1>
 
-        <h1 class="mt-3.5 font-editorial text-4xl leading-[1.06] text-ink sm:text-6xl">
-          Bantuan tugas &amp; <span class="italic brand-gradient-text">analisis data</span>, servis perangkat, dan instalasi sistem.
-        </h1>
-        <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-          Konsultasi penyelesaian tugas, olah data SPSS &amp; Excel, pembuatan desain/animasi, cek harga part Shopee untuk servis laptop/HP, hingga instalasi sistem dan otomasi.
+      <div class="mt-5 space-y-3.5 text-[15px] leading-relaxed text-muted">
+        <p>
+          Saya <strong class="font-semibold text-ink">Mandala Putra</strong>, mengerjakan tiga bidang yang sehari-hari saya tangani langsung:
+          mengolah data riset di SPSS dan Excel, merancang instalasi sistem distribusi air maupun otomasi sederhana, serta melayani servis dan upgrade perangkat keras di Denpasar.
         </p>
-      </div>
-
-      <div class="mt-7 sm:mt-9">
-        <LiveWorkbench client:load initialTab="data" />
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       BAND 2 — SOFT VOLCANIC-SLATE BENTO (4 KEYFRAME-GROUNDED UNIQUE CARDS)
-       ====================================================================== -->
-  <section
-    id="karya"
-    class="relative overflow-hidden bg-obsidian py-16 text-[#F2F4F2] sm:py-20"
-    style="background-image: radial-gradient(ellipse 50% 40% at 15% 15%, rgba(46, 98, 80, 0.22), transparent 70%), radial-gradient(ellipse 45% 40% at 85% 80%, rgba(140, 86, 42, 0.16), transparent 70%);"
-  >
-    <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="flex flex-col justify-between gap-2 border-b border-obsidian-line pb-6 sm:flex-row sm:items-end">
-        <h2 class="font-editorial text-3xl text-white sm:text-4xl">
-          Rekam jejak proyek &amp; instalasi.
-        </h2>
-        <p class="font-mono text-xs text-[#8E9B95]">
-          4 proyek terpilah · Pratinjau karya &amp; implementasi
-        </p>
-      </div>
-
-      <div class="mt-8 grid gap-5 sm:grid-cols-2">
-        {SELECTED_WORKS.map((work) => (
-          <article
-            class={`group flex flex-col justify-between overflow-hidden rounded-2xl border border-obsidian-line bg-obsidian-card/90 transition-all duration-300 ${work.tint}`}
+        <p>
+          Di luar pekerjaan klien, saya mendokumentasikan prototipe budidaya pintar dan membuat video edukasi visual 3D di kanal{' '}
+          <a
+            href="https://www.youtube.com/@agrophysics"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-ink underline decoration-hairline underline-offset-4 hover:decoration-ink"
           >
-            <a
-              href={work.href}
-              target={work.external ? '_blank' : undefined}
-              rel={work.external ? 'noopener noreferrer' : undefined}
-              class="block aspect-[16/9] w-full overflow-hidden border-b border-obsidian-line bg-[#0E1211]"
-            >
-              <img
-                src={work.image}
-                alt={work.title}
-                loading="lazy"
-                class={`h-full w-full object-cover ${work.focal} transition-transform duration-500 group-hover:scale-[1.03]`}
-              />
-            </a>
+            YouTube Agrophysics
+          </a>.
+        </p>
+      </div>
 
-            <div class="flex flex-1 flex-col justify-between p-5">
-              <div>
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="font-editorial text-2xl text-white">{work.title}</h3>
-                  <span class={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium ${work.badgeClass}`}>
-                    {work.meta}
-                  </span>
-                </div>
-                <p class="mt-2 text-xs leading-relaxed text-[#B2BDB8] sm:text-sm">
-                  {work.summary}
-                </p>
-              </div>
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a
+          href={directWa}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="clean-btn bg-ink px-4 py-2.5 text-sm text-white hover:bg-forest"
+        >
+          <WhatsAppLogo className="h-4 w-4" />
+          <span>Konsultasi via WhatsApp ({SITE_CONFIG.whatsappDisplay})</span>
+        </a>
 
-              <div class="mt-4 border-t border-obsidian-line/80 pt-3">
-                <a
-                  href={work.href}
-                  target={work.external ? '_blank' : undefined}
-                  rel={work.external ? 'noopener noreferrer' : undefined}
-                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E8F0ED] transition-colors hover:text-[#9BE0C8]"
-                >
-                  <span>{work.actionLabel}</span>
-                  <span>↗</span>
-                </a>
-              </div>
+        <div class="flex items-center gap-4 px-1 text-xs font-medium text-muted">
+          <a
+            href="https://www.youtube.com/@agrophysics"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 hover:text-ink transition-colors"
+          >
+            <YouTubeLogo className="h-3.5 w-3.5" />
+            <span>YouTube</span>
+          </a>
+          <a
+            href="https://www.instagram.com/agrofisika.id/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 hover:text-ink transition-colors"
+          >
+            <InstagramLogo className="h-3.5 w-3.5" />
+            <span>Instagram</span>
+          </a>
+          <a
+            href="https://www.facebook.com/profile.php?id=61596696404988"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 hover:text-ink transition-colors"
+          >
+            <FacebookLogo className="h-3.5 w-3.5" />
+            <span>Facebook</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         2. LAYANAN — CLEAR BUSINESS OFFERINGS + DIRECT UTILITY TOOLS
+         ================================================================== -->
+    <section id="layanan" class="border-t border-hairline pt-12">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-lg font-semibold tracking-tight text-ink">Layanan &amp; Konsultasi</h2>
+        <span class="font-mono text-xs text-muted">3 bidang utama</span>
+      </div>
+
+      <div class="mt-6 divide-y divide-hairline border-y border-hairline">
+        {SERVICES.map((srv) => (
+          <article class="py-6 first:pt-5 last:pb-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-base font-semibold text-ink">
+                {srv.name}{' '}
+                <span class="font-mono text-xs font-normal text-muted">({srv.code})</span>
+              </h3>
+              <span class="font-mono text-[11px] text-forest">{srv.scope}</span>
+            </div>
+
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              {srv.description}
+            </p>
+
+            <div class="mt-4 flex flex-wrap items-center gap-4 text-xs font-semibold">
+              <a
+                href={srv.primaryHref}
+                class="text-forest underline decoration-forest/35 underline-offset-4 hover:decoration-forest"
+              >
+                {srv.primaryLabel} →
+              </a>
+              <a
+                href={buildWhatsAppUrl(srv.waMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-muted hover:text-ink transition-colors"
+              >
+                Chat langsung ↗
+              </a>
             </div>
           </article>
         ))}
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- ==================================================================
+         3. KARYA & CATATAN PROYEK — AUTHENTIC WORK PROOF
+         ================================================================== -->
+    <section id="karya" class="pt-2">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-lg font-semibold tracking-tight text-ink">Karya &amp; Proyek</h2>
+        <span class="font-mono text-xs text-muted">Dokumentasi nyata</span>
+      </div>
+
+      <div class="mt-6 space-y-5">
+        {WORKS.map((work) => (
+          <article class="clean-card clean-card-hover overflow-hidden">
+            <div class="grid sm:grid-cols-12">
+              <a
+                href={work.href}
+                target={work.external ? '_blank' : undefined}
+                rel={work.external ? 'noopener noreferrer' : undefined}
+                class="block aspect-[16/10] bg-paper-alt sm:col-span-5 sm:aspect-auto"
+              >
+                <img
+                  src={work.image}
+                  alt={work.title}
+                  loading="lazy"
+                  class={`h-full w-full object-cover ${work.focal}`}
+                />
+              </a>
+
+              <div class="flex flex-col justify-between p-5 sm:col-span-7">
+                <div>
+                  <span class="font-mono text-[11px] text-muted">{work.meta}</span>
+                  <h3 class="mt-1 text-base font-semibold text-ink">{work.title}</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-muted">{work.summary}</p>
+                </div>
+
+                <div class="mt-4">
+                  <a
+                    href={work.href}
+                    target={work.external ? '_blank' : undefined}
+                    rel={work.external ? 'noopener noreferrer' : undefined}
+                    class="text-xs font-semibold text-forest underline decoration-forest/35 underline-offset-4 hover:decoration-forest"
+                  >
+                    {work.actionLabel}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+
+        <!-- Honest Internal Note (No fake screenshot or fake CTA) -->
+        <div class="rounded-xl border border-hairline bg-paper-alt/60 px-5 py-4">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-sm font-semibold text-ink">Otomasi Alur Kerja Internal (Jarvis)</h3>
+            <span class="font-mono text-[11px] text-muted">Python · Eksperimen Pribadi</span>
+          </div>
+          <p class="mt-1 text-xs leading-relaxed text-muted">
+            Kumpulan skrip pribadi untuk merutekan catatan riset dan pengelolaan berkas harian. Saat ini hanya digunakan secara internal dan terbuka untuk diskusi teknis bila relevan dengan kebutuhan Anda.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         4. CARA KERJA & BATASAN JELAS (TRUST & EXPECTATION SETTING)
+         ================================================================== -->
+    <section id="cara-kerja" class="border-t border-hairline pt-12">
+      <h2 class="text-lg font-semibold tracking-tight text-ink">Cara Kerja</h2>
+      <dl class="mt-5 grid gap-5 text-sm sm:grid-cols-3">
+        <div>
+          <dt class="font-semibold text-ink">Kesepakatan di awal</dt>
+          <dd class="mt-1 text-xs leading-relaxed text-muted">
+            Ruang lingkup, estimasi waktu selesai, dan biaya dibahas jelas lewat WhatsApp sebelum pengerjaan dimulai.
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-ink">Sparepart transparan</dt>
+          <dd class="mt-1 text-xs leading-relaxed text-muted">
+            Untuk servis atau upgrade di EcoFixit, Anda dapat memeriksa sendiri harga komponen di toko resmi Shopee sehingga biaya jasa terpisah dan wajar.
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-ink">Jangkauan layanan</dt>
+          <dd class="mt-1 text-xs leading-relaxed text-muted">
+            Penanganan perangkat keras tatap muka dan survei instalasi tersedia untuk area Denpasar &amp; Bali; olah data dan visual melayani online.
+          </dd>
+        </div>
+      </dl>
+    </section>
+  </div>
 </BaseLayout>

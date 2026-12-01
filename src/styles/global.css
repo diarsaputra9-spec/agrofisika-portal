@@ -1,25 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-paper: #F6F7F4;
-  --color-paper-alt: #ECEEE9;
+  --color-paper: #FAF9F7;
+  --color-paper-alt: #F1EFEA;
   --color-surface: #FFFFFF;
-  --color-ink: #17211E;
-  --color-muted: #56635E;
-  --color-hairline: #DCE2DD;
-  --color-obsidian: #151918;
-  --color-obsidian-card: #1C2220;
-  --color-obsidian-line: #2A3330;
-  --color-forest: #16634D;
-  --color-forest-soft: #E8F3EE;
-  --color-ocean: #1D5B84;
-  --color-ocean-soft: #EAF2F8;
-  --color-amber-soft: #F9F1E4;
-  --color-clay: #8A5620;
+  --color-ink: #18181B;
+  --color-muted: #52525B;
+  --color-hairline: #E4E2DC;
+  --color-forest: #165B46;
+  --color-forest-soft: #ECF4F0;
 }
 
 @layer base {
@@ -34,108 +26,44 @@
 
   body {
     min-height: 100vh;
-    background-color: #F6F7F4;
-    background-image:
-      radial-gradient(ellipse 55% 45% at 8% 12%, rgba(164, 222, 202, 0.28), transparent 70%),
-      radial-gradient(ellipse 52% 45% at 92% 16%, rgba(243, 213, 165, 0.30), transparent 70%),
-      radial-gradient(ellipse 50% 40% at 50% 48%, rgba(186, 216, 236, 0.16), transparent 75%);
-    background-attachment: fixed;
-    color: #17211E;
+    background-color: #FAF9F7;
+    color: #18181B;
   }
 
   :focus-visible {
-    outline: 2px solid #16634D;
-    outline-offset: 3px;
+    outline: 2px solid #165B46;
+    outline-offset: 2px;
   }
 }
 
-/* ============================================================================
-   AGROPHYSICS SOFT ATMOSPHERIC HALLMARK SYSTEM (Inspired by Banner & Keyframes)
-   ============================================================================ */
-
-.hallmark-grid-bg {
-  position: relative;
-  background-image:
-    radial-gradient(ellipse 60% 55% at 6% 18%, rgba(164, 222, 202, 0.30), transparent 68%),
-    radial-gradient(ellipse 58% 52% at 94% 22%, rgba(245, 214, 165, 0.34), transparent 68%),
-    linear-gradient(to right, rgba(23, 33, 30, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 33, 30, 0.032) 1px, transparent 1px);
-  background-size: auto, auto, 38px 38px, 38px 38px;
+.clean-card {
+  background: #FFFFFF;
+  border: 1px solid #E4E2DC;
+  border-radius: 0.75rem;
+  transition: border-color 180ms ease;
 }
 
-.font-editorial {
-  font-family: var(--font-serif);
-  letter-spacing: -0.015em;
+.clean-card-hover:hover {
+  border-color: #C4C0B6;
 }
 
-.brand-gradient-text {
-  background: linear-gradient(115deg, #16634D 0%, #17667E 55%, #1D5B84 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.hairline-card {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid #DCE2DD;
-  border-radius: 1.125rem;
-  backdrop-filter: blur(8px);
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 240ms ease,
-              box-shadow 240ms ease;
-}
-
-.hairline-card-hover:hover {
-  transform: translateY(-2px);
-  border-color: #B6C5BC;
-  box-shadow: 0 14px 32px -14px rgba(22, 55, 44, 0.12);
-}
-
-.editorial-btn {
+.clean-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  border-radius: 9999px;
+  gap: 0.45rem;
+  border-radius: 0.5rem;
   font-weight: 600;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 180ms ease,
-              border-color 180ms ease,
-              color 180ms ease,
-              box-shadow 180ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   cursor: pointer;
-}
-
-.editorial-btn:hover {
-  transform: translateY(-1px);
-}
-
-.editorial-btn:active {
-  transform: translateY(0);
-}
-
-.editorial-image-wrap {
-  overflow: hidden;
-  border-radius: 0.875rem;
-  border: 1px solid #DCE2DD;
-  background-color: #ECEEE9;
-}
-
-.editorial-image-wrap img {
-  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.editorial-image-wrap:hover img {
-  transform: scale(1.025);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .hairline-card,
-  .editorial-btn,
-  .editorial-image-wrap img {
+  .clean-card,
+  .clean-btn {
     transition: none;
   }
 }

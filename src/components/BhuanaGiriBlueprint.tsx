@@ -65,7 +65,7 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
   ].join('\n');
 
   return (
-    <div className="hairline-card overflow-hidden bg-white">
+    <div className="clean-card overflow-hidden bg-white">
       <div className="border-b border-hairline bg-paper p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="font-mono text-forest">
@@ -74,7 +74,7 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
           <span className="font-mono text-muted">Regosol Kelabu · Bebandem, Karangasem</span>
         </div>
 
-        <h2 className="mt-2 font-editorial text-3xl text-ink sm:text-4xl">
+        <h2 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl text-ink sm:text-4xl">
           Simulasi Irigasi Tetes Cabai 2 Tandon Semi-Otomatis
         </h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
@@ -148,7 +148,7 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
                     onClick={() => setEmiterType(t)}
                     className={`flex-1 rounded-full border py-2 font-mono text-xs font-semibold uppercase cursor-pointer ${
                       emiterType === t
-                        ? 'border-ink bg-ink text-paper'
+                        ? 'border-ink bg-ink text-white'
                         : 'border-hairline bg-paper text-muted hover:text-ink'
                     }`}
                   >
@@ -185,24 +185,24 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="rounded-xl border border-hairline bg-paper p-4">
               <div className="font-mono text-[10px] text-muted">POPULASI</div>
-              <div className="mt-1 font-editorial text-3xl text-ink">{calc.totalPlants}</div>
+              <div className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl text-ink">{calc.totalPlants}</div>
               <div className="text-[11px] text-muted">Titik tanam</div>
             </div>
             <div className="rounded-xl border border-hairline bg-paper p-4">
               <div className="font-mono text-[10px] text-muted">AIR / HARI</div>
-              <div className="mt-1 font-editorial text-3xl text-forest">{calc.dailyLiters} L</div>
+              <div className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl text-forest">{calc.dailyLiters} L</div>
               <div className="text-[11px] text-muted">~{calc.durationMinutes} mnt siram</div>
             </div>
             <div className="rounded-xl border border-hairline bg-paper p-4">
               <div className="font-mono text-[10px] text-muted">UNIFORMITY</div>
-              <div className="mt-1 font-editorial text-3xl text-ink">{calc.estimatedEU}%</div>
+              <div className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl text-ink">{calc.estimatedEU}%</div>
               <div className="text-[11px] text-muted">
                 {emiterType === 'pc' ? 'Layak lereng' : 'Rawan timpang'}
               </div>
             </div>
             <div className="rounded-xl border border-hairline bg-paper p-4">
               <div className="font-mono text-[10px] text-muted">TARGET PANEN</div>
-              <div className="mt-1 font-editorial text-3xl text-ink">{calc.yieldTargetKg} kg</div>
+              <div className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl text-ink">{calc.yieldTargetKg} kg</div>
               <div className="text-[11px] text-muted">Basis 20 ton/ha</div>
             </div>
           </div>
@@ -221,14 +221,14 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="rounded-lg border border-hairline bg-white p-3.5">
                 <div className="font-mono text-[10px] text-muted">TANDON A · AIR BERSIH &amp; BILAS</div>
-                <div className="mt-1 font-editorial text-2xl text-ink">Min. {calc.tankALiters} Liter</div>
+                <div className="mt-1 text-lg font-semibold tracking-tight sm:text-xl text-ink">Min. {calc.tankALiters} Liter</div>
                 <p className="mt-1 text-xs text-muted">
                   Untuk penyiraman rutin dan pembilasan jalur pipa setelah fertigasi agar emiter tetap bersih.
                 </p>
               </div>
               <div className="rounded-lg border border-hairline bg-white p-3.5">
                 <div className="font-mono text-[10px] text-forest">TANDON B · LARUTAN HARA / POC</div>
-                <div className="mt-1 font-editorial text-2xl text-ink">Min. {calc.tankBLiters} Liter</div>
+                <div className="mt-1 text-lg font-semibold tracking-tight sm:text-xl text-ink">Min. {calc.tankBLiters} Liter</div>
                 <p className="mt-1 text-xs text-muted">
                   Larutan nutrisi tersaring 120 mesh untuk mencegah penyumbatan saluran labirin emiter.
                 </p>
@@ -287,7 +287,7 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
               href={buildWhatsAppUrl(waInquiry)}
               target="_blank"
               rel="noopener noreferrer"
-              className="editorial-btn bg-ink px-5 py-2.5 text-xs text-paper hover:bg-forest sm:text-sm"
+              className="clean-btn bg-ink px-5 py-2.5 text-xs text-white hover:bg-forest sm:text-sm"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Diskusikan Hasil Simulasi via WhatsApp</span>
