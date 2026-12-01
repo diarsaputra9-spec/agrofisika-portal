@@ -13,7 +13,7 @@ const SERVICES = [
     primaryLabel: 'Susun Kebutuhan',
     primaryHref: '/ecofreetask',
     waMessage: 'Halo Yuda, saya ingin berkonsultasi mengenai olah data / pendampingan tugas / visual promosi.',
-    cardTheme: 'border-[#C7D7FE] bg-[#EEF4FF]/55 hover:border-[#93B4FD]',
+    cardTheme: 'border-[#C7D7FE] bg-[#EEF4FF]/65 hover:border-[#93B4FD]',
     badgeTheme: 'bg-[#DBEAFE] text-[#1E40AF]',
     iconBg: 'bg-[#1D4ED8] text-white',
     btnTheme: 'bg-[#1D4ED8] text-white hover:bg-[#1E40AF]',
@@ -28,7 +28,7 @@ const SERVICES = [
     primaryLabel: 'Cek Harga Shopee',
     primaryHref: '/ecofixit',
     waMessage: 'Halo Yuda, saya ingin konsultasi servis / upgrade perangkat di Denpasar.',
-    cardTheme: 'border-[#F9D7AE] bg-[#FEF4E8]/65 hover:border-[#F4B872]',
+    cardTheme: 'border-[#F9D7AE] bg-[#FEF4E8]/75 hover:border-[#F4B872]',
     badgeTheme: 'bg-[#FDE6CC] text-[#9A3412]',
     iconBg: 'bg-[#B45309] text-white',
     btnTheme: 'bg-[#B45309] text-white hover:bg-[#92400E]',
@@ -43,7 +43,7 @@ const SERVICES = [
     primaryLabel: 'Buka Kalkulator',
     primaryHref: '/ecoonfield',
     waMessage: 'Halo Yuda, saya ingin berdiskusi mengenai instalasi sistem / otomasi.',
-    cardTheme: 'border-[#B8DFC9] bg-[#E9F6EF]/60 hover:border-[#84C9A4]',
+    cardTheme: 'border-[#B8DFC9] bg-[#E9F6EF]/70 hover:border-[#84C9A4]',
     badgeTheme: 'bg-[#D1EFE0] text-[#146349]',
     iconBg: 'bg-[#146349] text-white',
     btnTheme: 'bg-[#146349] text-white hover:bg-[#0F4D39]',
@@ -96,13 +96,13 @@ const directWa = buildWhatsAppUrl(
 ---
 
 <BaseLayout>
-  <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 space-y-16">
-    <!-- ==================================================================
-         1. HERO SPLIT — HUMAN PRACTITIONER + COLOR-CODED DOMAIN PROOF
-         ================================================================== -->
-    <section class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+  <!-- ==================================================================
+       1. HERO BAND — WARM BOTANICAL SAGE & SUNLIGHT WASH
+       ================================================================== -->
+  <section class="relative overflow-hidden border-b border-hairline bg-gradient-to-br from-[#ECF5EE] via-[#FAF8F4] to-[#FDF2E4]">
+    <div class="mx-auto grid max-w-5xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-10">
       <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-2 rounded-full border border-[#B8DFC9] bg-forest-soft px-3 py-1 font-mono text-[11px] font-medium text-forest">
+        <div class="inline-flex items-center gap-2 rounded-full border border-[#B8DFC9] bg-white/85 px-3 py-1 font-mono text-[11px] font-medium text-forest shadow-2xs">
           <span class="h-1.5 w-1.5 rounded-full bg-forest"></span>
           <span>Denpasar, Bali · Agrofisika</span>
         </div>
@@ -143,7 +143,7 @@ const directWa = buildWhatsAppUrl(
 
           <a
             href="#layanan"
-            class="clean-btn border border-hairline bg-white px-4 py-2.5 text-sm text-ink hover:border-forest hover:text-forest"
+            class="clean-btn border border-hairline bg-white/90 px-4 py-2.5 text-sm text-ink hover:border-forest hover:text-forest"
           >
             Lihat Layanan
           </a>
@@ -155,7 +155,7 @@ const directWa = buildWhatsAppUrl(
             href="https://www.youtube.com/@agrophysics"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white px-2.5 py-1 font-medium text-ink hover:border-[#DC2626]/40 hover:text-[#DC2626] transition-colors"
+            class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white/90 px-2.5 py-1 font-medium text-ink hover:border-[#DC2626]/40 hover:text-[#DC2626] transition-colors"
           >
             <YouTubeLogo className="h-3.5 w-3.5 text-[#DC2626]" />
             <span>YouTube</span>
@@ -164,7 +164,7 @@ const directWa = buildWhatsAppUrl(
             href="https://www.instagram.com/agrofisika.id/"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white px-2.5 py-1 font-medium text-ink hover:border-[#C13584]/40 hover:text-[#C13584] transition-colors"
+            class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white/90 px-2.5 py-1 font-medium text-ink hover:border-[#C13584]/40 hover:text-[#C13584] transition-colors"
           >
             <InstagramLogo className="h-3.5 w-3.5 text-[#C13584]" />
             <span>Instagram</span>
@@ -173,7 +173,7 @@ const directWa = buildWhatsAppUrl(
             href="https://www.facebook.com/profile.php?id=61596696404988"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white px-2.5 py-1 font-medium text-ink hover:border-[#1877F2]/40 hover:text-[#1877F2] transition-colors"
+            class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white/90 px-2.5 py-1 font-medium text-ink hover:border-[#1877F2]/40 hover:text-[#1877F2] transition-colors"
           >
             <FacebookLogo className="h-3.5 w-3.5 text-[#1877F2]" />
             <span>Facebook</span>
@@ -181,9 +181,9 @@ const directWa = buildWhatsAppUrl(
         </div>
       </div>
 
-      <!-- Visual Bento Strip (Authentic Local Project Frames Above the Fold) -->
+      <!-- Visual Bento Strip -->
       <div class="lg:col-span-5">
-        <div class="rounded-2xl border border-hairline bg-paper-alt/80 p-3 shadow-xs">
+        <div class="rounded-2xl border border-[#DFD8C8] bg-white/75 p-3 shadow-sm backdrop-blur-xs">
           <div class="grid grid-cols-2 gap-2.5">
             <a
               href="/blueprint-bhuana-giri"
@@ -241,12 +241,14 @@ const directWa = buildWhatsAppUrl(
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ==================================================================
-         2. LAYANAN — 3 KARTU BERWARNA SESUAI DOMAIN LAYANAN
-         ================================================================== -->
-    <section id="layanan" class="space-y-6 border-t border-hairline pt-12">
+  <!-- ==================================================================
+       2. LAYANAN BAND — CLEAN WHITE SURFACE FOR COLORFUL SERVICE CARDS
+       ================================================================== -->
+  <section id="layanan" class="border-b border-hairline bg-white">
+    <div class="mx-auto max-w-5xl space-y-6 px-4 py-14 sm:px-6 sm:py-16">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p class="font-mono text-xs font-medium text-forest">Layanan &amp; Konsultasi</p>
@@ -254,7 +256,7 @@ const directWa = buildWhatsAppUrl(
             Pilih kebutuhan yang ingin diselesaikan
           </h2>
         </div>
-        <span class="rounded-full border border-hairline bg-white px-3 py-1 font-mono text-[11px] text-muted">
+        <span class="rounded-full border border-hairline bg-paper px-3 py-1 font-mono text-[11px] text-muted">
           Alat bantu interaktif + WhatsApp langsung
         </span>
       </div>
@@ -310,7 +312,7 @@ const directWa = buildWhatsAppUrl(
                 href={buildWhatsAppUrl(srv.waMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="clean-btn border border-ink/15 bg-white/85 px-3 py-2 text-xs font-semibold text-ink hover:bg-white"
+                class="clean-btn border border-ink/15 bg-white/90 px-3 py-2 text-xs font-semibold text-ink hover:bg-white"
               >
                 Chat WA ↗
               </a>
@@ -318,12 +320,14 @@ const directWa = buildWhatsAppUrl(
           </article>
         ))}
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ==================================================================
-         3. KARYA & CATATAN PROYEK — AUTHENTIC WORK PROOF
-         ================================================================== -->
-    <section id="karya" class="space-y-6">
+  <!-- ==================================================================
+       3. KARYA BAND — WARM SAND SURFACE (#F3EFE6) FOR RICH CONTRAST
+       ================================================================== -->
+  <section id="karya" class="border-b border-hairline bg-[#F3EFE6]">
+    <div class="mx-auto max-w-5xl space-y-6 px-4 py-14 sm:px-6 sm:py-16">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p class="font-mono text-xs font-medium text-amber">Karya &amp; Proyek</p>
@@ -331,7 +335,9 @@ const directWa = buildWhatsAppUrl(
             Dokumentasi sistem &amp; karya nyata
           </h2>
         </div>
-        <span class="font-mono text-xs text-muted">Proyek publik &amp; catatan lapangan</span>
+        <span class="rounded-full border border-[#DFD8C8] bg-white/75 px-3 py-1 font-mono text-[11px] text-muted">
+          Proyek publik &amp; catatan lapangan
+        </span>
       </div>
 
       <div class="grid gap-5 md:grid-cols-3">
@@ -376,10 +382,10 @@ const directWa = buildWhatsAppUrl(
       </div>
 
       <!-- Honest Internal Note -->
-      <div class="rounded-2xl border border-hairline bg-paper-alt/80 px-5 py-4">
+      <div class="rounded-2xl border border-[#DFD8C8] bg-white/80 px-5 py-4">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h3 class="font-display text-sm font-bold text-ink">Otomasi Alur Kerja Internal (Jarvis)</h3>
-          <span class="rounded-full border border-hairline bg-white px-2.5 py-0.5 font-mono text-[10px] text-muted">
+          <span class="rounded-full border border-hairline bg-paper px-2.5 py-0.5 font-mono text-[10px] text-muted">
             Python · Eksperimen Pribadi
           </span>
         </div>
@@ -387,50 +393,54 @@ const directWa = buildWhatsAppUrl(
           Kumpulan skrip pribadi untuk merutekan catatan riset dan pengelolaan berkas harian. Saat ini hanya digunakan secara internal dan terbuka untuk diskusi teknis bila relevan dengan kebutuhan Anda.
         </p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ==================================================================
-         4. CARA KERJA & AJAKAN DISKUSI — BOTANICAL EMERALD CONTRAST ANCHOR
-         ================================================================== -->
-    <section id="cara-kerja" class="rounded-2xl bg-forest-deep p-6 text-white shadow-sm sm:p-8">
-      <div class="flex flex-col justify-between gap-4 border-b border-white/15 pb-6 sm:flex-row sm:items-end">
-        <div>
-          <p class="font-mono text-xs text-[#9CE3C7]">Komitmen Pengerjaan</p>
-          <h2 class="mt-1 font-display text-2xl font-bold tracking-tight text-white">
-            Cara kerja yang jelas sejak awal
-          </h2>
+  <!-- ==================================================================
+       4. CARA KERJA BAND — SOFT PAPER + DEEP EMERALD COMMITMENT ANCHOR
+       ================================================================== -->
+  <section id="cara-kerja" class="bg-paper">
+    <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-16">
+      <div class="rounded-2xl bg-forest-deep p-6 text-white shadow-sm sm:p-8">
+        <div class="flex flex-col justify-between gap-4 border-b border-white/15 pb-6 sm:flex-row sm:items-end">
+          <div>
+            <p class="font-mono text-xs text-[#9CE3C7]">Komitmen Pengerjaan</p>
+            <h2 class="mt-1 font-display text-2xl font-bold tracking-tight text-white">
+              Cara kerja yang jelas sejak awal
+            </h2>
+          </div>
+          <a
+            href={directWa}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="clean-btn bg-white px-4 py-2 text-xs font-semibold text-forest-deep hover:bg-forest-soft"
+          >
+            <WhatsAppLogo className="h-3.5 w-3.5 text-forest" />
+            <span>Mulai Diskusi di WhatsApp</span>
+          </a>
         </div>
-        <a
-          href={directWa}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="clean-btn bg-white px-4 py-2 text-xs font-semibold text-forest-deep hover:bg-forest-soft"
-        >
-          <WhatsAppLogo className="h-3.5 w-3.5 text-forest" />
-          <span>Mulai Diskusi di WhatsApp</span>
-        </a>
+
+        <dl class="mt-6 grid gap-6 text-sm sm:grid-cols-3">
+          <div class="rounded-xl bg-white/6 p-4">
+            <dt class="font-display font-bold text-[#9CE3C7]">01 · Kesepakatan di awal</dt>
+            <dd class="mt-1.5 text-xs leading-relaxed text-white/80">
+              Ruang lingkup, estimasi waktu selesai, dan biaya dibahas jelas lewat WhatsApp sebelum pengerjaan dimulai.
+            </dd>
+          </div>
+          <div class="rounded-xl bg-white/6 p-4">
+            <dt class="font-display font-bold text-[#FCD38D]">02 · Sparepart transparan</dt>
+            <dd class="mt-1.5 text-xs leading-relaxed text-white/80">
+              Untuk servis atau upgrade di EcoFixit, Anda dapat memeriksa sendiri harga komponen di toko resmi Shopee sehingga biaya jasa terpisah dan wajar.
+            </dd>
+          </div>
+          <div class="rounded-xl bg-white/6 p-4">
+            <dt class="font-display font-bold text-[#BFDBFE]">03 · Jangkauan layanan</dt>
+            <dd class="mt-1.5 text-xs leading-relaxed text-white/80">
+              Penanganan perangkat keras tatap muka dan survei instalasi tersedia untuk area Denpasar &amp; Bali; olah data dan visual melayani online.
+            </dd>
+          </div>
+        </dl>
       </div>
-
-      <dl class="mt-6 grid gap-6 text-sm sm:grid-cols-3">
-        <div class="rounded-xl bg-white/6 p-4">
-          <dt class="font-display font-bold text-[#9CE3C7]">01 · Kesepakatan di awal</dt>
-          <dd class="mt-1.5 text-xs leading-relaxed text-white/80">
-            Ruang lingkup, estimasi waktu selesai, dan biaya dibahas jelas lewat WhatsApp sebelum pengerjaan dimulai.
-          </dd>
-        </div>
-        <div class="rounded-xl bg-white/6 p-4">
-          <dt class="font-display font-bold text-[#FCD38D]">02 · Sparepart transparan</dt>
-          <dd class="mt-1.5 text-xs leading-relaxed text-white/80">
-            Untuk servis atau upgrade di EcoFixit, Anda dapat memeriksa sendiri harga komponen di toko resmi Shopee sehingga biaya jasa terpisah dan wajar.
-          </dd>
-        </div>
-        <div class="rounded-xl bg-white/6 p-4">
-          <dt class="font-display font-bold text-[#BFDBFE]">03 · Jangkauan layanan</dt>
-          <dd class="mt-1.5 text-xs leading-relaxed text-white/80">
-            Penanganan perangkat keras tatap muka dan survei instalasi tersedia untuk area Denpasar &amp; Bali; olah data dan visual melayani online.
-          </dd>
-        </div>
-      </dl>
-    </section>
-  </div>
+    </div>
+  </section>
 </BaseLayout>
