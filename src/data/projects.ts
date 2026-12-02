@@ -28,9 +28,9 @@ export interface PortalSummary {
 export const INTERACTIVE_PORTALS: PortalSummary[] = [
   {
     id: 'ecofreetask',
-    name: 'EcoFreeTask',
+    name: 'Olah Data & Statistik',
     href: '/ecofreetask',
-    label: 'Analitik Data & Studio Kreatif',
+    label: 'Analisis Data & Visual',
     title: 'Analisis Data SPSS/Excel, Pendampingan Riset & Animasi Produk',
     description:
       'Layanan pengolahan data statistik terstruktur, pendampingan penyusunan karya ilmiah, serta pembuatan desain dan video animasi untuk promosi produk.',
@@ -39,12 +39,12 @@ export const INTERACTIVE_PORTALS: PortalSummary[] = [
       'Konsultasi metode & penyusunan tabel pembahasan hasil secara rapi',
       'Desain visual & video animasi promosi bagi pelaku usaha maupun kreator',
     ],
-    imagePath: '/images/studio-2tandon.jpg',
-    ctaLabel: 'Buka EcoFreeTask',
+    imagePath: '/images/showcase-ecostudio.jpg',
+    ctaLabel: 'Susun Kebutuhan',
   },
   {
     id: 'ecofixit',
-    name: 'EcoFixit',
+    name: 'Servis & Upgrade Perangkat',
     href: '/ecofixit',
     label: 'Hardware & Referensi Shopee',
     title: 'Servis Laptop/HP, Upgrade SSD-RAM & Cek Harga Shopee Resmi',
@@ -55,12 +55,12 @@ export const INTERACTIVE_PORTALS: PortalSummary[] = [
       'Tautan langsung perbandingan harga resmi di Shopee tanpa salah spesifikasi',
       'Pemasangan layar/baterai smartphone & pencarian komponen IoT',
     ],
-    imagePath: '/images/hero-drip-irrigation.jpg',
-    ctaLabel: 'Buka EcoFixit',
+    imagePath: '/images/ekofismartfarm-live.png',
+    ctaLabel: 'Cek Harga Part',
   },
   {
     id: 'ecoonfield',
-    name: 'EcoOnField',
+    name: 'Sistem Irigasi & Otomasi',
     href: '/ecoonfield',
     label: 'Irigasi & Lapangan',
     title: 'Konsultasi Irigasi Tetes Cabai, Mist/Flow & Simulasi Lahan',
@@ -71,45 +71,28 @@ export const INTERACTIVE_PORTALS: PortalSummary[] = [
       'Perhitungan jalur pipa, emiter tahan lereng, dan kapasitas tandon',
       'Ruang diskusi terbuka untuk pengembangan otomasi kebun',
     ],
-    imagePath: '/images/hero-drip-irrigation.jpg',
-    ctaLabel: 'Buka EcoOnField',
+    imagePath: '/images/ekofismartfarm-live.png',
+    ctaLabel: 'Buka Kalkulator',
   },
 ];
 
 export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
   {
-    id: 'jarvis-autonomous',
-    name: 'Jarvis Autonomous',
-    status: 'Pratinjau Karya',
-    category: 'Sistem Otonom',
-    tagline: 'Asisten otomasi multi-alur untuk meringkas riset, pengelolaan berkas, dan rutinitas kerja.',
-    summary:
-      'Eksperimen sistem otomasi personal yang menghubungkan pemrosesan dokumen, perutean perintah lintas alat, dan pelaporan terstruktur secara mandiri.',
-    highlights: [
-      'Perutean perintah cerdas sesuai konteks pekerjaan',
-      'Otomasi pengolahan dokumen, catatan riset, dan notifikasi',
-      'Arsitektur modular yang terus dikembangkan untuk riset internal',
-    ],
-    stackTags: ['Otomasi', 'Python', 'Sistem Cerdas'],
-    imagePath: '/images/studio-2tandon.jpg',
-    waTopic: 'Halo, saya tertarik berdiskusi mengenai proyek Jarvis Autonomous di Agrofisika.',
-  },
-  {
     id: 'ekofismartfarm',
     name: 'Ekofismartfarm',
     status: 'Terbuka untuk Diskusi',
-    category: 'Smart Farm & EcoPlant Factory',
-    tagline: 'Prototipe budidaya terkendali, pemantauan kualitas air, dan ruang tumbuh otomatis.',
+    category: 'Smart Farm & Plant Factory',
+    tagline: 'Dashboard web pemantauan mikroklimat dan kendali irigasi rumah kaca berbasis sensor.',
     summary:
-      'Rancangan sistem budidaya cerdas dan EcoPlant Factory berbasis sensor mikroklimat serta kendali aliran. Dapat dilihat langsung pratinjau webnya dan sangat terbuka untuk diskusi teknis.',
+      'Aplikasi web nyata untuk memantau suhu udara (DS18B20, AHT10, DHT11), kelembaban, intensitas cahaya (BH1750), dan kelembaban tanah secara berkala.',
     highlights: [
       'Pemantauan suhu, kelembaban, nutrisi, dan kondisi air terpadu',
-      'Konsep ruang tanam tertutup hemat energi pada EcoPlant Factory',
+      'Integrasi log berkala ke Google Sheets dan kontrol relay perangkat',
       'Terbuka untuk diskusi pemilihan sensor dan rangkaian komponen',
     ],
-    stackTags: ['Ekofismartfarm', 'Plant Factory', 'IoT'],
-    imagePath: '/images/hero-drip-irrigation.jpg',
-    waTopic: 'Halo, saya ingin berdiskusi mengenai proyek Ekofismartfarm & EcoPlant Factory.',
+    stackTags: ['Ekofismartfarm', 'Sensor', 'IoT'],
+    imagePath: '/images/ekofismartfarm-live.png',
+    waTopic: 'Halo Yuda, saya ingin berdiskusi mengenai proyek Ekofismartfarm.',
     liveUrl: 'https://ekofismartfarm.vercel.app',
   },
   {

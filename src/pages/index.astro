@@ -5,132 +5,64 @@ import { YouTubeLogo, InstagramLogo, FacebookLogo, WhatsAppLogo } from '../compo
 
 const SERVICES = [
   {
-    name: 'Olah Data Riset, Tugas & Visual',
-    code: 'EcoFreeTask',
-    scope: 'Online · Seluruh Indonesia',
+    title: 'Perancangan Sistem Irigasi & Otomasi Kebun',
+    area: 'Bali & Konsultasi Online',
     description:
-      'Tabulasi data dan uji statistik SPSS maupun Excel (RAK/RAL, ANOVA, BNT/DMRT, regresi), diskusi metode penelitian, serta desain dan animasi singkat promosi produk.',
-    primaryLabel: 'Susun Kebutuhan',
-    primaryHref: '/ecofreetask',
-    waMessage: 'Halo Yuda, saya ingin berkonsultasi mengenai olah data / pendampingan tugas / visual promosi.',
-    cardTheme: 'border-[#C7D7FE] bg-[#EEF4FF]/65 hover:border-[#93B4FD]',
-    badgeTheme: 'bg-[#DBEAFE] text-[#1E40AF]',
-    iconBg: 'bg-[#1D4ED8] text-white',
-    btnTheme: 'bg-[#1D4ED8] text-white hover:bg-[#1E40AF]',
-    kind: 'data',
+      'Perhitungan kapasitas dua tandon, jalur pipa lahan miring, filtrasi 120 mesh, sistem pengkabutan (mist/flow), dan prototipe otomasi kebun.',
+    actionLabel: 'Buka kalkulator kapasitas',
+    href: '/ecoonfield',
+    accentBorder: 'border-l-forest',
+    linkColor: 'text-forest hover:text-[#0F4D39]',
   },
   {
-    name: 'Servis Laptop, Ponsel & Cek Part',
-    code: 'EcoFixit',
-    scope: 'Denpasar, Bali · Cek part online',
+    title: 'Olah Data & Analisis Statistik (SPSS / Excel)',
+    area: 'Online · Seluruh Indonesia',
     description:
-      'Instal ulang Windows dan software kerja, diagnosa kendala laptop, upgrade SSD NVMe dan RAM, ganti baterai/layar ponsel, hingga referensi harga komponen resmi Shopee.',
-    primaryLabel: 'Cek Harga Shopee',
-    primaryHref: '/ecofixit',
-    waMessage: 'Halo Yuda, saya ingin konsultasi servis / upgrade perangkat di Denpasar.',
-    cardTheme: 'border-[#F9D7AE] bg-[#FEF4E8]/75 hover:border-[#F4B872]',
-    badgeTheme: 'bg-[#FDE6CC] text-[#9A3412]',
-    iconBg: 'bg-[#B45309] text-white',
-    btnTheme: 'bg-[#B45309] text-white hover:bg-[#92400E]',
-    kind: 'hardware',
+      'Tabulasi pengamatan, uji rancangan percobaan (RAK/RAL, ANOVA, BNT/DMRT), regresi, serta diskusi metode riset hingga materi visual presentasi.',
+    actionLabel: 'Susun ringkasan kebutuhan',
+    href: '/ecofreetask',
+    accentBorder: 'border-l-cobalt',
+    linkColor: 'text-cobalt hover:text-[#1E40AF]',
   },
   {
-    name: 'Instalasi Sistem & Otomasi',
-    code: 'EcoOnField',
-    scope: 'Bali & Diskusi Teknis Online',
+    title: 'Servis & Upgrade Perangkat Keras',
+    area: 'Tatap Muka · Denpasar, Bali',
     description:
-      'Perancangan jaringan distribusi air dua tandon, sistem pengkabutan (mist/flow), filtrasi pipa, dan diskusi prototipe otomasi kebun maupun perangkat lapangan.',
-    primaryLabel: 'Buka Kalkulator',
-    primaryHref: '/ecoonfield',
-    waMessage: 'Halo Yuda, saya ingin berdiskusi mengenai instalasi sistem / otomasi.',
-    cardTheme: 'border-[#B8DFC9] bg-[#E9F6EF]/70 hover:border-[#84C9A4]',
-    badgeTheme: 'bg-[#D1EFE0] text-[#146349]',
-    iconBg: 'bg-[#146349] text-white',
-    btnTheme: 'bg-[#146349] text-white hover:bg-[#0F4D39]',
-    kind: 'field',
-  },
-];
-
-const WORKS = [
-  {
-    title: 'Ekofismartfarm',
-    meta: 'Smart Farm & Plant Factory',
-    badgeClass: 'bg-[#E9F6EF] text-[#146349] border-[#B8DFC9]',
-    summary:
-      'Prototipe web dan sistem budidaya terkendali dengan pemantauan suhu, kelembaban, dan aliran larutan hara terpadu.',
-    image: '/images/studio-2tandon.jpg',
-    focal: 'object-[center_68%]',
-    actionLabel: 'ekofismartfarm.vercel.app ↗',
-    href: 'https://ekofismartfarm.vercel.app',
-    external: true,
-  },
-  {
-    title: 'Instalasi Dua Tandon — Bhuana Giri',
-    meta: '864 titik · Karangasem, Bali',
-    badgeClass: 'bg-[#FEF4E8] text-[#B45309] border-[#F9D7AE]',
-    summary:
-      'Perancangan jaringan pipa lereng, filtrasi 120 mesh, serta penyusunan kalkulator kapasitas dan daftar kalibrasi lapangan.',
-    image: '/images/hero-drip-irrigation.jpg',
-    focal: 'object-center',
-    actionLabel: 'Buka kalkulator & panduan →',
-    href: '/blueprint-bhuana-giri',
-    external: false,
-  },
-  {
-    title: 'Video Edukasi Sains 3D (EcoStudio)',
-    meta: 'YouTube @agrophysics',
-    badgeClass: 'bg-[#EEF4FF] text-[#1D4ED8] border-[#C7D7FE]',
-    summary:
-      'Produksi video vertikal bervisualisasi diorama 3D untuk menjelaskan prinsip alat lapangan, fisika tanah, dan promosi produk.',
-    image: '/images/showcase-ecostudio.jpg',
-    focal: 'object-[center_56%]',
-    actionLabel: 'Tonton di YouTube ↗',
-    href: 'https://www.youtube.com/@agrophysics',
-    external: true,
+      'Instal ulang sistem, diagnosa laptop, upgrade SSD NVMe dan RAM, hingga penggantian baterai/layar ponsel dengan cek harga komponen resmi Shopee yang transparan.',
+    actionLabel: 'Cek kecocokan part & estimasi',
+    href: '/ecofixit',
+    accentBorder: 'border-l-amber',
+    linkColor: 'text-amber hover:text-[#92400E]',
   },
 ];
 
 const directWa = buildWhatsAppUrl(
-  'Halo Yuda, saya melihat portofolio Agrofisika dan ingin berdiskusi.'
+  'Halo Yuda, saya mengunjungi agrofisika.pages.dev dan ingin berdiskusi teknis.'
 );
 ---
 
 <BaseLayout>
   <!-- ==================================================================
-       1. HERO BAND — WARM BOTANICAL SAGE & SUNLIGHT WASH
+       1. HERO — FOKUS POSISI PRAKTISI & SATU AKSI UTAMA (TANPA DUPLIKASI KARTU)
        ================================================================== -->
-  <section class="relative overflow-hidden border-b border-hairline bg-gradient-to-br from-[#ECF5EE] via-[#FAF8F4] to-[#FDF2E4]">
-    <div class="mx-auto grid max-w-5xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-10">
-      <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-2 rounded-full border border-[#B8DFC9] bg-white/85 px-3 py-1 font-mono text-[11px] font-medium text-forest shadow-2xs">
-          <span class="h-1.5 w-1.5 rounded-full bg-forest"></span>
-          <span>Denpasar, Bali · Agrofisika</span>
-        </div>
+  <section class="border-b border-hairline bg-gradient-to-br from-[#ECF5EE] via-[#FAF8F4] to-[#FDF2E4]">
+    <div class="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-8">
+        <p class="font-mono text-xs font-medium text-forest">
+          Yuda Prawira · Denpasar, Bali
+        </p>
 
-        <h1 class="mt-4 font-display text-3xl font-bold leading-[1.15] tracking-tight text-ink sm:text-[2.6rem]">
-          Praktisi rekayasa terapan,{' '}
-          <span class="text-forest">olah data riset</span>, dan dukungan teknis perangkat.
+        <h1 class="mt-3 font-display text-3xl font-bold leading-[1.14] tracking-tight text-ink sm:text-[2.65rem]">
+          Rekayasa terapan dan pemecahan masalah teknis,{' '}
+          <span class="text-forest">dari data riset hingga lapangan.</span>
         </h1>
 
-        <div class="mt-5 space-y-3 text-[15px] leading-relaxed text-muted">
-          <p>
-            Saya <strong class="font-semibold text-ink">Yuda Prawira</strong>, mengerjakan tiga bidang yang sehari-hari saya tangani langsung:
-            mengolah data penelitian di SPSS dan Excel, merancang instalasi sistem distribusi air maupun otomasi sederhana, serta melayani servis dan upgrade perangkat keras di Denpasar.
-          </p>
-          <p>
-            Di luar pekerjaan klien, saya mendokumentasikan prototipe budidaya pintar dan membuat video edukasi visual 3D di kanal{' '}
-            <a
-              href="https://www.youtube.com/@agrophysics"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-semibold text-forest underline decoration-forest/35 underline-offset-4 hover:decoration-forest"
-            >
-              YouTube Agrophysics
-            </a>.
-          </p>
-        </div>
+        <p class="mt-5 max-w-2xl text-[15px] leading-relaxed text-muted sm:text-base">
+          Saya membantu merancang instalasi sistem distribusi air pertanian, mengolah dan menganalisis data penelitian (SPSS &amp; Excel), serta menangani servis dan upgrade perangkat keras di Denpasar.
+          Semuanya dikerjakan dengan satu pendekatan yang sama: ukur masalahnya, hitung kebutuhannya, lalu eksekusi secara terukur.
+        </p>
 
-        <div class="mt-7 flex flex-wrap items-center gap-3">
+        <div class="mt-7 flex flex-wrap items-center gap-4">
           <a
             href={directWa}
             target="_blank"
@@ -138,42 +70,41 @@ const directWa = buildWhatsAppUrl(
             class="clean-btn bg-forest px-5 py-2.5 text-sm text-white shadow-sm hover:bg-[#0F4D39]"
           >
             <WhatsAppLogo className="h-4 w-4" />
-            <span>Konsultasi WhatsApp ({SITE_CONFIG.whatsappDisplay})</span>
+            <span>Diskusi via WhatsApp ({SITE_CONFIG.whatsappDisplay})</span>
           </a>
 
           <a
-            href="#layanan"
-            class="clean-btn border border-hairline bg-white/90 px-4 py-2.5 text-sm text-ink hover:border-forest hover:text-forest"
+            href="#karya"
+            class="text-sm font-semibold text-ink underline decoration-hairline underline-offset-4 hover:text-forest hover:decoration-forest"
           >
-            Lihat Layanan
+            Lihat studi kasus Bhuana Giri ↓
           </a>
         </div>
 
-        <div class="mt-5 flex flex-wrap items-center gap-2 text-xs text-muted">
-          <span class="mr-1 font-mono text-[11px]">Kanal:</span>
+        <div class="mt-6 flex flex-wrap items-center gap-4 text-xs text-muted">
           <a
             href="https://www.youtube.com/@agrophysics"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white/90 px-2.5 py-1 font-medium text-ink hover:border-[#DC2626]/40 hover:text-[#DC2626] transition-colors"
+            class="inline-flex items-center gap-1.5 font-medium hover:text-[#DC2626] transition-colors"
           >
             <YouTubeLogo className="h-3.5 w-3.5 text-[#DC2626]" />
-            <span>YouTube</span>
+            <span>YouTube @agrophysics</span>
           </a>
           <a
             href="https://www.instagram.com/agrofisika.id/"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white/90 px-2.5 py-1 font-medium text-ink hover:border-[#C13584]/40 hover:text-[#C13584] transition-colors"
+            class="inline-flex items-center gap-1.5 font-medium hover:text-[#C13584] transition-colors"
           >
             <InstagramLogo className="h-3.5 w-3.5 text-[#C13584]" />
-            <span>Instagram</span>
+            <span>Instagram @agrofisika.id</span>
           </a>
           <a
             href="https://www.facebook.com/profile.php?id=61596696404988"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white/90 px-2.5 py-1 font-medium text-ink hover:border-[#1877F2]/40 hover:text-[#1877F2] transition-colors"
+            class="inline-flex items-center gap-1.5 font-medium hover:text-[#1877F2] transition-colors"
           >
             <FacebookLogo className="h-3.5 w-3.5 text-[#1877F2]" />
             <span>Facebook</span>
@@ -181,140 +112,255 @@ const directWa = buildWhatsAppUrl(
         </div>
       </div>
 
-      <!-- Visual Bento Strip -->
-      <div class="lg:col-span-5">
-        <div class="rounded-2xl border border-[#DFD8C8] bg-white/75 p-3 shadow-sm backdrop-blur-xs">
-          <div class="grid grid-cols-2 gap-2.5">
-            <a
-              href="/blueprint-bhuana-giri"
-              class="group relative col-span-2 overflow-hidden rounded-xl border border-hairline bg-white"
-            >
-              <img
-                src="/images/hero-drip-irrigation.jpg"
-                alt="Instalasi Sistem Dua Tandon Bhuana Giri"
-                class="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-              />
-              <div class="flex items-center justify-between gap-2 bg-white px-3.5 py-2.5">
-                <div>
-                  <p class="font-display text-xs font-bold text-ink">Sistem 2 Tandon Bhuana Giri</p>
-                  <p class="font-mono text-[10px] text-muted">864 titik · Karangasem, Bali</p>
-                </div>
-                <span class="rounded-full bg-amber-soft px-2 py-0.5 font-mono text-[10px] font-semibold text-amber">
-                  Kalkulator →
-                </span>
-              </div>
-            </a>
-
-            <a
-              href="https://ekofismartfarm.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group overflow-hidden rounded-xl border border-hairline bg-white"
-            >
-              <img
-                src="/images/studio-2tandon.jpg"
-                alt="Prototipe Ekofismartfarm"
-                class="aspect-[4/3] w-full object-cover object-[center_65%] transition-transform duration-300 group-hover:scale-[1.02]"
-              />
-              <div class="px-3 py-2">
-                <p class="font-display text-xs font-bold text-ink">Ekofismartfarm</p>
-                <p class="font-mono text-[10px] text-forest">Smart Farm App ↗</p>
-              </div>
-            </a>
-
-            <a
-              href="https://www.youtube.com/@agrophysics"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group overflow-hidden rounded-xl border border-hairline bg-white"
-            >
-              <img
-                src="/images/showcase-ecostudio.jpg"
-                alt="Visualisasi Diorama 3D EcoStudio"
-                class="aspect-[4/3] w-full object-cover object-[center_52%] transition-transform duration-300 group-hover:scale-[1.02]"
-              />
-              <div class="px-3 py-2">
-                <p class="font-display text-xs font-bold text-ink">EcoStudio 3D</p>
-                <p class="font-mono text-[10px] text-cobalt">Video Edukasi ↗</p>
-              </div>
-            </a>
+      <!-- Ringkasan Profil Faktual (Bukan Kartu Duplikat) -->
+      <aside class="rounded-2xl border border-[#DFD8C8] bg-white/85 p-5 lg:col-span-4">
+        <h2 class="font-display text-sm font-bold text-ink">Ringkasan Praktik</h2>
+        <dl class="mt-4 divide-y divide-hairline text-xs">
+          <div class="py-2.5 first:pt-0">
+            <dt class="text-muted">Fokus Utama</dt>
+            <dd class="mt-0.5 font-semibold text-ink">Irigasi terapan, statistik riset, &amp; hardware</dd>
           </div>
-        </div>
-      </div>
+          <div class="py-2.5">
+            <dt class="text-muted">Wilayah Tatap Muka</dt>
+            <dd class="mt-0.5 font-semibold text-ink">Denpasar &amp; survei lapangan Bali</dd>
+          </div>
+          <div class="py-2.5">
+            <dt class="text-muted">Layanan Jarak Jauh</dt>
+            <dd class="mt-0.5 font-semibold text-ink">Olah data SPSS/Excel &amp; konsultasi teknis</dd>
+          </div>
+          <div class="py-2.5 last:pb-0">
+            <dt class="text-muted">Proyek Web Aktif</dt>
+            <dd class="mt-0.5 font-semibold text-forest">
+              <a href="https://ekofismartfarm.vercel.app" target="_blank" rel="noopener noreferrer" class="underline decoration-forest/35 underline-offset-4 hover:decoration-forest">
+                ekofismartfarm.vercel.app ↗
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </aside>
     </div>
   </section>
 
   <!-- ==================================================================
-       2. LAYANAN BAND — CLEAN WHITE SURFACE FOR COLORFUL SERVICE CARDS
+       2. STUDI KASUS UTAMA & BUKTI KARYA NYATA (TANPA ILUSTRASI AI FIKTIF)
+       ================================================================== -->
+  <section id="karya" class="border-b border-hairline bg-[#F3EFE6]">
+    <div class="mx-auto max-w-5xl space-y-10 px-4 py-14 sm:px-6 sm:py-16">
+      <div>
+        <h2 class="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          Studi Kasus &amp; Karya Nyata
+        </h2>
+        <p class="mt-1.5 max-w-2xl text-sm text-muted">
+          Rancangan teknis lapangan, antarmuka sensor aktif yang dapat diakses langsung, serta produksi video edukasi 3D.
+        </p>
+      </div>
+
+      <!-- Featured Engineering Case Study: Bhuana Giri (Skema Teknis Otentik, Bukan Kartun AI) -->
+      <article class="overflow-hidden rounded-2xl border border-[#DFD8C8] bg-white shadow-xs">
+        <div class="grid lg:grid-cols-12">
+          <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+            <div>
+              <p class="font-mono text-xs font-medium text-forest">
+                Studi Kasus Utama · Bhuana Giri, Karangasem
+              </p>
+              <h3 class="mt-2 font-display text-xl font-bold text-ink sm:text-2xl">
+                Sistem Irigasi Tetes Dua Tandon (864 Titik Tanam)
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-muted">
+                Lahan cabai seluas 4 Are di lereng Karangasem menghadapi dua kendala utama: penurunan tekanan air di ujung baris tanaman serta risiko penyumbatan emiter saat mengaplikasikan pupuk organik cair (POC).
+              </p>
+              <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                Solusinya memisahkan aliran ke dua tandon (750 L air bilas bersih + 250 L larutan hara tersaring 120 mesh) dan memakai emiter kompensasi tekanan (PC) 2 L/jam sehingga keseragaman debit (EU) mencapai 93,4%.
+              </p>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-5">
+              <div class="flex flex-wrap gap-5 font-mono text-xs">
+                <div>
+                  <span class="block text-muted">Populasi</span>
+                  <span class="font-semibold text-ink">864 titik</span>
+                </div>
+                <div>
+                  <span class="block text-muted">Kapasitas</span>
+                  <span class="font-semibold text-ink">750 L + 250 L</span>
+                </div>
+                <div>
+                  <span class="block text-muted">Keseragaman</span>
+                  <span class="font-semibold text-forest">EU 93,4%</span>
+                </div>
+              </div>
+
+              <a
+                href="/blueprint-bhuana-giri"
+                class="clean-btn bg-forest px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F4D39]"
+              >
+                Buka kalkulator &amp; daftar kalibrasi →
+              </a>
+            </div>
+          </div>
+
+          <!-- Skema Hidrolik SVG Otentik (Menggantikan Gambar AI yang Tidak Autentik) -->
+          <div class="flex flex-col justify-center border-t border-hairline bg-[#F8FBF9] p-6 lg:col-span-5 lg:border-t-0 lg:border-l">
+            <p class="mb-3 font-mono text-[11px] font-medium text-forest">
+              Skema Aliran Hidrolik Dua Tandon
+            </p>
+            <svg
+              viewBox="0 0 360 220"
+              role="img"
+              aria-label="Diagram skema hidrolik sistem irigasi tetes dua tandon dengan filter 120 mesh menuju 864 titik emiter PC"
+              class="w-full rounded-xl border border-[#DCEAE2] bg-white p-2"
+            >
+              <!-- Tandon A -->
+              <rect x="16" y="18" width="120" height="58" rx="8" fill="#E9F6EF" stroke="#146349" stroke-width="1.5" />
+              <text x="76" y="42" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#10372A">TANDON A (750 L)</text>
+              <text x="76" y="59" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#146349">Air Bersih &amp; Bilas</text>
+
+              <!-- Tandon B -->
+              <rect x="16" y="102" width="120" height="58" rx="8" fill="#FEF4E8" stroke="#B45309" stroke-width="1.5" />
+              <text x="76" y="126" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#78350F">TANDON B (250 L)</text>
+              <text x="76" y="143" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#B45309">Larutan Hara / POC</text>
+
+              <!-- Lines to Valve & Filter -->
+              <path d="M136 47 H172 V89 H188" fill="none" stroke="#146349" stroke-width="2" />
+              <path d="M136 131 H172 V89" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="4 3" />
+
+              <!-- Filter 120 Mesh -->
+              <rect x="188" y="64" width="148" height="50" rx="8" fill="#EEF4FF" stroke="#1D4ED8" stroke-width="1.5" />
+              <text x="262" y="86" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#1E3A8A">FILTER 120 MESH</text>
+              <text x="262" y="102" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1D4ED8">Cegah sumbatan labirin</text>
+
+              <!-- Main & Lateral Distribution -->
+              <path d="M262 114 V148 H188" fill="none" stroke="#171A19" stroke-width="2" />
+              <rect x="160" y="148" width="184" height="52" rx="8" fill="#FAF8F4" stroke="#171A19" stroke-width="1.5" />
+              <text x="252" y="170" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#171A19">LATERAL 864 EMITER PC</text>
+              <text x="252" y="187" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#525855">2 L/j · Emiter #36 ≈ 76 dtk</text>
+            </svg>
+            <p class="mt-2.5 text-[11px] leading-relaxed text-muted">
+              Skema teknis sistem. Foto dokumentasi kamera lapangan akan ditambahkan menyusul pada bagian ini.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Two Symmetrical Authentic Proof Cards (100% Real App Screenshot + Real 3D Video Product) -->
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="clean-card clean-card-hover flex flex-col overflow-hidden">
+          <a
+            href="https://ekofismartfarm.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block aspect-[16/10] overflow-hidden border-b border-hairline bg-paper-alt"
+          >
+            <img
+              src="/images/ekofismartfarm-live.png"
+              alt="Tangkapan layar dashboard langsung Ekofismartfarm menampilkan pembacaan sensor suhu, kelembaban udara, cahaya, dan tanah"
+              loading="lazy"
+              class="h-full w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
+            />
+          </a>
+
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink">
+                Ekofismartfarm — Monitoring Rumah Kaca Berbasis Web
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Aplikasi web aktif untuk memantau rata-rata suhu udara (DS18B20, AHT10, DHT11), kelembaban, intensitas cahaya (BH1750), kelembaban media tanam, serta kendali perangkat dan log Google Sheets berkala.
+              </p>
+            </div>
+
+            <div class="mt-5">
+              <a
+                href="https://ekofismartfarm.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-semibold text-forest underline decoration-forest/35 underline-offset-4 hover:decoration-forest"
+              >
+                Buka aplikasi langsung (ekofismartfarm.vercel.app) ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="clean-card clean-card-hover flex flex-col overflow-hidden">
+          <a
+            href="https://www.youtube.com/@agrophysics"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block aspect-[16/10] overflow-hidden border-b border-hairline bg-paper-alt"
+          >
+            <img
+              src="/images/showcase-ecostudio.jpg"
+              alt="Cuplikan visualisasi animasi 3D bergaya diorama dari kanal YouTube EcoStudio Agrophysics"
+              loading="lazy"
+              class="h-full w-full object-cover object-[center_50%] transition-transform duration-300 hover:scale-[1.02]"
+            />
+          </a>
+
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink">
+                Video Edukasi Sains 3D — Kanal YouTube EcoStudio
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Karya video vertikal bervisualisasi diorama 3D untuk membedah prinsip fisika tanah, cara kerja jaringan irigasi, dan visual promosi produk secara ringkas bagi audiens media sosial.
+              </p>
+            </div>
+
+            <div class="mt-5">
+              <a
+                href="https://www.youtube.com/@agrophysics"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-semibold text-forest underline decoration-forest/35 underline-offset-4 hover:decoration-forest"
+              >
+                Tonton di YouTube @agrophysics ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Catatan Eksperimen Internal (Dipisah sebagai teks biasa agar simetri kartu tidak patah) -->
+      <p class="border-t border-[#DFD8C8] pt-5 text-xs leading-relaxed text-muted">
+        <strong class="font-semibold text-ink">Catatan eksperimen pribadi:</strong> Di luar pekerjaan klien, saya juga menulis skrip Python internal untuk merutekan catatan riset dan pengarsipan berkas harian agar lebih efisien.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================================================================
+       3. LAYANAN TERSTRUKTUR — DAFTAR BERSIH + SATU CTA PER LAYANAN
        ================================================================== -->
   <section id="layanan" class="border-b border-hairline bg-white">
     <div class="mx-auto max-w-5xl space-y-6 px-4 py-14 sm:px-6 sm:py-16">
-      <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p class="font-mono text-xs font-medium text-forest">Layanan &amp; Konsultasi</p>
-          <h2 class="mt-1 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-            Pilih kebutuhan yang ingin diselesaikan
-          </h2>
-        </div>
-        <span class="rounded-full border border-hairline bg-paper px-3 py-1 font-mono text-[11px] text-muted">
-          Alat bantu interaktif + WhatsApp langsung
-        </span>
+      <div>
+        <h2 class="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          Layanan yang Dapat Dikonsultasikan
+        </h2>
+        <p class="mt-1.5 text-sm text-muted">
+          Setiap layanan memiliki alat bantu singkat untuk merapikan detail kebutuhan Anda sebelum berdiskusi di WhatsApp.
+        </p>
       </div>
 
-      <div class="grid gap-5 md:grid-cols-3">
+      <div class="divide-y divide-hairline border-y border-hairline">
         {SERVICES.map((srv) => (
-          <article class={`flex flex-col justify-between rounded-2xl border p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${srv.cardTheme}`}>
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${srv.iconBg}`}>
-                  {srv.kind === 'data' && (
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M3 3v18h18" />
-                      <path d="M18 17V9" />
-                      <path d="M13 17V5" />
-                      <path d="M8 17v-3" />
-                    </svg>
-                  )}
-                  {srv.kind === 'hardware' && (
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-                    </svg>
-                  )}
-                  {srv.kind === 'field' && (
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-                    </svg>
-                  )}
-                </span>
-                <span class={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold ${srv.badgeTheme}`}>
-                  {srv.code}
-                </span>
+          <article class={`flex flex-col justify-between gap-4 border-l-4 py-6 pl-5 sm:flex-row sm:items-center ${srv.accentBorder}`}>
+            <div class="max-w-2xl">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h3 class="font-display text-lg font-bold text-ink">{srv.title}</h3>
+                <span class="font-mono text-[11px] text-muted">{srv.area}</span>
               </div>
-
-              <h3 class="mt-4 font-display text-lg font-bold leading-snug text-ink">
-                {srv.name}
-              </h3>
-              <p class="mt-1 font-mono text-[11px] font-medium text-muted">{srv.scope}</p>
-
-              <p class="mt-3 text-sm leading-relaxed text-ink/80">
+              <p class="mt-1.5 text-sm leading-relaxed text-muted">
                 {srv.description}
               </p>
             </div>
 
-            <div class="mt-6 flex flex-wrap items-center gap-2.5 pt-2">
+            <div class="shrink-0">
               <a
-                href={srv.primaryHref}
-                class={`clean-btn px-3.5 py-2 text-xs font-semibold ${srv.btnTheme}`}
+                href={srv.href}
+                class={`inline-flex items-center text-sm font-semibold underline decoration-current/35 underline-offset-4 hover:decoration-current ${srv.linkColor}`}
               >
-                {srv.primaryLabel} →
-              </a>
-              <a
-                href={buildWhatsAppUrl(srv.waMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="clean-btn border border-ink/15 bg-white/90 px-3 py-2 text-xs font-semibold text-ink hover:bg-white"
-              >
-                Chat WA ↗
+                {srv.actionLabel} →
               </a>
             </div>
           </article>
@@ -324,90 +370,19 @@ const directWa = buildWhatsAppUrl(
   </section>
 
   <!-- ==================================================================
-       3. KARYA BAND — WARM SAND SURFACE (#F3EFE6) FOR RICH CONTRAST
-       ================================================================== -->
-  <section id="karya" class="border-b border-hairline bg-[#F3EFE6]">
-    <div class="mx-auto max-w-5xl space-y-6 px-4 py-14 sm:px-6 sm:py-16">
-      <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p class="font-mono text-xs font-medium text-amber">Karya &amp; Proyek</p>
-          <h2 class="mt-1 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-            Dokumentasi sistem &amp; karya nyata
-          </h2>
-        </div>
-        <span class="rounded-full border border-[#DFD8C8] bg-white/75 px-3 py-1 font-mono text-[11px] text-muted">
-          Proyek publik &amp; catatan lapangan
-        </span>
-      </div>
-
-      <div class="grid gap-5 md:grid-cols-3">
-        {WORKS.map((work) => (
-          <article class="clean-card clean-card-hover flex flex-col overflow-hidden">
-            <a
-              href={work.href}
-              target={work.external ? '_blank' : undefined}
-              rel={work.external ? 'noopener noreferrer' : undefined}
-              class="block aspect-[16/10] overflow-hidden bg-paper-alt"
-            >
-              <img
-                src={work.image}
-                alt={work.title}
-                loading="lazy"
-                class={`h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03] ${work.focal}`}
-              />
-            </a>
-
-            <div class="flex flex-1 flex-col justify-between p-5">
-              <div>
-                <span class={`inline-block rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${work.badgeClass}`}>
-                  {work.meta}
-                </span>
-                <h3 class="mt-2.5 font-display text-base font-bold text-ink">{work.title}</h3>
-                <p class="mt-1.5 text-sm leading-relaxed text-muted">{work.summary}</p>
-              </div>
-
-              <div class="mt-4 pt-2">
-                <a
-                  href={work.href}
-                  target={work.external ? '_blank' : undefined}
-                  rel={work.external ? 'noopener noreferrer' : undefined}
-                  class="inline-flex items-center text-xs font-semibold text-forest underline decoration-forest/35 underline-offset-4 hover:decoration-forest"
-                >
-                  {work.actionLabel}
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <!-- Honest Internal Note -->
-      <div class="rounded-2xl border border-[#DFD8C8] bg-white/80 px-5 py-4">
-        <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 class="font-display text-sm font-bold text-ink">Otomasi Alur Kerja Internal (Jarvis)</h3>
-          <span class="rounded-full border border-hairline bg-paper px-2.5 py-0.5 font-mono text-[10px] text-muted">
-            Python · Eksperimen Pribadi
-          </span>
-        </div>
-        <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
-          Kumpulan skrip pribadi untuk merutekan catatan riset dan pengelolaan berkas harian. Saat ini hanya digunakan secara internal dan terbuka untuk diskusi teknis bila relevan dengan kebutuhan Anda.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================================================================
-       4. CARA KERJA BAND — SOFT PAPER + DEEP EMERALD COMMITMENT ANCHOR
+       4. CARA KERJA — KOMITMEN TRANSPARANSI
        ================================================================== -->
   <section id="cara-kerja" class="bg-paper">
     <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-16">
       <div class="rounded-2xl bg-forest-deep p-6 text-white shadow-sm sm:p-8">
         <div class="flex flex-col justify-between gap-4 border-b border-white/15 pb-6 sm:flex-row sm:items-end">
           <div>
-            <p class="font-mono text-xs text-[#9CE3C7]">Komitmen Pengerjaan</p>
-            <h2 class="mt-1 font-display text-2xl font-bold tracking-tight text-white">
+            <h2 class="font-display text-2xl font-bold tracking-tight text-white">
               Cara kerja yang jelas sejak awal
             </h2>
+            <p class="mt-1 text-xs text-white/75 sm:text-sm">
+              Transparansi estimasi waktu, biaya, dan rincian komponen sebelum pekerjaan dimulai.
+            </p>
           </div>
           <a
             href={directWa}
@@ -430,13 +405,13 @@ const directWa = buildWhatsAppUrl(
           <div class="rounded-xl bg-white/6 p-4">
             <dt class="font-display font-bold text-[#FCD38D]">02 · Sparepart transparan</dt>
             <dd class="mt-1.5 text-xs leading-relaxed text-white/80">
-              Untuk servis atau upgrade di EcoFixit, Anda dapat memeriksa sendiri harga komponen di toko resmi Shopee sehingga biaya jasa terpisah dan wajar.
+              Untuk servis atau upgrade perangkat, Anda bisa memeriksa sendiri harga komponen di toko resmi Shopee sehingga biaya jasa tetap terpisah dan wajar.
             </dd>
           </div>
           <div class="rounded-xl bg-white/6 p-4">
             <dt class="font-display font-bold text-[#BFDBFE]">03 · Jangkauan layanan</dt>
             <dd class="mt-1.5 text-xs leading-relaxed text-white/80">
-              Penanganan perangkat keras tatap muka dan survei instalasi tersedia untuk area Denpasar &amp; Bali; olah data dan visual melayani online.
+              Penanganan perangkat keras tatap muka dan survei instalasi melayani Denpasar &amp; Bali; olah data dan visual melayani secara online.
             </dd>
           </div>
         </dl>
