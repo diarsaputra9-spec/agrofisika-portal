@@ -56,7 +56,7 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
   };
 
   const waInquiry = [
-    `Halo EcoOnField (Agrofisika), saya baru mencoba simulasi Irigasi Bhuana Giri dan ingin berkonsultasi:`,
+    `Halo Yuda, saya baru mencoba simulasi irigasi dua tandon:`,
     `• Luas Lahan: ${luasAre} Are (${calc.totalPlants} titik tanam)`,
     `• Fase Acuan: ${phase.label}`,
     `• Emiter: ${emiterType === 'pc' ? 'Pressure Compensating (PC)' : 'Non-PC'} ${emiterRate} L/jam`,
@@ -67,14 +67,14 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
   return (
     <div className="clean-card overflow-hidden bg-white">
       <div className="border-b border-hairline bg-paper p-6 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="font-mono text-forest">
-            Studi Instalasi · Desa Bhuana Giri, Bali
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+          <span className="font-medium text-forest">
+            Desa Bhuana Giri · Bebandem, Karangasem
           </span>
-          <span className="font-mono text-muted">Regosol Kelabu · Bebandem, Karangasem</span>
+          <span>Regosol Kelabu</span>
         </div>
 
-        <h2 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl text-ink sm:text-4xl">
+        <h2 className="mt-2 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
           Simulasi Irigasi Tetes Cabai 2 Tandon Semi-Otomatis
         </h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">

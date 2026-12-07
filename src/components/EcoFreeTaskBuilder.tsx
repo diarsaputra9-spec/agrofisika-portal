@@ -16,22 +16,21 @@ export default function EcoFreeTaskBuilder() {
   const [notes, setNotes] = useState('');
 
   const draftMessage = [
-    `Halo EcoFreeTask (Agrofisika), saya ingin berkonsultasi mengenai:`,
+    `Halo Yuda, saya ingin berkonsultasi mengenai:`,
     `• Layanan: ${scope}`,
     `• Topik / Rancangan / Produk: ${topic.trim() || '(akan dijelaskan di chat)'}`,
     `• Perkiraan Tenggat: ${deadline.trim() || '(fleksibel)'}`,
     `• Catatan: ${notes.trim() || '-'}`,
-    `Apakah sesuai dengan keahlian dan jadwal ketersediaan Anda?`,
+    `Apakah jadwal dan lingkup pekerjaannya bisa dikerjakan?`,
   ].join('\n');
 
   const waUrl = buildWhatsAppUrl(draftMessage);
 
   return (
     <div className="clean-card bg-white p-6 sm:p-8">
-      <p className="font-mono text-xs text-forest">Formulir Ringkas · WhatsApp Business</p>
-      <h3 className="mt-1.5 text-xl font-semibold tracking-tight sm:text-2xl text-ink">
-        Susun ringkasan kebutuhan Anda
-      </h3>
+      <h2 className="text-lg font-semibold tracking-tight text-ink sm:text-xl">
+        Susun ringkasan kebutuhan
+      </h2>
       <p className="mt-1 text-xs leading-relaxed text-muted">
         Isi beberapa rincian singkat agar saat terhubung ke WhatsApp, topik dan data Anda bisa langsung dibahas.
       </p>

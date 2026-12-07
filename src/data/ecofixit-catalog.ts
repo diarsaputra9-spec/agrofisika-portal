@@ -343,7 +343,7 @@ export function matchCuratedFixit(query: string, category: FixitCategory): Fixit
   const shopeeDirectAppUrl = buildShopeeDirectAppUrl(customKeyword || bestRule.items[0].shopeeKeyword);
   const firstPrice = recommendations[0]?.estimatedPrice ?? 'menyesuaikan spesifikasi';
   const whatsappDraftMessage = [
-    `Halo EcoFixit (Agrofisika), saya ingin konsultasi & nego jasa perbaikan/upgrade:`,
+    `Halo Yuda, saya mau konsultasi servis/upgrade perangkat:`,
     `• Perangkat / Kebutuhan: ${customKeyword}`,
     `• Kategori: ${category.toUpperCase()}`,
     `• Referensi Part & Harga Shopee: ${recommendations[0]?.name} (${firstPrice})`,

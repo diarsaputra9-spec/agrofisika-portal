@@ -1,23 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Fraunces", Georgia, Cambria, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-paper: #FAF8F4;
-  --color-paper-alt: #F2EEE5;
+  --color-paper: #FAFAFA;
+  --color-paper-alt: #F4F4F5;
   --color-surface: #FFFFFF;
-  --color-ink: #171A19;
-  --color-muted: #525855;
-  --color-hairline: #E4DFD3;
+  --color-ink: #18181B;
+  --color-muted: #52525B;
+  --color-hairline: #E4E4E7;
   --color-forest: #146349;
-  --color-forest-soft: #E9F6EF;
-  --color-forest-deep: #10372A;
-  --color-cobalt: #1D4ED8;
-  --color-cobalt-soft: #EEF4FF;
-  --color-amber: #B45309;
-  --color-amber-soft: #FEF4E8;
+  --color-forest-soft: #EEF7F2;
 }
 
 @layer base {
@@ -32,13 +26,8 @@
 
   body {
     min-height: 100vh;
-    background-color: #FAF8F4;
-    color: #171A19;
-  }
-
-  h1, h2, h3 {
-    font-family: var(--font-display);
-    font-variation-settings: "SOFT" 60, "WONK" 0;
+    background-color: #FAFAFA;
+    color: #18181B;
   }
 
   :focus-visible {
@@ -49,16 +38,13 @@
 
 .clean-card {
   background: #FFFFFF;
-  border: 1px solid #E4DFD3;
-  border-radius: 1rem;
-  box-shadow: 0 1px 2px rgba(16, 55, 42, 0.04);
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  border: 1px solid #E4E4E7;
+  border-radius: 0.75rem;
+  transition: border-color 160ms ease;
 }
 
 .clean-card-hover:hover {
-  transform: translateY(-2px);
-  border-color: #C4BBA8;
-  box-shadow: 0 10px 24px -10px rgba(16, 55, 42, 0.12);
+  border-color: #A1A1AA;
 }
 
 .clean-btn {
@@ -66,14 +52,10 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  border-radius: 0.625rem;
+  border-radius: 0.5rem;
   font-weight: 600;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   cursor: pointer;
-}
-
-.clean-btn:active {
-  transform: translateY(1px);
 }
 
 @media (prefers-reduced-motion: reduce) {

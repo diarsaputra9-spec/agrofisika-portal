@@ -39,7 +39,7 @@ export const INTERACTIVE_PORTALS: PortalSummary[] = [
       'Konsultasi metode & penyusunan tabel pembahasan hasil secara rapi',
       'Desain visual & video animasi promosi bagi pelaku usaha maupun kreator',
     ],
-    imagePath: '/images/showcase-ecostudio.jpg',
+    imagePath: '/images/reel-subak.jpg',
     ctaLabel: 'Susun Kebutuhan',
   },
   {
@@ -109,8 +109,8 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
       'Tata suara bersih dan ritme penyuntingan siap tayang di media sosial',
     ],
     stackTags: ['Animasi 3D', 'Iklan Produk', 'Video Vertikal'],
-    imagePath: '/images/showcase-ecostudio.jpg',
-    waTopic: 'Halo, saya tertarik bekerja sama membuat animasi atau iklan produk melalui EcoStudio.',
+    imagePath: '/images/reel-subak.jpg',
+    waTopic: 'Halo Yuda, saya tertarik berdiskusi mengenai produksi video atau animasi 3D di Agrofisika.',
     liveLinks: [
       { label: 'YouTube', url: 'https://www.youtube.com/@agrophysics' },
       { label: 'Instagram', url: 'https://www.instagram.com/agrofisika.id/' },

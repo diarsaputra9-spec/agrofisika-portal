@@ -78,7 +78,7 @@ export default function EcoFixitRadar() {
   const activePart = selectedPart || result.recommendations[0];
   const waMessage = activePart
     ? [
-        `Halo EcoFixit (Agrofisika), saya ingin konsultasi & nego perbaikan/upgrade:`,
+        `Halo Yuda, saya mau konsultasi servis/upgrade perangkat:`,
         `• Perangkat / Kebutuhan: ${result.query}`,
         `• Kategori: ${result.category.toUpperCase()}`,
         `• Part Pilihan: ${activePart.name}`,
@@ -91,9 +91,9 @@ export default function EcoFixitRadar() {
     <div className="space-y-8">
       {/* Search Console */}
       <div className="clean-card bg-white p-6 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="font-mono text-xs text-forest">Pencarian Kompatibilitas &amp; Harga Shopee</p>
-          <span className="font-mono text-xs font-medium text-ink">Lokasi Servis: Denpasar, Bali</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+          <span className="font-medium text-ink">Cari kecocokan komponen &amp; harga Shopee</span>
+          <span>Denpasar, Bali</span>
         </div>
 
         {/* Category Pills */}
@@ -182,8 +182,7 @@ export default function EcoFixitRadar() {
         {/* Left: Compatibility + Shopee Cards */}
         <div className="space-y-6 lg:col-span-8">
           <div className="clean-card bg-white p-6">
-            <p className="font-mono text-xs text-forest">Spesifikasi Kompatibel</p>
-            <h2 className="mt-1.5 text-xl font-semibold tracking-tight sm:text-2xl text-ink">
+            <h2 className="text-lg font-semibold tracking-tight text-ink sm:text-xl">
               {result.deviceSummary}
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-ink/85">
@@ -300,8 +299,7 @@ export default function EcoFixitRadar() {
           </div>
 
           <div className="clean-card bg-white p-6">
-            <p className="font-mono text-xs text-forest">Konsultasi &amp; Negosiasi Jasa</p>
-            <h3 className="mt-1.5 text-xl font-semibold tracking-tight sm:text-2xl text-ink">
+            <h3 className="text-lg font-semibold tracking-tight text-ink">
               Lanjut ke WhatsApp
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-muted">
