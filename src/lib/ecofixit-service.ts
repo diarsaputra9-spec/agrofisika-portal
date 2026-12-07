@@ -212,7 +212,7 @@ export async function resolveEcoFixitSearch(
 
     const first = recommendations[0];
     const whatsappDraftMessage = [
-      `Halo EcoFixit (Agrofisika), saya ingin konsultasi & nego pemasangan/servis:`,
+      `Halo Yuda, saya mau konsultasi servis/pemasangan perangkat:`,
       `• Perangkat/Kebutuhan: ${query}`,
       `• Kategori: ${category.toUpperCase()}`,
       `• Referensi Part Shopee: ${first.name} (${first.estimatedPrice})`,
