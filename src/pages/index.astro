@@ -5,44 +5,44 @@ import { YouTubeLogo, InstagramLogo, FacebookLogo, WhatsAppLogo } from '../compo
 
 const REEL_COVERS = [
   {
-    title: 'Subak Bali — Hidrolika Gravitasi 1.000 Tahun',
+    title: 'Subak Bali: Hidrolika Gravitasi 1.000 Tahun',
     image: '/images/reel-subak.jpg',
-    alt: 'Cuplikan video 3D Agrophysics membahas hidrolika gravitasi Subak Bali',
+    alt: 'Cuplikan video 3D Agrophysics membahas sistem pengairan Subak Bali',
   },
   {
-    title: 'Kopi Kintamani — Rasa Jeruk Tanpa Perisa',
+    title: 'Kopi Kintamani: Rasa Jeruk Tanpa Perisa',
     image: '/images/reel-kopi.jpg',
-    alt: 'Cuplikan video 3D Agrophysics membahas karakteristik aroma jeruk pada kopi Kintamani',
+    alt: 'Cuplikan video 3D Agrophysics membahas cita rasa kopi Kintamani',
   },
   {
-    title: 'Irigasi 2 Tandon Bhuana Giri (Bagian 2)',
+    title: 'Irigasi Dua Tandon Bhuana Giri Bagian 2',
     image: '/images/reel-bhuana-part2.jpg',
-    alt: 'Thumbnail video 3D Agrophysics mengenai komponen irigasi dua tandon di Bhuana Giri',
+    alt: 'Sampul video 3D Agrophysics tentang sistem irigasi dua tandon di Bhuana Giri',
   },
 ];
 
 const SERVICES = [
   {
-    title: 'Olah Data Statistik & Pendampingan Tugas (SPSS / Excel)',
+    title: 'Olah Data & Pendampingan Tugas',
     location: 'Online',
     description:
-      'Tabulasi pengamatan, uji rancangan percobaan (RAK/RAL, ANOVA, BNT/DMRT), regresi, serta pembuatan materi visual dan animasi pendek produk.',
+      'Membantu tabulasi pengamatan, analisis data penelitian di SPSS maupun Excel, serta pembuatan materi visual dan video singkat promosi produk.',
     ctaLabel: 'Susun kebutuhan',
     href: '/ecofreetask',
   },
   {
-    title: 'Servis & Upgrade Perangkat (Laptop / HP)',
+    title: 'Servis & Upgrade Laptop / Ponsel',
     location: 'Denpasar, Bali',
     description:
-      'Instal ulang sistem operasi, diagnosa kerusakan laptop, upgrade SSD NVMe dan RAM, hingga penggantian layar atau baterai dengan cek komponen transparan.',
+      'Instal ulang sistem operasi, pengecekan kendala laptop, tambah penyimpanan dan memori, hingga penggantian layar atau baterai dengan komponen resmi yang transparan.',
     ctaLabel: 'Cek spesifikasi & harga part',
     href: '/ecofixit',
   },
   {
-    title: 'Perancangan Sistem Irigasi & Otomasi Kebun',
+    title: 'Konsultasi Sistem Irigasi & Otomasi Kebun',
     location: 'Bali & Online',
     description:
-      'Perhitungan kapasitas dua tandon, jalur pipa lahan miring, sistem kabut (mist/flow), dan prototipe pemantauan sensor lapangan.',
+      'Perhitungan kapasitas dua tandon dan jalur pipa lahan miring, sistem pengkabutan, serta diskusi pemasangan alat pemantauan di kebun.',
     ctaLabel: 'Buka kalkulator irigasi',
     href: '/ecoonfield',
   },
@@ -55,20 +55,18 @@ const directWa = buildWhatsAppUrl(
 
 <BaseLayout>
   <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 space-y-16">
-    <!-- ==================================================================
-         1. INTRO — IDENTITAS PRAKTISI & PENJELASAN SINGKAT PROYEK
-         ================================================================== -->
+    <!-- 1. Intro -->
     <section class="max-w-2xl">
       <p class="text-xs font-medium text-muted">
         Yuda Prawira · Denpasar, Bali
       </p>
 
       <h1 class="mt-3 text-2xl font-semibold leading-snug tracking-[-0.02em] text-ink sm:text-[2rem]">
-        Proyek pertanian presisi, perangkat lunak, dan video edukasi sains 3D.
+        Proyek pertanian presisi, aplikasi web, dan video edukasi sains 3D.
       </h1>
 
       <p class="mt-4 text-[15px] leading-relaxed text-muted">
-        Saya membangun dan mendokumentasikan berbagai alat bantu lapangan di sini—mulai dari dashboard pemantauan rumah kaca <strong class="font-medium text-ink">ekofismartfarm.info</strong>, produksi video pendek 3D di kanal <strong class="font-medium text-ink">@agrophysics</strong>, kalkulator irigasi dua tandon, hingga layanan olah data dan servis perangkat di Denpasar.
+        Di halaman ini saya merangkum beberapa proyek yang sedang saya kerjakan, mulai dari pemantauan rumah kaca <strong class="font-medium text-ink">ekofismartfarm.info</strong>, video edukasi pertanian di kanal <strong class="font-medium text-ink">@agrophysics</strong>, kalkulator irigasi dua tandon, hingga layanan olah data dan servis perangkat di Denpasar.
       </p>
 
       <div class="mt-6 flex flex-wrap items-center gap-4">
@@ -114,13 +112,11 @@ const directWa = buildWhatsAppUrl(
       </div>
     </section>
 
-    <!-- ==================================================================
-         2. PROYEK — KARYA NYATA YANG DIBANGUN & BERJALAN
-         ================================================================== -->
+    <!-- 2. Proyek -->
     <section id="proyek" class="space-y-8 border-t border-hairline pt-12">
       <h2 class="text-lg font-semibold tracking-tight text-ink">Proyek</h2>
 
-      <!-- Proyek 1: Ekofismartfarm (Real Live Dashboard) -->
+      <!-- Proyek 1: Ekofismartfarm -->
       <article class="clean-card overflow-hidden">
         <div class="border-b border-hairline bg-paper-alt/60 p-4 sm:p-6">
           <a
@@ -131,7 +127,7 @@ const directWa = buildWhatsAppUrl(
           >
             <img
               src="/images/ekofismartfarm-live.png"
-              alt="Tangkapan layar antarmuka ekofismartfarm.info yang menampilkan data sensor suhu, kelembaban udara, intensitas cahaya, dan kelembaban tanah secara langsung"
+              alt="Tangkapan layar antarmuka ekofismartfarm.info yang menampilkan kondisi lingkungan rumah kaca secara langsung"
               class="w-full object-cover object-top"
             />
           </a>
@@ -140,10 +136,10 @@ const directWa = buildWhatsAppUrl(
         <div class="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-end sm:p-6">
           <div class="max-w-xl">
             <h3 class="text-base font-semibold text-ink">
-              ekofismartfarm.info — Dashboard Rumah Kaca KPFP Unud
+              ekofismartfarm.info: Pemantauan Rumah Kaca KPFP Unud
             </h3>
             <p class="mt-1.5 text-sm leading-relaxed text-muted">
-              Aplikasi web aktif untuk memantau rata-rata suhu udara (DS18B20, AHT10, DHT11), kelembaban, intensitas cahaya (BH1750), kelembaban tanah, kendali penyiraman/cahaya, serta pencatatan berkala Google Sheets.
+              Aplikasi web untuk memantau suhu udara, kelembaban, cahaya, kondisi media tanam, serta mengatur jadwal penyiraman dan pencatatan berkala.
             </p>
           </div>
           <a
@@ -162,10 +158,10 @@ const directWa = buildWhatsAppUrl(
         <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-baseline">
           <div>
             <h3 class="text-base font-semibold text-ink">
-              Agrophysics — Video Pendek Fisika Pertanian 3D
+              Video Edukasi Sains &amp; Pertanian 3D (@agrophysics)
             </h3>
             <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">
-              Produksi video vertikal 9:16 menggunakan visual 3D dan Remotion untuk menjelaskan topik lapangan secara ringkas—mulai dari hidrolika gravitasi Subak Bali, kopi Kintamani, hingga sistem irigasi dua tandon.
+              Serial video pendek berbahasa Indonesia yang membahas cara kerja alat dan fenomena pertanian di sekitar kita, seperti pengairan Subak Bali, kopi Kintamani, dan sistem irigasi tetes.
             </p>
           </div>
           <a
@@ -202,10 +198,10 @@ const directWa = buildWhatsAppUrl(
         <article class="clean-card clean-card-hover flex flex-col justify-between p-5">
           <div>
             <h3 class="text-base font-semibold text-ink">
-              Kalkulator Irigasi 2 Tandon — Bhuana Giri
+              Kalkulator Irigasi Dua Tandon Bhuana Giri
             </h3>
             <p class="mt-1.5 text-sm leading-relaxed text-muted">
-              Alat hitung kebutuhan air harian cabai, kapasitas Tandon A (air bilas) dan Tandon B (larutan hara 120 mesh), serta daftar kalibrasi lapangan untuk acuan 864 titik di Karangasem.
+              Alat hitung kebutuhan air harian cabai, perkiraan ukuran tandon air bersih dan larutan pupuk, serta daftar langkah kalibrasi lapangan untuk lahan miring di Karangasem.
             </p>
           </div>
           <div class="mt-4">
@@ -224,7 +220,7 @@ const directWa = buildWhatsAppUrl(
               Pencari Spesifikasi &amp; Harga Part Shopee
             </h3>
             <p class="mt-1.5 text-sm leading-relaxed text-muted">
-              Alat bantu pengecekan kecocokan SSD NVMe, RAM laptop, komponen ponsel, dan sensor ESP32 ke tautan produk Shopee resmi agar terhindar dari salah spesifikasi atau barang rekondisi.
+              Alat bantu pengecekan komponen pengganti laptop, ponsel, maupun perlengkapan irigasi ke toko resmi Shopee agar terhindar dari salah ukuran atau barang rekondisi.
             </p>
           </div>
           <div class="mt-4">
@@ -239,13 +235,11 @@ const directWa = buildWhatsAppUrl(
       </div>
     </section>
 
-    <!-- ==================================================================
-         3. LAYANAN & KONSULTASI — DAFTAR RINGKAS BERSIH
-         ================================================================== -->
+    <!-- 3. Layanan & Konsultasi -->
     <section id="layanan" class="border-t border-hairline pt-12">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <h2 class="text-lg font-semibold tracking-tight text-ink">Layanan &amp; Konsultasi</h2>
-        <span class="text-xs text-muted">Kesepakatan ruang lingkup &amp; biaya di awal</span>
+        <span class="text-xs text-muted">Lingkup dan biaya disepakati di awal</span>
       </div>
 
       <div class="mt-6 divide-y divide-hairline border-y border-hairline">
@@ -254,7 +248,7 @@ const directWa = buildWhatsAppUrl(
             <div class="max-w-2xl">
               <div class="flex flex-wrap items-baseline gap-2.5">
                 <h3 class="text-sm font-semibold text-ink sm:text-base">{srv.title}</h3>
-                <span class="font-mono text-[11px] text-muted">{srv.location}</span>
+                <span class="text-xs text-muted">{srv.location}</span>
               </div>
               <p class="mt-1 text-sm leading-relaxed text-muted">
                 {srv.description}

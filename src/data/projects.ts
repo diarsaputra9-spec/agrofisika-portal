@@ -49,7 +49,7 @@ export const INTERACTIVE_PORTALS: PortalSummary[] = [
     label: 'Hardware & Referensi Shopee',
     title: 'Servis Laptop/HP, Upgrade SSD-RAM & Cek Harga Shopee Resmi',
     description:
-      'Bantuan instalasi Windows, diagnosa laptop, upgrade SSD/RAM/keyboard, ganti layar dan baterai HP — dilengkapi pencocokan harga toko terpercaya di Shopee.',
+      'Bantuan instalasi Windows, diagnosa laptop, upgrade SSD/RAM/keyboard, ganti layar dan baterai HP, dilengkapi pencocokan harga toko terpercaya di Shopee.',
     bullets: [
       'Cek kecocokan SSD NVMe, RAM, & keyboard sesuai tipe laptop (mis. HP EliteBook 845 G8)',
       'Tautan langsung perbandingan harga resmi di Shopee tanpa salah spesifikasi',
@@ -84,7 +84,7 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     category: 'Smart Farm & Plant Factory',
     tagline: 'Dashboard web pemantauan mikroklimat dan kendali irigasi rumah kaca berbasis sensor.',
     summary:
-      'Aplikasi web nyata untuk memantau suhu udara (DS18B20, AHT10, DHT11), kelembaban, intensitas cahaya (BH1750), dan kelembaban tanah secara berkala.',
+      'Aplikasi web nyata untuk memantau suhu udara, kelembaban, intensitas cahaya, dan kelembaban tanah secara berkala.',
     highlights: [
       'Pemantauan suhu, kelembaban, nutrisi, dan kondisi air terpadu',
       'Integrasi log berkala ke Google Sheets dan kontrol relay perangkat',
@@ -97,7 +97,7 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
   },
   {
     id: 'ecostudio-video',
-    name: 'EcoStudio — Video & Animasi 3D',
+    name: 'Video & Animasi 3D Agrophysics',
     status: 'Menerima Kolaborasi',
     category: 'Studio Visual & Iklan',
     tagline: 'Produksi video edukasi sains 3D bergaya miniatur serta animasi promosi produk.',
@@ -149,7 +149,7 @@ export const ECOFREETASK_SERVICES = [
     badge: 'Opsional · Diskusi Dulu',
     title: 'Kebutuhan Khusus di Luar Daftar',
     description:
-      'Memiliki kebutuhan olah data, otomasi spreadsheet, atau tugas teknis lainnya? Sifatnya opsional — silakan komunikasikan terlebih dahulu agar kita selaraskan dengan ketersediaan waktu.',
+      'Memiliki kebutuhan olah data, otomasi spreadsheet, atau tugas teknis lainnya? Silakan komunikasikan terlebih dahulu agar kita selaraskan dengan ketersediaan waktu.',
     deliverables: ['Evaluasi kecocokan bidang keahlian', 'Estimasi waktu pengerjaan yang realistis', 'Kesepakatan transparan lewat WhatsApp'],
   },
 ];

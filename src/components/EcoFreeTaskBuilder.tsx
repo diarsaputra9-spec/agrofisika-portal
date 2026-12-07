@@ -6,7 +6,7 @@ const SCOPE_OPTIONS = [
   { id: 'spss-excel', label: 'Olah Data SPSS / Excel (ANOVA, BNT, DMRT, Regresi)' },
   { id: 'skripsi', label: 'Pendampingan & Konsultasi Skripsi / Tugas' },
   { id: 'animasi-iklan', label: 'Desain / Video Animasi Iklan Produk' },
-  { id: 'opsional', label: 'Kebutuhan Khusus (Opsional — Diskusikan Dulu)' },
+  { id: 'opsional', label: 'Kebutuhan Khusus (Diskusikan Terlebih Dahulu)' },
 ] as const;
 
 export default function EcoFreeTaskBuilder() {

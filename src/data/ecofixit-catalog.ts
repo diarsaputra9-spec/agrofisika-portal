@@ -78,7 +78,7 @@ const CURATED_RULES: CuratedRule[] = [
     id: 'elitebook-845-g8-ssd',
     category: 'laptop',
     keywords: ['845 g8', 'elitebook', 'ssd', 'nvme'],
-    deviceSummary: 'HP EliteBook 845 G8 — Upgrade Penyimpanan SSD NVMe',
+    deviceSummary: 'HP EliteBook 845 G8: Upgrade Penyimpanan SSD NVMe',
     compatibleSpecs: [
       'Slot tunggal M.2 2280 PCIe NVMe (Gen3 x4 native; SSD Gen4 tetap kompatibel dan berjalan stabil di kecepatan Gen3)',
       'Pilih SSD Single-Sided (chip satu sisi) agar terpasang rata tanpa menekan papan induk',
@@ -213,7 +213,7 @@ const CURATED_RULES: CuratedRule[] = [
         brand: 'Braderparts / Meetoo / Crown',
         estimatedPrice: 'Rp180.000 – Rp750.000',
         storeType: 'Star+ / Trusted Seller',
-        compatibilityNote: 'Harga menyesuaikan jenis panel dan tipe ponsel — konfirmasikan seri lengkap via WhatsApp',
+        compatibilityNote: 'Harga menyesuaikan jenis panel dan tipe ponsel, konfirmasikan seri lengkap via WhatsApp',
         shopeeKeyword: 'LCD Touchscreen Original Fullset',
       },
       {
@@ -280,12 +280,12 @@ const CURATED_RULES: CuratedRule[] = [
 
 export const ECOFIXIT_PRESETS = [
   {
-    label: 'HP EliteBook 845 G8 — Upgrade SSD 1TB',
+    label: 'HP EliteBook 845 G8: Upgrade SSD 1TB',
     query: 'HP EliteBook 845 G8 upgrade SSD 1TB',
     category: 'laptop' as FixitCategory,
   },
   {
-    label: 'HP EliteBook 845 G8 — Upgrade RAM 16GB',
+    label: 'HP EliteBook 845 G8: Upgrade RAM 16GB',
     query: 'HP EliteBook 845 G8 upgrade RAM DDR4 16GB',
     category: 'laptop' as FixitCategory,
   },
