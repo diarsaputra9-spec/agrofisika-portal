@@ -4,14 +4,18 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-paper: #FAFAFA;
-  --color-paper-alt: #F4F4F5;
+  /* 2 Warna Dasar: Biru Langit (#2C9FDC) + Putih (#FFFFFF) + 1 Aksen: Merah (#E53935) */
+  --color-paper: #FFFFFF;
+  --color-paper-alt: #F2FAFE;
   --color-surface: #FFFFFF;
-  --color-ink: #18181B;
-  --color-muted: #52525B;
-  --color-hairline: #E4E4E7;
-  --color-forest: #146349;
-  --color-forest-soft: #EEF7F2;
+  --color-ink: #0F172A;
+  --color-muted: #475569;
+  --color-hairline: #D4EBF7;
+  --color-sky: #2C9FDC;
+  --color-sky-dark: #1574AB;
+  --color-sky-soft: #E8F6FD;
+  --color-accent: #E53935;
+  --color-accent-hover: #C62828;
 }
 
 @layer base {
@@ -26,25 +30,26 @@
 
   body {
     min-height: 100vh;
-    background-color: #FAFAFA;
-    color: #18181B;
+    background-color: #FFFFFF;
+    color: #0F172A;
   }
 
   :focus-visible {
-    outline: 2px solid #146349;
+    outline: 2px solid #2C9FDC;
     outline-offset: 2px;
   }
 }
 
 .clean-card {
   background: #FFFFFF;
-  border: 1px solid #E4E4E7;
+  border: 1px solid #D4EBF7;
   border-radius: 0.75rem;
-  transition: border-color 160ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .clean-card-hover:hover {
-  border-color: #A1A1AA;
+  border-color: #2C9FDC;
+  box-shadow: 0 8px 20px -12px rgba(44, 159, 220, 0.25);
 }
 
 .clean-btn {

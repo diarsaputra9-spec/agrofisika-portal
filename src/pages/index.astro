@@ -54,71 +54,75 @@ const directWa = buildWhatsAppUrl(
 ---
 
 <BaseLayout>
-  <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 space-y-16">
-    <!-- 1. Intro -->
-    <section class="max-w-2xl">
-      <p class="text-xs font-medium text-muted">
-        Yuda Prawira · Denpasar, Bali
-      </p>
+  <!-- 1. Intro (Suasana Dasar Biru Langit Lembut & Putih) -->
+  <section class="border-b border-hairline bg-sky-soft">
+    <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold text-sky-dark">
+          Yuda Prawira · Denpasar, Bali
+        </p>
 
-      <h1 class="mt-3 text-2xl font-semibold leading-snug tracking-[-0.02em] text-ink sm:text-[2rem]">
-        Proyek pertanian presisi, aplikasi web, dan video edukasi sains 3D.
-      </h1>
+        <h1 class="mt-3 text-2xl font-semibold leading-snug tracking-[-0.02em] text-ink sm:text-[2rem]">
+          Proyek pertanian presisi, aplikasi web, dan video edukasi sains 3D.
+        </h1>
 
-      <p class="mt-4 text-[15px] leading-relaxed text-muted">
-        Di halaman ini saya merangkum beberapa proyek yang sedang saya kerjakan, mulai dari pemantauan rumah kaca <strong class="font-medium text-ink">ekofismartfarm.info</strong>, video edukasi pertanian di kanal <strong class="font-medium text-ink">@agrophysics</strong>, kalkulator irigasi dua tandon, hingga layanan olah data dan servis perangkat di Denpasar.
-      </p>
+        <p class="mt-4 text-[15px] leading-relaxed text-muted">
+          Di halaman ini saya merangkum beberapa proyek yang sedang saya kerjakan, mulai dari pemantauan rumah kaca <strong class="font-semibold text-ink">ekofismartfarm.info</strong>, video edukasi pertanian di kanal <strong class="font-semibold text-ink">@agrophysics</strong>, kalkulator irigasi dua tandon, hingga layanan olah data dan servis perangkat di Denpasar.
+        </p>
 
-      <div class="mt-6 flex flex-wrap items-center gap-4">
-        <a
-          href={directWa}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="clean-btn bg-ink px-4 py-2 text-sm text-white hover:bg-forest"
-        >
-          <WhatsAppLogo className="h-4 w-4" />
-          <span>WhatsApp ({SITE_CONFIG.whatsappDisplay})</span>
-        </a>
-
-        <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-muted">
+        <div class="mt-6 flex flex-wrap items-center gap-4">
           <a
-            href="https://www.youtube.com/@agrophysics"
+            href={directWa}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
+            class="clean-btn bg-accent px-4 py-2.5 text-sm text-white shadow-xs hover:bg-accent-hover"
           >
-            <YouTubeLogo className="h-3.5 w-3.5" />
-            <span>YouTube</span>
+            <WhatsAppLogo className="h-4 w-4" />
+            <span>Hubungi WhatsApp ({SITE_CONFIG.whatsappDisplay})</span>
           </a>
-          <a
-            href="https://www.instagram.com/agrofisika.id/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
-          >
-            <InstagramLogo className="h-3.5 w-3.5" />
-            <span>Instagram</span>
-          </a>
-          <a
-            href="https://www.facebook.com/profile.php?id=61596696404988"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
-          >
-            <FacebookLogo className="h-3.5 w-3.5" />
-            <span>Facebook</span>
-          </a>
+
+          <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-muted">
+            <a
+              href="https://www.youtube.com/@agrophysics"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 hover:text-sky-dark transition-colors"
+            >
+              <YouTubeLogo className="h-3.5 w-3.5 text-sky-dark" />
+              <span>YouTube</span>
+            </a>
+            <a
+              href="https://www.instagram.com/agrofisika.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 hover:text-sky-dark transition-colors"
+            >
+              <InstagramLogo className="h-3.5 w-3.5 text-sky-dark" />
+              <span>Instagram</span>
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61596696404988"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 hover:text-sky-dark transition-colors"
+            >
+              <FacebookLogo className="h-3.5 w-3.5 text-sky-dark" />
+              <span>Facebook</span>
+            </a>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 2. Proyek -->
-    <section id="proyek" class="space-y-8 border-t border-hairline pt-12">
+  <!-- 2. Proyek (Latar Putih Bersih) -->
+  <section id="proyek" class="bg-white">
+    <div class="mx-auto max-w-4xl space-y-8 px-4 py-12 sm:px-6 sm:py-16">
       <h2 class="text-lg font-semibold tracking-tight text-ink">Proyek</h2>
 
       <!-- Proyek 1: Ekofismartfarm -->
       <article class="clean-card overflow-hidden">
-        <div class="border-b border-hairline bg-paper-alt/60 p-4 sm:p-6">
+        <div class="border-b border-hairline bg-paper-alt p-4 sm:p-6">
           <a
             href="https://ekofismartfarm.vercel.app"
             target="_blank"
@@ -146,7 +150,7 @@ const directWa = buildWhatsAppUrl(
             href="https://ekofismartfarm.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
-            class="shrink-0 text-xs font-semibold text-forest underline decoration-forest/35 underline-offset-4 hover:decoration-forest"
+            class="shrink-0 text-xs font-semibold text-sky-dark underline decoration-sky/50 underline-offset-4 hover:text-sky"
           >
             ekofismartfarm.vercel.app ↗
           </a>
@@ -168,7 +172,7 @@ const directWa = buildWhatsAppUrl(
             href="https://www.youtube.com/@agrophysics"
             target="_blank"
             rel="noopener noreferrer"
-            class="shrink-0 text-xs font-semibold text-forest underline decoration-forest/35 underline-offset-4 hover:decoration-forest"
+            class="shrink-0 text-xs font-semibold text-sky-dark underline decoration-sky/50 underline-offset-4 hover:text-sky"
           >
             youtube.com/@agrophysics ↗
           </a>
@@ -207,7 +211,7 @@ const directWa = buildWhatsAppUrl(
           <div class="mt-4">
             <a
               href="/blueprint-bhuana-giri"
-              class="text-xs font-semibold text-forest underline decoration-forest/35 underline-offset-4 hover:decoration-forest"
+              class="text-xs font-semibold text-sky-dark underline decoration-sky/50 underline-offset-4 hover:text-sky"
             >
               Buka kalkulator &amp; daftar kalibrasi →
             </a>
@@ -226,29 +230,31 @@ const directWa = buildWhatsAppUrl(
           <div class="mt-4">
             <a
               href="/ecofixit"
-              class="text-xs font-semibold text-forest underline decoration-forest/35 underline-offset-4 hover:decoration-forest"
+              class="text-xs font-semibold text-sky-dark underline decoration-sky/50 underline-offset-4 hover:text-sky"
             >
               Buka alat cek part →
             </a>
           </div>
         </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 3. Layanan & Konsultasi -->
-    <section id="layanan" class="border-t border-hairline pt-12">
+  <!-- 3. Layanan & Konsultasi -->
+  <section id="layanan" class="border-t border-hairline bg-paper-alt">
+    <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <h2 class="text-lg font-semibold tracking-tight text-ink">Layanan &amp; Konsultasi</h2>
         <span class="text-xs text-muted">Lingkup dan biaya disepakati di awal</span>
       </div>
 
-      <div class="mt-6 divide-y divide-hairline border-y border-hairline">
+      <div class="mt-6 divide-y divide-hairline rounded-xl border border-hairline bg-white px-5">
         {SERVICES.map((srv) => (
           <article class="flex flex-col justify-between gap-3 py-5 sm:flex-row sm:items-center">
             <div class="max-w-2xl">
               <div class="flex flex-wrap items-baseline gap-2.5">
                 <h3 class="text-sm font-semibold text-ink sm:text-base">{srv.title}</h3>
-                <span class="text-xs text-muted">{srv.location}</span>
+                <span class="text-xs text-sky-dark">{srv.location}</span>
               </div>
               <p class="mt-1 text-sm leading-relaxed text-muted">
                 {srv.description}
@@ -256,13 +262,13 @@ const directWa = buildWhatsAppUrl(
             </div>
             <a
               href={srv.href}
-              class="shrink-0 text-xs font-semibold text-forest underline decoration-forest/35 underline-offset-4 hover:decoration-forest"
+              class="shrink-0 text-xs font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:text-accent-hover"
             >
               {srv.ctaLabel} →
             </a>
           </article>
         ))}
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </BaseLayout>

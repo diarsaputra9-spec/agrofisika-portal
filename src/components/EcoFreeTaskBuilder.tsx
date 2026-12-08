@@ -50,12 +50,12 @@ export default function EcoFreeTaskBuilder() {
                   onClick={() => setScope(opt.label)}
                   className={`flex items-start gap-2.5 rounded-xl border p-3 text-left text-xs font-medium transition-colors cursor-pointer ${
                     active
-                      ? 'border-forest bg-forest-soft text-ink font-semibold'
-                      : 'border-hairline bg-paper text-muted hover:border-ink/40 hover:text-ink'
+                      ? 'border-sky bg-sky-soft text-ink font-semibold'
+                      : 'border-hairline bg-paper-alt/60 text-muted hover:border-sky hover:text-ink'
                   }`}
                 >
                   <CheckCircle2
-                    className={`mt-0.5 h-4 w-4 shrink-0 ${active ? 'text-forest' : 'text-hairline'}`}
+                    className={`mt-0.5 h-4 w-4 shrink-0 ${active ? 'text-sky-dark' : 'text-hairline'}`}
                   />
                   <span>{opt.label}</span>
                 </button>
@@ -75,7 +75,7 @@ export default function EcoFreeTaskBuilder() {
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
               placeholder="Contoh: RAK Faktorial 2 faktor / Iklan produk"
-              className="mt-1.5 w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-hairline bg-paper-alt/50 px-3.5 py-2.5 text-sm text-ink focus:border-sky focus:bg-white focus:outline-none"
             />
           </div>
           <div>
@@ -88,7 +88,7 @@ export default function EcoFreeTaskBuilder() {
               value={deadline}
               onChange={(e) => setDeadline(e.target.value)}
               placeholder="Contoh: 5 hari lagi / pekan depan"
-              className="mt-1.5 w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-hairline bg-paper-alt/50 px-3.5 py-2.5 text-sm text-ink focus:border-sky focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -107,7 +107,7 @@ export default function EcoFreeTaskBuilder() {
           />
         </div>
 
-        <div className="rounded-xl border border-hairline bg-paper p-4">
+        <div className="rounded-xl border border-hairline bg-paper-alt p-4">
           <div className="font-mono text-[11px] text-muted">Pratinjau Pesan WhatsApp</div>
           <pre className="mt-1.5 whitespace-pre-wrap font-sans text-xs leading-relaxed text-ink/85">
             {draftMessage}
@@ -118,7 +118,7 @@ export default function EcoFreeTaskBuilder() {
           href={waUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="clean-btn w-full bg-ink py-3 text-sm text-white hover:bg-forest"
+          className="clean-btn w-full bg-accent py-3 text-sm text-white hover:bg-accent-hover"
         >
           <Send className="h-4 w-4" />
           <span>Kirim Ringkasan ke WhatsApp</span>

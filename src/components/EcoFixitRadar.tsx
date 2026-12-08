@@ -114,8 +114,8 @@ export default function EcoFixitRadar() {
                 onClick={() => setCategory(cat.id)}
                 className={`flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                   active
-                    ? 'border-ink bg-ink text-white'
-                    : 'border-hairline bg-paper text-muted hover:border-ink/40 hover:text-ink'
+                    ? 'border-sky bg-sky text-white'
+                    : 'border-hairline bg-paper-alt text-muted hover:border-sky hover:text-ink'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -135,13 +135,13 @@ export default function EcoFixitRadar() {
               onChange={(e) => setQuery(e.target.value)}
               maxLength={200}
               placeholder="Ketik model perangkat & kebutuhan (contoh: HP EliteBook 845 G8 upgrade SSD 1TB)"
-              className="w-full rounded-full border border-hairline bg-paper py-3 pl-11 pr-4 text-sm font-medium text-ink focus:border-ink focus:bg-white focus:outline-none"
+              className="w-full rounded-full border border-hairline bg-paper-alt/60 py-3 pl-11 pr-4 text-sm font-medium text-ink focus:border-sky focus:bg-white focus:outline-none"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="clean-btn bg-forest px-6 py-3 text-sm text-white hover:bg-ink shrink-0 disabled:opacity-60"
+            className="clean-btn bg-accent px-6 py-3 text-sm text-white hover:bg-accent-hover shrink-0 disabled:opacity-60"
           >
             {loading ? (
               <>
@@ -169,7 +169,7 @@ export default function EcoFixitRadar() {
                 setQuery(preset.query);
                 runSearch(preset.query, preset.category);
               }}
-              className="rounded-full border border-hairline bg-paper px-3 py-1 text-xs font-medium text-ink/80 transition-colors hover:border-ink hover:bg-paper-alt cursor-pointer"
+              className="rounded-full border border-hairline bg-paper-alt px-3 py-1 text-xs font-medium text-ink/80 transition-colors hover:border-sky hover:bg-sky-soft cursor-pointer"
             >
               {preset.label}
             </button>
@@ -188,7 +188,7 @@ export default function EcoFixitRadar() {
             <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-ink/85">
               {result.compatibleSpecs.map((spec, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sky-dark" />
                   <span>{spec}</span>
                 </li>
               ))}
@@ -204,7 +204,7 @@ export default function EcoFixitRadar() {
                 href={result.shopeeMallSearchUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-semibold text-forest underline underline-offset-4 hover:text-ink"
+                className="text-xs font-semibold text-sky-dark underline underline-offset-4 hover:text-sky"
               >
                 Lihat Semua Daftar Shopee ↗
               </a>
@@ -218,13 +218,13 @@ export default function EcoFixitRadar() {
                   <div
                     key={`${item.name}-${idx}`}
                     className={`clean-card p-5 transition-colors ${
-                      isSelected ? 'border-forest bg-forest-soft/40' : 'bg-white'
+                      isSelected ? 'border-sky bg-sky-soft' : 'bg-white'
                     }`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="max-w-lg">
                         <div className="flex flex-wrap items-center gap-2 text-xs">
-                          <span className="rounded-full bg-[#FFF1E6] px-2.5 py-0.5 font-medium text-[#C2410C]">
+                          <span className="rounded-full bg-sky-soft px-2.5 py-0.5 font-medium text-sky-dark">
                             {item.storeType}
                           </span>
                           <span className="font-mono text-[11px] text-muted">{item.brand}</span>
@@ -236,7 +236,7 @@ export default function EcoFixitRadar() {
                       </div>
 
                       <div className="shrink-0 text-left sm:text-right">
-                        <div className="font-mono text-sm font-semibold text-forest">
+                        <div className="font-mono text-sm font-semibold text-sky-dark">
                           {item.estimatedPrice}
                         </div>
                         <div className="text-[11px] text-muted">Estimasi pasar resmi</div>
@@ -248,7 +248,7 @@ export default function EcoFixitRadar() {
                         href={item.shopeeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="clean-btn bg-[#EA580C] px-4 py-2 text-xs text-white hover:bg-[#C2410C]"
+                        className="clean-btn bg-accent px-4 py-2 text-xs text-white hover:bg-accent-hover"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                         <span>Cek Harga Shopee (Tanpa Login)</span>
@@ -257,7 +257,7 @@ export default function EcoFixitRadar() {
                         href={directAppUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="clean-btn border border-hairline bg-white px-4 py-2 text-xs text-ink hover:border-ink"
+                        className="clean-btn border border-hairline bg-white px-4 py-2 text-xs text-ink hover:border-sky"
                       >
                         <ShoppingBag className="h-3.5 w-3.5" />
                         <span>Buka App Shopee</span>
@@ -267,8 +267,8 @@ export default function EcoFixitRadar() {
                         onClick={() => setSelectedPart(item)}
                         className={`clean-btn px-4 py-2 text-xs ${
                           isSelected
-                            ? 'bg-ink text-white'
-                            : 'border border-hairline bg-paper text-muted hover:text-ink'
+                            ? 'bg-sky text-white'
+                            : 'border border-hairline bg-paper-alt text-muted hover:text-ink'
                         }`}
                       >
                         {isSelected ? '✓ Dipilih untuk Nego' : 'Pilih Part Ini'}
@@ -283,15 +283,15 @@ export default function EcoFixitRadar() {
 
         {/* Right: Anti-Scam + WhatsApp Nego */}
         <div className="space-y-6 lg:col-span-4">
-          <div className="clean-card bg-paper-alt/70 p-6">
+          <div className="clean-card bg-paper-alt p-6">
             <div className="flex items-center gap-2 text-sm font-bold text-ink">
-              <ShieldCheck className="h-4 w-4 text-forest" />
+              <ShieldCheck className="h-4 w-4 text-sky-dark" />
               <span>Panduan Hindari Barang Rekondisi</span>
             </div>
             <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-muted">
               {result.antiScamTips.map((tip, i) => (
                 <li key={i} className="flex items-start gap-2">
-                  <span className="font-mono text-forest">•</span>
+                  <span className="font-mono text-sky-dark">•</span>
                   <span>{tip}</span>
                 </li>
               ))}
@@ -306,7 +306,7 @@ export default function EcoFixitRadar() {
               Anda bebas memesan komponen sendiri dari toko resmi Shopee lalu saya bantu pasangkan, atau konsultasikan dulu keluhan perangkat Anda.
             </p>
 
-            <div className="mt-4 rounded-xl border border-hairline bg-paper p-3.5 text-[11px] leading-relaxed text-ink/85">
+            <div className="mt-4 rounded-xl border border-hairline bg-paper-alt p-3.5 text-[11px] leading-relaxed text-ink/85">
               <pre className="whitespace-pre-wrap font-sans">{waMessage}</pre>
             </div>
 
@@ -314,7 +314,7 @@ export default function EcoFixitRadar() {
               href={buildWhatsAppUrl(waMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="clean-btn mt-4 w-full bg-ink py-3 text-sm text-white hover:bg-forest"
+              className="clean-btn mt-4 w-full bg-accent py-3 text-sm text-white hover:bg-accent-hover"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Nego &amp; Tanya Jadwal via WA</span>

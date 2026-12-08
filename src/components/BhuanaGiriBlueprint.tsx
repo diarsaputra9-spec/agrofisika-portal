@@ -66,9 +66,9 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
 
   return (
     <div className="clean-card overflow-hidden bg-white">
-      <div className="border-b border-hairline bg-paper p-6 sm:p-8">
+      <div className="border-b border-hairline bg-sky-soft p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-          <span className="font-medium text-forest">
+          <span className="font-medium text-sky-dark">
             Desa Bhuana Giri · Bebandem, Karangasem
           </span>
           <span>Regosol Kelabu</span>
@@ -85,13 +85,13 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
       <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12">
         {/* Controls */}
         <div className="space-y-6 lg:col-span-5">
-          <div className="rounded-xl border border-hairline bg-paper p-4">
+          <div className="rounded-xl border border-hairline bg-paper-alt p-4">
             <div className="flex items-center justify-between">
               <label htmlFor="luas-slider" className="flex items-center gap-1.5 text-xs font-semibold text-ink">
-                <Sliders className="h-3.5 w-3.5 text-forest" />
+                <Sliders className="h-3.5 w-3.5 text-sky-dark" />
                 <span>Luas Lahan</span>
               </label>
-              <span className="font-mono text-xs font-semibold text-forest">
+              <span className="font-mono text-xs font-semibold text-sky-dark">
                 {luasAre} Are ({luasAre * 100} m²)
               </span>
             </div>
@@ -103,7 +103,7 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
               step={1}
               value={luasAre}
               onChange={(e) => setLuasAre(Number(e.target.value))}
-              className="mt-3 w-full accent-[#0F5C48] cursor-pointer"
+              className="mt-3 w-full accent-[#2C9FDC] cursor-pointer"
             />
             <div className="mt-1 flex justify-between font-mono text-[10px] text-muted">
               <span>1 Are</span>
@@ -124,8 +124,8 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
                   onClick={() => setPhaseIdx(idx)}
                   className={`flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-xs font-medium transition-colors cursor-pointer ${
                     phaseIdx === idx
-                      ? 'border-forest bg-forest-soft text-ink font-semibold'
-                      : 'border-hairline bg-paper text-muted hover:border-ink/40 hover:text-ink'
+                      ? 'border-sky bg-sky-soft text-ink font-semibold'
+                      : 'border-hairline bg-paper-alt/60 text-muted hover:border-sky hover:text-ink'
                   }`}
                 >
                   <span>{p.label}</span>
@@ -149,7 +149,7 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
                     className={`flex-1 rounded-full border py-2 font-mono text-xs font-semibold uppercase cursor-pointer ${
                       emiterType === t
                         ? 'border-ink bg-ink text-white'
-                        : 'border-hairline bg-paper text-muted hover:text-ink'
+                        : 'border-hairline bg-paper-alt text-muted hover:text-ink'
                     }`}
                   >
                     {t}
@@ -168,8 +168,8 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
                     onClick={() => setEmiterRate(rate)}
                     className={`flex-1 rounded-full border py-2 font-mono text-xs font-semibold cursor-pointer ${
                       emiterRate === rate
-                        ? 'border-forest bg-forest text-white'
-                        : 'border-hairline bg-paper text-muted hover:text-ink'
+                        ? 'border-sky bg-sky text-white'
+                        : 'border-hairline bg-paper-alt text-muted hover:text-ink'
                     }`}
                   >
                     {rate} L/j
@@ -183,37 +183,37 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
         {/* Outputs */}
         <div className="space-y-5 lg:col-span-7">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-xl border border-hairline bg-paper p-4">
+            <div className="rounded-xl border border-hairline bg-paper-alt p-4">
               <div className="font-mono text-[10px] text-muted">POPULASI</div>
               <div className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl text-ink">{calc.totalPlants}</div>
               <div className="text-[11px] text-muted">Titik tanam</div>
             </div>
-            <div className="rounded-xl border border-hairline bg-paper p-4">
+            <div className="rounded-xl border border-hairline bg-paper-alt p-4">
               <div className="font-mono text-[10px] text-muted">AIR / HARI</div>
-              <div className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl text-forest">{calc.dailyLiters} L</div>
+              <div className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl text-sky-dark">{calc.dailyLiters} L</div>
               <div className="text-[11px] text-muted">~{calc.durationMinutes} mnt siram</div>
             </div>
-            <div className="rounded-xl border border-hairline bg-paper p-4">
+            <div className="rounded-xl border border-hairline bg-paper-alt p-4">
               <div className="font-mono text-[10px] text-muted">UNIFORMITY</div>
               <div className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl text-ink">{calc.estimatedEU}%</div>
               <div className="text-[11px] text-muted">
                 {emiterType === 'pc' ? 'Layak lereng' : 'Rawan timpang'}
               </div>
             </div>
-            <div className="rounded-xl border border-hairline bg-paper p-4">
+            <div className="rounded-xl border border-hairline bg-paper-alt p-4">
               <div className="font-mono text-[10px] text-muted">TARGET PANEN</div>
               <div className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl text-ink">{calc.yieldTargetKg} kg</div>
               <div className="text-[11px] text-muted">Basis 20 ton/ha</div>
             </div>
           </div>
 
-          <div className="rounded-xl border border-hairline bg-paper p-5">
+          <div className="rounded-xl border border-hairline bg-paper-alt p-5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-ink">
               <span className="flex items-center gap-1.5">
-                <Gauge className="h-4 w-4 text-forest" />
+                <Gauge className="h-4 w-4 text-sky-dark" />
                 <span>Rekomendasi Dua Tandon &amp; Waktu Tempuh Lateral</span>
               </span>
-              <span className="font-mono text-[11px] text-forest">
+              <span className="font-mono text-[11px] text-sky-dark">
                 Emiter #36 ≈ {calc.travelSec36} dtk
               </span>
             </div>
@@ -227,7 +227,7 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
                 </p>
               </div>
               <div className="rounded-lg border border-hairline bg-white p-3.5">
-                <div className="font-mono text-[10px] text-forest">TANDON B · LARUTAN HARA / POC</div>
+                <div className="font-mono text-[10px] text-sky-dark">TANDON B · LARUTAN HARA / POC</div>
                 <div className="mt-1 text-lg font-semibold tracking-tight sm:text-xl text-ink">Min. {calc.tankBLiters} Liter</div>
                 <p className="mt-1 text-xs text-muted">
                   Larutan nutrisi tersaring 120 mesh untuk mencegah penyumbatan saluran labirin emiter.
@@ -245,7 +245,7 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
                   className="h-full rounded-full transition-all duration-300"
                   style={{
                     width: `${calc.estimatedEU}%`,
-                    backgroundColor: emiterType === 'pc' ? '#0F5C48' : '#B45309',
+                    backgroundColor: emiterType === 'pc' ? '#2C9FDC' : '#E53935',
                   }}
                 />
               </div>
@@ -253,9 +253,9 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
           </div>
 
           {!compact && (
-            <div className="rounded-xl border border-hairline bg-paper p-5">
+            <div className="rounded-xl border border-hairline bg-paper-alt p-5">
               <div className="flex items-center gap-2 text-sm font-bold text-ink">
-                <CheckSquare className="h-4 w-4 text-forest" />
+                <CheckSquare className="h-4 w-4 text-sky-dark" />
                 <span>Daftar Periksa Kalibrasi Lapangan</span>
               </div>
               <div className="mt-3 space-y-2">
@@ -265,14 +265,14 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
                     <label
                       key={i}
                       className={`flex items-start gap-2.5 rounded-lg border p-3 text-xs leading-relaxed cursor-pointer ${
-                        done ? 'border-forest bg-forest-soft/50 text-ink' : 'border-hairline bg-white text-muted'
+                        done ? 'border-sky bg-sky-soft text-ink' : 'border-hairline bg-white text-muted'
                       }`}
                     >
                       <input
                         type="checkbox"
                         checked={done}
                         onChange={() => toggleStep(i)}
-                        className="mt-0.5 accent-[#0F5C48]"
+                        className="mt-0.5 accent-[#2C9FDC]"
                       />
                       <span>{step}</span>
                     </label>
@@ -287,7 +287,7 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
               href={buildWhatsAppUrl(waInquiry)}
               target="_blank"
               rel="noopener noreferrer"
-              className="clean-btn bg-ink px-5 py-2.5 text-xs text-white hover:bg-forest sm:text-sm"
+              className="clean-btn bg-accent px-5 py-2.5 text-xs text-white hover:bg-accent-hover sm:text-sm"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Diskusikan Hasil Simulasi via WhatsApp</span>
@@ -296,7 +296,7 @@ export default function BhuanaGiriBlueprint({ compact = false }: { compact?: boo
             {compact && (
               <a
                 href="/blueprint-bhuana-giri"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest underline underline-offset-4 hover:text-ink"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-dark underline underline-offset-4 hover:text-sky"
               >
                 <Droplets className="h-3.5 w-3.5" />
                 <span>Buka Mode Lengkap + Checklist ↗</span>
